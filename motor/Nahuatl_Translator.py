@@ -11053,6 +11053,89 @@ def resolver_imperativo_con_encliticos_sp_ntl(texto: str) -> str | None:
 	return None
 
 
+_PERSONAS_PARADIGMA_SP = {
+	'yo': 0, 'tú': 1, 'él': 2, 'ella': 2, 'nosotros': 3,
+	'nosotras': 3, 'ustedes': 4, 'ellos': 5, 'ellas': 5,
+}
+_INDICE_FORMAS_HOMOGRAFAS_SP = None
+
+
+def _clave_paradigma_sp(text):
+	return ' '.join(unicodedata.normalize('NFC', text).casefold().split())
+
+
+def _indexar_formas_homografas_sp(ruta):
+	"""Lee las entradas originales antes de que Python colapse las claves."""
+	import ast
+	import tokenize
+
+	with tokenize.open(ruta) as stream:
+		contenido = stream.read()
+	arbol = ast.parse(contenido, filename=str(ruta))
+	lineas = contenido.splitlines()
+	indice = {}
+
+	def indexar(grupo):
+		# Sólo se admite el orden documentado de seis personas completas.
+		if len(grupo) != 6 or any(forma is None for forma, _ in grupo):
+			return
+		for posiciones in ((0, 2), (4, 5)):
+			primera, segunda = (grupo[pos] for pos in posiciones)
+			if ' ' not in primera[0] or primera[0] != segunda[0] or primera[1] == segunda[1]:
+				continue
+			if sum(forma == primera[0] for forma, _ in grupo) != 2:
+				continue
+			for pos in posiciones:
+				forma, valor = grupo[pos]
+				indice.setdefault((forma, pos), set()).add(valor)
+
+	for nodo in arbol.body:
+		if not isinstance(nodo, ast.Assign) or not isinstance(nodo.value, ast.Dict):
+			continue
+		if not any(isinstance(t, ast.Name) and t.id == 'sp_ntl' for t in nodo.targets):
+			continue
+		grupo = []
+		fin = nodo.value.lineno
+		activo = False
+		for clave, valor in zip(nodo.value.keys, nodo.value.values):
+			inicio = (clave if clave is not None else valor).lineno
+			for linea in lineas[fin:inicio - 1]:
+				encabezado = linea.strip()
+				if encabezado.startswith('#'):
+					indexar(grupo)
+					grupo = []
+					activo = bool(re.match(r'#\s*(?:indicativo|subjuntivo)\b', encabezado, re.I))
+			fin = valor.end_lineno
+			if activo:
+				forma = clave.value if isinstance(clave, ast.Constant) else None
+				equiv = valor.value if isinstance(valor, ast.Constant) else None
+				grupo.append((_clave_paradigma_sp(forma), equiv) if isinstance(forma, str)
+					and isinstance(equiv, str) and equiv else (None, None))
+		indexar(grupo)
+	return {clave: next(iter(valores)) for clave, valores in indice.items()
+		if clave[0] is not None and len(valores) == 1}
+
+
+def _resolver_forma_homografa_con_sujeto_sp(texto):
+	global _INDICE_FORMAS_HOMOGRAFAS_SP
+	partes = _clave_paradigma_sp(str(texto or '').strip(' \t\r\n.;:!?¡¿')).split(maxsplit=1)
+	if len(partes) != 2 or partes[0] not in _PERSONAS_PARADIGMA_SP:
+		return None
+	sujeto, predicado = partes
+	if _INDICE_FORMAS_HOMOGRAFAS_SP is None:
+		ruta = getattr(sp_ntl_mod, '__file__', None)
+		try:
+			_INDICE_FORMAS_HOMOGRAFAS_SP = _indexar_formas_homografas_sp(ruta) if ruta else {}
+		except (OSError, SyntaxError, UnicodeError):
+			_INDICE_FORMAS_HOMOGRAFAS_SP = {}
+	valor = _INDICE_FORMAS_HOMOGRAFAS_SP.get((predicado, _PERSONAS_PARADIGMA_SP[sujeto]))
+	if not valor:
+		return None
+	if sujeto == 'ustedes' and valor.startswith('oan'):
+		valor = 'o ' + valor[1:]
+	return f'{VISIBLE_PRONOUN_MAP_SP_TO_NTL[sujeto]} {valor}'
+
+
 def _translate_sp_to_ntl_dispatch(sp_text, mode='Auto', person='Auto', number='Auto', imp_p='xi', imp_n=False):
 	# Las negativas breves con clítico deben resolverse antes de la ruta de
 	# verbos documentados: esa ruta puede consumir la secuencia léxica y dejar
@@ -11095,6 +11178,10 @@ def _translate_sp_to_ntl_dispatch(sp_text, mode='Auto', person='Auto', number='A
 	if exact_expression:
 		return exact_expression
 	imperativo = resolver_imperativo_con_encliticos_sp_ntl(sp_text)
+	if str(mode).strip().casefold() == 'auto' and imperativo is None:
+		forma_con_sujeto = _resolver_forma_homografa_con_sujeto_sp(sp_text)
+		if forma_con_sujeto is not None:
+			return forma_con_sujeto
 	if imperativo is not None:
 		return imperativo
 	prepositional_nominal = resolve_prepositional_nominal_sp(sp_text)
