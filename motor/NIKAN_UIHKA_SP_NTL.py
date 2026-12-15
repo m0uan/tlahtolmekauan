@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+# Imperativo:
+	"trae":'nikan xiuihka',
+	"traigan":'nikan xiuihkah',
+# Infinitivo:
+	"traer":'nikan uihka',
+# Participio:
+	"traída":'nikan uihkak',
+	"traído":'nikan uihkak',
+# Presente:
+	"traigo":'nikan ni uihka',
+	"traes":'nikan ti uihka',
+	"trae":'nikan uihka',
+	"traemos":'nikan ti uihkah',
+	"traen":'nikan an uihkah',
+	"traen":'nikan uihkah',
+# Pasado / Pretérito:
+	"traje":'nikan on iuihkak',
+	"trajiste":'nikan oti uihkak',
+	"trajo":'nikan o uihkak',
+	"trajimos":'nikan oti uihkakeh',
+	"trajeron":'nikan oan uihkakeh',
+	"trajeron":'nikan o uihkakeh',
+# Futuro:
+	"traeré":'nikan ni uihkaz',
+	"traerás":'nikan ti uihkaz',
+	"traerá":'nikan uihkaz',
+	"traeremos":'nikan ti uihkazkeh',
+	"traerán":'nikan an uihkazkeh',
+	"traerán":'nikan uihkazkeh',
+# Subjuntivo - Presente:
+	"traiga":'nikan ni uihkaz',
+	"traigas":'nikan ti uihkaz',
+	"traiga":'nikan uihkaz',
+	"traigamos":'nikan ti uihkazkeh',
+	"traigan":'nikan an uihkazkeh',
+	"traigan":'nikan uihkazkeh',
+# Subjuntivo - Pasado - ra:
+	"trajera":'nikan ni uihkaz',
+	"trajeras":'nikan ti uihkaz',
+	"trajera":'nikan uihkaz',
+	"trajéramos":'nikan ti uihkazkeh',
+	"trajeran":'nikan an uihkazkeh',
+	"trajeran":'nikan uihkazkeh',
+# Subjuntivo - Pasado - se:
+	"trajese":'nikan ni uihkaz',
+	"trajeses":'nikan ti uihkaz',
+	"trajese":'nikan uihkaz',
+	"trajésemos":'nikan ti uihkazkeh',
+	"trajesen":'nikan an uihkazkeh',
+	"trajesen":'nikan uihkazkeh',
+# Subjuntivo - Futuro - re:
+	"trajere":'nikan ni uihkaz',
+	"trajeres":'nikan ti uihkaz',
+	"trajere":'nikan uihkaz',
+	"trajéremos":'nikan ti uihkazkeh',
+	"trajeren":'nikan an uihkazkeh',
+	"trajeren":'nikan uihkazkeh',
+# Copretérito / Pasado imperfecto:
+	"traía":'nikan ni uihkaya',
+	"traías":'nikan ti uihkaya',
+	"traía":'nikan uihkaya',
+	"traíamos":'nikan ti uihkayakeh',
+	"traían":'nikan an uihkayakeh',
+	"traían":'nikan uihkayakeh',
+# Pospretérito / Pasado hipotético:
+	"traería":'nikan ni uihkazya',
+	"traerías":'nikan ti uihkazya',
+	"traería":'nikan uihkazya',
+	"traeríamos":'nikan ti uihkazyakeh',
+	"traerían":'nikan an uihkazyakeh',
+	"traerían":'nikan uihkazyakeh',

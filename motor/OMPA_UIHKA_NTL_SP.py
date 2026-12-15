@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+# Imperativo:
+	"ompa xiuihka":'lleva',
+	"ompa xiuihkah":'lleven',
+# Infinitivo:
+	"ompa uihka":'llevar',
+# Participio:
+	"ompa uihkak":'llevada',
+	"ompa uihkak":'llevado',
+# Presente:
+	"ompa ni uihka":'llevo',
+	"ompa ti uihka":'llevas',
+	"ompa uihka":'lleva',
+	"ompa ti uihkah":'llevamos',
+	"ompa an uihkah":'llevan',
+	"ompa uihkah":'llevan',
+# Pasado / Pretérito:
+	"ompa on iuihkak":'llevé',
+	"ompa oti uihkak":'llevaste',
+	"ompa o uihkak":'llevó',
+	"ompa oti uihkakeh":'llevamos',
+	"ompa oan uihkakeh":'llevaron',
+	"ompa o uihkakeh":'llevaron',
+# Futuro:
+	"ompa ni uihkaz":'llevaré',
+	"ompa ti uihkaz":'llevarás',
+	"ompa uihkaz":'llevará',
+	"ompa ti uihkazkeh":'llevaremos',
+	"ompa an uihkazkeh":'llevarán',
+	"ompa uihkazkeh":'llevarán',
+# Subjuntivo - Presente:
+	"ompa ni uihkaz":'lleve',
+	"ompa ti uihkaz":'lleves',
+	"ompa uihkaz":'lleve',
+	"ompa ti uihkazkeh":'llevemos',
+	"ompa an uihkazkeh":'lleven',
+	"ompa uihkazkeh":'lleven',
+# Subjuntivo - Pasado - ra:
+	"ompa ni uihkaz":'llevara',
+	"ompa ti uihkaz":'llevaras',
+	"ompa uihkaz":'llevara',
+	"ompa ti uihkazkeh":'lleváramos',
+	"ompa an uihkazkeh":'llevaran',
+	"ompa uihkazkeh":'llevaran',
+# Subjuntivo - Pasado - se:
+	"ompa ni uihkaz":'llevase',
+	"ompa ti uihkaz":'llevases',
+	"ompa uihkaz":'llevase',
+	"ompa ti uihkazkeh":'llevásemos',
+	"ompa an uihkazkeh":'llevasen',
+	"ompa uihkazkeh":'llevasen',
+# Subjuntivo - Futuro - re:
+	"ompa ni uihkaz":'llevare',
+	"ompa ti uihkaz":'llevares',
+	"ompa uihkaz":'llevare',
+	"ompa ti uihkazkeh":'lleváremos',
+	"ompa an uihkazkeh":'llevaren',
+	"ompa uihkazkeh":'llevaren',
+# Copretérito / Pasado imperfecto:
+	"ompa ni uihkaya":'llevaba',
+	"ompa ti uihkaya":'llevabas',
+	"ompa uihkaya":'llevaba',
+	"ompa ti uihkayakeh":'llevábamos',
+	"ompa an uihkayakeh":'llevaban',
+	"ompa uihkayakeh":'llevaban',
+# Pospretérito / Pasado hipotético:
+	"ompa ni uihkazya":'llevaría',
+	"ompa ti uihkazya":'llevarías',
+	"ompa uihkazya":'llevaría',
+	"ompa ti uihkazyakeh":'llevaríamos',
+	"ompa an uihkazyakeh":'llevarían',
+	"ompa uihkazyakeh":'llevarían',

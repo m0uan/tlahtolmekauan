@@ -1126,7 +1126,7 @@ BELONGING_PREFIXES = {'no', 'mo', 'i', 'to', 'anmo', 'in'}
 FIXED_PHRASES_SP_TO_NTL = {'salvo conducto': 'aztli', 'rosa': 'xokoxochitl', 'color rosa': 'tlapaltik', 'sin problema': 'amotla ouihyotl', 'tuvo que trasladarse allí con sus hijas': 'ompa ika i pilkoneuan o mo olitik', 'les dijo que no les quedaba más remedio que aprender a labrar la tierra': 'o kin ihtok tlen izel tzalotizkehtza tlalteteki', 'buena comida de maíz y frijol': 'ezentlakualli', 'comida de maíz y frijol': 'ezentlakualli'}
 FIXED_PHRASES_SP_TO_NTL.update({'a través de': 'ipal', 'por medio de': 'ipal', 'a lo largo de': 'ipal', 'mujer joven': 'ziuatl', 'mujer madura': 'zouatl', 'hombre joven': 'telpochtli', 'mujer joven': 'ziuatl', 'mujer madura': 'zouatl', 'hombre joven': 'telpochtli', 'pequeña flor': 'xochipilli', 'siete días': 'ilhuchikome', 'hacer buches': 'akamak olinipacho', 'buches hacer': 'akamak olinipacho', 'bomba para rociar': 'achiuazmalaz', 'bomba de rociar': 'auachikmalaz', 'bolsa de mujer': 'chikipiltlapalli', 'bolso de mujer': 'chikipiltlapalli', 'bodega ubicada': 'kouakan', 'bodega temporal': 'kouhman', 'bodega nueva': 'kouhyan', 'bodega de resguardo': 'kouiko', 'bebida provechosa': 'akotzatzalik', 'bajada de agua': 'achapantla', 'azúcar blanca': 'iztaktzopelnextli', 'aún no pertenece': 'amoakua', 'aún no': 'amoak', 'atracción gravitatoria': 'etikyotl', 'atracción metálica': 'tepozanayotl', 'atorar en árbol': 'kuaukui', 'atorar en árbol': 'kuaukuakan', 'animal semejante a la garduña': 'kakomiztli', 'alguien se sabe': 'akinmomati', 'algo sobre puesto de': 'apan', 'a lado': 'itlak', 'a su lado': 'itlak', 'aire fuerte': 'ehekachikaua', 'adornos de papel': 'amaneapanaluan', 'adorno de papel': 'amaneapanalli', 'abundancia de agua': 'atlanyotl', 'abundancia de agua': 'atlan', 'azul intenso': 'yayauhxiuhtik', 'azul suave': 'tzinxiuhtik', 'verde intenso': 'xoxohtik', 'verde suave': 'tzinxohtik', 'rojo intenso': 'chichiltik', 'rojo suave': 'tzinchiltik', 'rosa mexicano': 'tlatlapaltik', 'amarillo intenso': 'kokoztik', 'amarillo suave': 'tzinkoztik', 'mi cama azul': 'no xiuhtik tlapech', 'me dejé yo mi cama azul': 'onimo kauk no xiuhtik tlapech', 'a mí': 'nech', 'a ti': 'mitz', 'a ella': 'yehua', 'a él': 'yehua', 'a nosotras': 'tech', 'a nosotros': 'tech', 'a ustedes': 'anmech', 'a ellas': 'yehuan', 'a ellos': 'yehuan', 'entre las piernas': 'metznepantla', 'pasado mañana': 'nimanmoztla'})
 PICAR_VARIANTES = {'picar': ['chiloa', 'uitzpani', 'chiuahtzoti'], 'punzar': ['uitzpani', 'chiuahtzoti'], 'pinchar': ['chiuahtzoti'], 'espinar': ['uitzpani', 'auaui']}
-LEXICALIZED_NOUN_COMPOUNDS_SP_TO_NTL = {'piedra del sol': 'tonaltetl', 'calendario azteca': 'tonaltetl', 'carbon de dinero': 'tekontekontli', 'dinero de carbon': 'tekontekontli', 'moneda de carbon': 'tekontekontli', 'billete de carbon': 'tekotekontli'}
+LEXICALIZED_NOUN_COMPOUNDS_SP_TO_NTL = {'jaguar de obsidiana': 'itzozelotl', 'piedra del sol': 'tonaltetl', 'calendario azteca': 'tonaltetl', 'carbon de dinero': 'tekontekontli', 'dinero de carbon': 'tekontekontli', 'moneda de carbon': 'tekontekontli', 'billete de carbon': 'tekotekontli'}
 REL_LINKERS_SP = {'de', 'del'}
 REL_ARTICLES_SP = {'el', 'la', 'los', 'las'}
 LEADING_ARTICLES_SP = {'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'}
@@ -2082,12 +2082,10 @@ def normalize_compound_key_sp(text: str) -> str:
 
 def strip_nominal_suffix_ntl(noun: str) -> str:
 	noun = (noun or '').strip()
-	if noun.endswith('tli'):
-		return noun[:-3]
-	if noun.endswith('li'):
-		return noun[:-2]
-	if noun.endswith('itl'):
-		return noun[:-3]
+	# La terminación glotal -itl se reconoce antes que -tl/-li.
+	for ending in ('itl', 'tli', 'li', 'tl'):
+		if noun.endswith(ending) and len(noun) > len(ending):
+			return noun[:-len(ending)]
 	return noun
 
 def split_relation_chunks_sp(tokens: list[str]) -> list[str]:
@@ -2136,7 +2134,9 @@ def resolve_noun_chunk_ntl(chunk_sp: str) -> str | None:
 	return None
 
 def compose_noun_pair_ntl(head_ntl: str, source_ntl: str) -> str:
-	return strip_nominal_suffix_ntl(source_ntl) + head_ntl
+	root = strip_nominal_suffix_ntl(source_ntl)
+	# Se conserva íntegro el sustantivo principal y se antepone la raíz.
+	return root + head_ntl
 
 def build_multi_noun_compound_ntl(chunks_ntl: list[str]) -> str | None:
 	if not chunks_ntl:
@@ -3903,10 +3903,11 @@ def build_ntl_finite_verb(root_ntl: str, time: str | None, person: str, number: 
 	if time == 'Past':
 		past_root = root_ntl
 
-		# 'maka' conserva la vocal final al formar el pretérito:
+		# 'chiua' conserva su -a al formar el pretérito: chiua + k -> chiuak.
+		# 'maka' también conserva la vocal final al formar el pretérito:
 		# maka + k -> makak. La regla también cubre raíces estructuradas
 		# que terminan en -maka, sin alterar verbos como ititi o machilia.
-		if past_root.endswith(('maka', 'tlakua', 'peua')):
+		if past_root == 'chiua' or past_root.endswith(('maka', 'tlakua', 'peua')):
 			# maka + k -> makak; tlakua + k -> tlakuak; peua + k -> peuak.
 			pass
 		elif past_root in FINAL_I_PRESERVING_VERB_ROOTS_NTL or past_root.endswith('iti'):
@@ -4013,18 +4014,21 @@ def build_ntl_expression(structure, show_null_subject=False):
 		result = result.replace('ti tlamati', 'titlamati')
 		result = re.sub('\\s+', ' ', result).strip()
 
-		# La partícula de pasado 'o' permanece independiente y ocupa una
-		# posición fija: al inicio, salvo cuando hay pronombre visible; en ese
-		# caso se coloca inmediatamente después del pronombre.
+		# En segunda persona plural del pasado, la o- se antepone
+		# al semipronombre an, nunca a la forma verbal: oan chiuakeh.
+		# Los otros sujetos mantienen su tratamiento previo en este módulo.
 		tokens = result.split()
 		if 'o' in tokens:
 			tokens = [tk for tk in tokens if tk != 'o']
-			visible_index = next(
-				(i for i, tk in enumerate(tokens) if tk == visible_pronoun),
-				None
-			) if visible_pronoun else None
-			insert_at = visible_index + 1 if visible_index is not None else 0
-			tokens.insert(insert_at, 'o')
+			if (person, number) == ('2', 'pl') and 'an' in tokens:
+				tokens[tokens.index('an')] = 'oan'
+			else:
+				visible_index = next(
+					(i for i, tk in enumerate(tokens) if tk == visible_pronoun),
+					None
+				) if visible_pronoun else None
+				insert_at = visible_index + 1 if visible_index is not None else 0
+				tokens.insert(insert_at, 'o')
 			result = ' '.join(tokens)
 		result = re.sub('\\bmo\\s+(oni|oti|oan|ni|ti|an|xi|xon|xokon)\\s+mo\\s+\\b', '\\1 mo ', result)
 		result = re.sub('\\bmo\\s+(oni|oti|oan|ni|ti|an|xi|xon|xokon)\\s+', '\\1 mo ', result)
@@ -6087,6 +6091,10 @@ def translate_sp_to_ntl(sp_text, mode='Auto', person='Auto', number='Auto', imp_
 	exact_expression = lookup_exact_sp_ntl_expression(sp_text)
 	if exact_expression:
 		return exact_expression
+	# Regla productiva para grupos nominales «sustantivo de sustantivo».
+	compound = detect_noun_compound_phrase_sp(sp_text, normalize_input_sp(sp_text).split())
+	if compound:
+		return compound
 	original_multiline_text = sp_text or ''
 
 	explicit_present_result = resolve_explicit_subject_present_sp_to_ntl(
@@ -6506,6 +6514,15 @@ def translate_sp_to_ntl(sp_text, mode='Auto', person='Auto', number='Auto', imp_
 		if exact_value:
 			exact_value = _separate_dictionary_semipronoun_ntl(exact_value)
 
+			# Con pronombre explícito, el atajo léxico de dos palabras también
+			# necesita conocer el tiempo de la forma verbal («ustedes hicieron»).
+			# El diccionario puede contener la variante de tercera persona
+			# ochiuakeh, pero no se debe dejar la o- delante del verbo al añadir an-.
+			if exact_pronoun and exact_time is None:
+				_, _, _, exact_time = detect_finite_verb([exact_verb_token])
+				if exact_time is None:
+					_, _, _, exact_time = detect_regular_verb([exact_verb_token])
+
 			# Pronombre pospuesto: forma imperativa con pronombre explícito.
 			# inicia tú -> tehuatl xi peua
 			if exact_postposed_pronoun and exact_subject == ('2', 'sg'):
@@ -6522,6 +6539,15 @@ def translate_sp_to_ntl(sp_text, mode='Auto', person='Auto', number='Auto', imp_
 
 			if person_number:
 				semi = choose_semipronoun(*person_number)
+				# Cuando la equivalencia de pasado está en tercera persona
+				# (ochiuakeh), reasignar su o- al semipronombre explícito:
+				# ustedes hicieron -> anmehuan oan chiuakeh.
+				if (
+					exact_time == 'Past' and semi != '∅'
+					and exact_value.startswith('o')
+					and not exact_value.startswith(('o ni ', 'o ti ', 'o an ', 'oni ', 'oti ', 'oan '))
+				):
+					exact_value = exact_value[1:].lstrip()
 				if semi != '∅' and not exact_value.startswith((semi + ' ', 'o' + semi + ' ', 'o ' + semi + ' ')):
 					exact_value = semi + ' ' + exact_value
 

@@ -230,3 +230,12 @@
 		line-height: 1.55;
 	}
 }
+
+/* Separación moderada entre párrafos de las secciones de lectura */
+.guide-prose p {
+	margin: 0 0 0.7rem;
+}
+
+.guide-prose p:last-child {
+	margin-bottom: 0;
+}

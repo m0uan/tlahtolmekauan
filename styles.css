@@ -984,8 +984,7 @@ body.suggestion-modal-open {
 
 /* ==========================================================
    CONTENIDO AUDIOVISUAL
-   Video + ejemplos de pronunciación
-   4 reproductores en una sola fila
+   Dos videos paralelos + ejemplos de pronunciación debajo
    ========================================================== */
 
 .project-audiovisual {
@@ -1031,18 +1030,24 @@ body.suggestion-modal-open {
   line-height: 1.6;
 }
 
-.project-audiovisual-layout {
+.project-videos-grid {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 38px);
   align-items: start;
+  margin-bottom: 34px;
 }
 
 .project-video-column,
 .project-audio-column {
   min-width: 0;
+}
+
+.project-audio-column {
+  position: relative;
+  z-index: 1;
 }
 
 .project-media-topline {
@@ -1081,25 +1086,19 @@ body.suggestion-modal-open {
 }
 
 .project-video-frame {
-  position: relative;
-  width: min(360px, 100%);
-  aspect-ratio: 9 / 16;
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  margin: 0 !important;
   overflow: hidden;
-  margin: 0 auto;
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
-  background: #000;
-  box-shadow:
-    0 22px 55px rgba(0, 0, 0, .36),
-    0 0 30px rgba(99, 227, 205, .08);
+  border-radius: 18px;
 }
 
 .project-video-frame iframe {
-  position: absolute;
-  inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
   border: 0;
 }
 
@@ -1210,18 +1209,8 @@ body.suggestion-modal-open {
 }
 
 @media (max-width: 1180px) {
-  .project-audiovisual-layout {
-    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
-  }
-
-  .project-audio-column {
-    overflow-x: auto;
-    padding-bottom: 8px;
-  }
-
   .pronunciation-audio-grid {
-    grid-template-columns: repeat(4, minmax(190px, 1fr));
-    min-width: 790px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1232,27 +1221,19 @@ body.suggestion-modal-open {
     border-radius: 20px;
   }
 
-  .project-audiovisual-layout {
+  .project-videos-grid {
     grid-template-columns: 1fr;
     gap: 30px;
+    margin-bottom: 30px;
   }
 
   .project-video-frame {
-    width: min(340px, 100%);
+    width: 100% !important;
     border-radius: 16px;
   }
 
-  .project-audio-column {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 10px;
-  }
-
   .pronunciation-audio-grid {
-    grid-template-columns: repeat(4, 220px);
-    min-width: max-content;
-    width: max-content;
-    gap: 12px;
+    grid-template-columns: 1fr;
   }
 
   .pronunciation-audio-card p {

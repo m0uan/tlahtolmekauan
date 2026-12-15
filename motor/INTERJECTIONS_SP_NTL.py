@@ -4,6 +4,9 @@
 INTERJECTIONS_SP_NTL = {
 	"hola":'panolti',
 	"adiós":'to itazkeh',
+	"fiú":'ik tlamik',
+	"al fin":'ik tlamik',
+	"al final":'ik tlamik',
 	"ay":'ay',
 	"ah":'ah',
 	"oh":'o',
@@ -28,5 +31,6 @@ INTERJECTIONS_SP_NTL = {
 	"híjole": "izamik",
 	"no mames": "nmms",
 	"no manches": "nmms",
-	"ah chinga": "ah chinga"
+	"ah chinga": 'ah chinga',
+	"a otra cosa mariposa":'okze tlaitl ma chiuah'
 }

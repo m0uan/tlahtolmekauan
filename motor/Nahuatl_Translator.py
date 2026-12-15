@@ -862,6 +862,10 @@ AMBIGUOUS_SP_EQUIVALENCES = {
 PRONOUN_MAP_SP = {'yo': ('1', 'sg'), 'tú': ('2', 'sg'), 'él': ('3', 'sg'), 'ella': ('3', 'sg'), 'nosotras': ('1', 'pl'), 'nosotros': ('1', 'pl'), 'ustedes': ('2', 'pl'), 'ellas': ('3', 'pl'), 'ellos': ('3', 'pl')}
 SEMIPRONOUN_MAP_NTL = {('1', 'sg'): 'ni', ('2', 'sg'): 'ti', ('3', 'sg'): '∅', ('1', 'pl'): 'ti', ('2', 'pl'): 'an', ('3', 'pl'): '∅'}
 REFLEXIVE_MAP_SP_TO_NTL = {'me': 'nimo', 'te': 'timo', 'se': '∅mo', 'nos': 'timo'}
+# Verbos con experimentante dativo: su clítico no funciona como objeto directo.
+# Se limita esta reinterpretación a verbos documentados con ese marco para no
+# alterar construcciones transitivas como «no me mira».
+DATIVE_EXPERIENCER_VERBS_SP = {'gustar', 'importar', 'interesar'}
 DIRECT_OBJECT_MAP_SP_TO_NTL = {'a mí': 'nech', 'mí': 'nech', 'a ti': 'mitz', 'ti': 'mitz', 'a ella': 'ki', 'a él': 'ki', 'a nosotras': 'tech', 'a nosotros': 'tech', 'a ustedes': 'anmech', 'a ellas': 'kin', 'a ellos': 'kin'}
 CLITIC_OBJECT_MAP_SP_TO_NTL = {'me': 'nech', 'te': 'mitz', 'nos': 'tech', 'le': 'ki', 'les': 'anmech', 'lo': 'ki', 'la': 'ki', 'los': 'kin', 'las': 'kin'}
 DOUBLE_CLITIC_OBJECT_MAP_SP_TO_NTL = {'melo': 'nech ki', 'mela': 'nech ki', 'melos': 'nech kin', 'melas': 'nech kin', 'telo': 'mitz ki', 'tela': 'mitz ki', 'telos': 'mitz kin', 'telas': 'mitz kin', 'selo': 'mo ki', 'sela': 'mo ki', 'selos': 'mo kin', 'selas': 'mo kin', 'noslo': 'tech ki', 'nosla': 'tech ki', 'noslos': 'tech kin', 'noslas': 'tech kin'}
@@ -1069,6 +1073,186 @@ def build_compound_participle_ntl(
 	return " ".join(p for p in parts if p).strip()
 
 
+def _ntl_root_from_spanish_participle(participle_sp: str) -> str | None:
+	"""Resuelve la raíz náhuatl de un participio registrado o regular.
+
+	Primero respeta ``ado_ido``. Si falta una entrada, obtiene infinitivos
+	regulares posibles y sólo acepta los que ya tienen raíz en los diccionarios
+	verbales del motor.
+	"""
+	participle = normalize_input_sp(str(participle_sp or '')).strip()
+	if not participle:
+		return None
+	registered = first_variant(tolerant_lookup(participle, ado_ido))
+	if registered:
+		return compound_verb_root_ntl(canonical_compound_participle_ntl(registered))
+
+	# Participios irregulares: se identifica el infinitivo y se recupera su raíz
+	# del léxico verbal ya existente; la forma irregular no se conjuga como verbo
+	# simple ni se aproxima con una terminación regular.
+	irregular_participle_to_infinitive = {
+		'abierto': 'abrir', 'cubierto': 'cubrir', 'descubierto': 'descubrir',
+		'encubierto': 'encubrir', 'escrito': 'escribir', 'inscrito': 'inscribir',
+		'descrito': 'describir', 'prescrito': 'prescribir', 'proscrito': 'proscribir',
+		'suscrito': 'suscribir', 'adscrito': 'adscribir',
+		'hecho': 'hacer', 'deshecho': 'deshacer', 'rehecho': 'rehacer',
+		'satisfecho': 'satisfacer', 'dicho': 'decir', 'contradicho': 'contradecir',
+		'predicho': 'predecir', 'muerto': 'morir', 'puesto': 'poner',
+		'compuesto': 'componer', 'contrapuesto': 'contraponer', 'dispuesto': 'disponer',
+		'impuesto': 'imponer', 'opuesto': 'oponer', 'pospuesto': 'posponer',
+		'propuesto': 'proponer', 'repuesto': 'reponer', 'supuesto': 'suponer',
+		'resuelto': 'resolver', 'absuelto': 'absolver', 'disuelto': 'disolver',
+		'roto': 'romper', 'visto': 'ver', 'previsto': 'prever', 'revisto': 'rever',
+		'provisto': 'proveer', 'vuelto': 'volver', 'devuelto': 'devolver',
+		'envuelto': 'envolver', 'revuelto': 'revolver', 'impreso': 'imprimir',
+		'frito': 'freír', 'preso': 'prender',
+	}
+	participle_base = participle
+	if participle.endswith(('as', 'os')):
+		participle_base = participle[:-2] + 'o'
+	elif participle.endswith('a'):
+		participle_base = participle[:-1] + 'o'
+	infinitive = irregular_participle_to_infinitive.get(participle_base)
+	if infinitive:
+		for mapping in (INFINITIVE_VERBS_SP_TO_NTL, CORE_VERBS_SP_TO_NTL):
+			value = first_variant(tolerant_lookup(infinitive, mapping))
+			if value:
+				return compound_verb_root_ntl(canonical_compound_participle_ntl(value))
+
+	match = re.fullmatch(r'(.+?)(?:ad[oa]s?|id[oa]s?)', participle)
+	if not match:
+		return None
+	stem = match.group(1)
+	if re.search(r'ad[oa]s?$', participle):
+		candidates = [stem + 'ar']
+	else:
+		# La terminación -ido puede proceder de verbos en -er o -ir; se consulta
+		# el inventario existente y no se inventa una raíz si ninguna coincide.
+		candidates = [stem + 'er', stem + 'ir']
+	for infinitive in candidates:
+		for mapping in (INFINITIVE_VERBS_SP_TO_NTL, CORE_VERBS_SP_TO_NTL):
+			value = first_variant(tolerant_lookup(infinitive, mapping))
+			if value:
+				return compound_verb_root_ntl(canonical_compound_participle_ntl(value))
+	return None
+
+
+def _translate_leading_adverb_present_perfect_sp_to_ntl(text: str) -> str | None:
+	"""Traduce adverbio inicial + presente perfecto como una unidad delimitada.
+
+	Esta ruta sigue la plantilla solicitada ``aik ye + sujeto + participio`` y
+	no interviene si falta el adverbio, el auxiliar o el participio final.
+	"""
+	tokens = normalize_input_sp(text).split()
+	if len(tokens) < 3:
+		return None
+
+	i = 0
+	adverbs = []
+	while i < len(tokens):
+		value = first_variant(tolerant_lookup(tokens[i], ADVERBS_SP_NTL))
+		if not value:
+			break
+		adverbs.append(str(value).strip())
+		i += 1
+	if not adverbs:
+		return None
+
+	visible_pronoun = None
+	subject = None
+	if i < len(tokens) and tokens[i] in PRONOUN_MAP_SP:
+		visible_pronoun = VISIBLE_PRONOUN_MAP_SP_TO_NTL.get(tokens[i])
+		subject = PRONOUN_MAP_SP[tokens[i]]
+		i += 1
+	if i + 2 != len(tokens):
+		return None
+
+	auxiliary = tokens[i]
+	auxiliary_data = COMPOUND_AUXILIARIES_SP.get(auxiliary)
+	if not auxiliary_data or auxiliary_data.get('compound_kind') != 'present_perfect':
+		return None
+	if subject is None:
+		subject = auxiliary_data['subject']
+	root = _ntl_root_from_spanish_participle(tokens[i + 1])
+	if not root:
+		return None
+
+	_, number = subject
+	verb = fuse_k(root, 'k')
+	if number == 'pl':
+		verb = fuse_k(verb, 'keh')
+	parts = [*adverbs, 'ye']
+	if visible_pronoun:
+		parts.append(visible_pronoun)
+	semi = compound_subject_semipronoun(subject)
+	if semi:
+		parts.append(semi)
+	parts.append(verb)
+	return ' '.join(parts)
+
+
+def _translate_adverb_pluperfect_sp_to_ntl(
+	text: str,
+	person: str = 'Auto',
+	number: str = 'Auto',
+) -> str | None:
+	"""Resuelve adverbio + pluscuamperfecto sin tocar otros tiempos compuestos.
+
+	Admite el pronombre español antes o después del adverbio. La salida coloca
+	``aik achto`` antes del sujeto y forma el verbo en copretérito, con ``-yah``
+	para plural, de acuerdo con la plantilla solicitada para esta construcción.
+	"""
+	tokens = normalize_input_sp(text).split()
+	if len(tokens) < 3:
+		return None
+
+	i = 0
+	visible_pronoun = None
+	subject = None
+	if tokens[i] in PRONOUN_MAP_SP:
+		visible_pronoun = VISIBLE_PRONOUN_MAP_SP_TO_NTL.get(tokens[i])
+		subject = PRONOUN_MAP_SP[tokens[i]]
+		i += 1
+
+	adverb = first_variant(tolerant_lookup(tokens[i], ADVERBS_SP_NTL))
+	if not adverb:
+		return None
+	i += 1
+	if subject is None and i < len(tokens) and tokens[i] in PRONOUN_MAP_SP:
+		visible_pronoun = VISIBLE_PRONOUN_MAP_SP_TO_NTL.get(tokens[i])
+		subject = PRONOUN_MAP_SP[tokens[i]]
+		i += 1
+	if i + 2 != len(tokens):
+		return None
+
+	auxiliary = tokens[i]
+	auxiliary_data = COMPOUND_AUXILIARIES_SP.get(auxiliary)
+	if not auxiliary_data or auxiliary_data.get('compound_kind') != 'pluperfect':
+		return None
+	if subject is None:
+		subject = auxiliary_data['subject']
+		# «había» es ambiguo entre primera y tercera persona; cuando el usuario
+		# selecciona persona/número en el motor, esa selección resuelve la lectura.
+		if person in {'1', '2', '3'}:
+			subject = (person, subject[1])
+		if number in {'sg', 'pl'}:
+			subject = (subject[0], number)
+	root = _ntl_root_from_spanish_participle(tokens[i + 1])
+	if not root:
+		return None
+
+	_, number = subject
+	verb = root + ('yah' if number == 'pl' else 'ya')
+	parts = [str(adverb).strip(), 'achto']
+	if visible_pronoun:
+		parts.append(visible_pronoun)
+	semi = compound_subject_semipronoun(subject)
+	if semi:
+		parts.append(semi)
+	parts.append(verb)
+	return ' '.join(part for part in parts if part)
+
+
 def detect_compound_participle_sp(
 	tokens: list[str],
 	explicit_subject: tuple[str, str] | None = None,
@@ -1150,6 +1334,32 @@ def detect_compound_participle_sp(
 
 	return None
 
+
+def is_haber_participle_fallback_sp(tokens: list[str], verb_sp: str) -> bool:
+	"""Reconoce participios léxicos tras haber cuando falta su entrada en ado_ido.
+
+	La vía principal de tiempos compuestos sigue siendo detect_compound_participle_sp.
+	Este respaldo sólo evita que un participio ya reconocido por sp_ntl se vuelva a
+	conjugar como presente (p. ej. interesado -> ihuanik -> ihuaniki).
+	"""
+	participle = normalize_input_sp(str(verb_sp or "")).strip()
+	if not participle:
+		return False
+
+	participle_known = bool(tolerant_lookup(participle, ado_ido))
+	if not participle_known:
+		regular_participle = re.search(r"(?:ad[oa]s?|id[oa]s?)$", participle)
+		participle_known = bool(regular_participle and tolerant_lookup(participle, sp_ntl))
+	if not participle_known:
+		return False
+
+	for index, token in enumerate(tokens):
+		if normalize_input_sp(str(token or "")).strip() != participle:
+			continue
+		if index > 0 and tokens[index - 1] in COMPOUND_AUXILIARIES_SP:
+			return True
+	return False
+
 BELONGING_NOUN_CONTEXT_SP_TO_NTL = {'casa': 'kalli', 'hogar': 'chantli'}
 QUESTION_MARKERS_SP_TO_NTL = {'question_open': 'koch'}
 LOCATIVE_MAP_SP_TO_NTL = {'bajo': 'tzin', 'debajo': 'tzin', 'dentro': 'itek', 'adentro': 'itek'}
@@ -1167,13 +1377,17 @@ LEXICALIZED_NOUN_COMPOUNDS_SP_TO_NTL = {'jaguar de obsidiana': 'itzozelotl', 'pi
 REL_LINKERS_SP = {'de', 'del'}
 REL_ARTICLES_SP = {'el', 'la', 'los', 'las'}
 LEADING_ARTICLES_SP = {'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'}
-CORE_VERBS_SP_TO_NTL = {'allá': 'ompa', 'allí': 'ompa', 'ver': 'ita', 'querer': 'neki', 'amar': 'tlazohtla', 'volar': 'patlani', 'recargar': 'onmamaua', 'preservar': 'tlanemonyau', 'resistir': 'chikaua', 'avanzar': 'nehnemi', 'decir': 'ilia', 'decidir': 'iltlakui', 'expresar': 'ihto', 'hablar': 'tlahto', 'llamar': 'notza', 'platicar': 'nonotza', 'preguntar': 'tlahtlania', 'responder': 'nankilia', 'afirmar': 'kemilia', 'negar': 'amoihto', 'caer': 'uetzka', 'cargar': 'mamaua', 'ir': 'yau', 'venir': 'uala', 'pasar': 'pano', 'entrar': 'kalakia', 'salir': 'kiza', 'subir': 'eua', 'bajar': 'temo', 'caer': 'uetzka', 'llegar': 'ehko', 'caminar': 'nehnemi', 'viajar': 'ohtotoka', 'correr': 'cholo', 'existir': 'ka', 'tener': 'pia', 'haber': 'onka', 'vivir': 'nemi', 'morir': 'miki', 'nacer': 'ixua', 'descansar': 'zeui', 'crecer': 'izkaltia', 'hacer': 'chiua', 'usar': 'kehua', 'dejar': 'kaua', 'permitir': 'kaua', 'poner': 'tlalia', 'colocar': 'kania', 'abrir': 'tlapo', 'cerrar': 'tzakua', 'lavar': 'tlapaka', 'buscar': 'temo', 'llenar': 'temi', 'trabajar': 'tekiti', 'transformar': 'xolo', 'dividir': 'zezeki', 'unir': 'uania', 'llevar': 'uihka', 'traer': 'uihka', 'tapar': 'tlapa', 'dar': 'maka', 'acercar': 'naua', 'comer': 'tlakua', 'beber': 'koni', 'respirar': 'ihiyotia', 'dormir': 'kochi', 'poseer': 'u', 'poder': 'ueli', 'llover': 'kiaui', 'pensar': 'tlalnamiki', 'imaginar': 'izpanilyo', 'conocer': 'ixmati', 'creer': 'neltoka', 'saber': 'mati', 'recordar': 'ilnamiki', 'cantar': 'kuika', 'reír': 'uetzka', 'llorar': 'choka', 'sorprender': 'izamiki', 'asustar': 'mauhtia', 'molestar': 'kuezo', 'alegrar': 'paktia', 'entristecer': 'yolkoko'}
+CORE_VERBS_SP_TO_NTL = {'allá': 'ompa', 'allí': 'ompa', 'ver': 'ita', 'querer': 'neki', 'amar': 'tlazohtla', 'volar': 'patlani', 'recargar': 'onmamaua', 'preservar': 'tlanemonyau', 'resistir': 'chikaua', 'avanzar': 'nehnemi', 'decir': 'ilia', 'decidir': 'iltlakui', 'expresar': 'ihto', 'hablar': 'tlahto', 'llamar': 'notza', 'platicar': 'nonotza', 'preguntar': 'tlahtlania', 'responder': 'nankilia', 'afirmar': 'kemilia', 'negar': 'amoihto', 'caer': 'uetzka', 'cargar': 'mamaua', 'ir': 'yau', 'venir': 'uala', 'pasar': 'pano', 'entrar': 'kalakia', 'salir': 'kiza', 'subir': 'eua', 'bajar': 'temo', 'caer': 'uetzka', 'llegar': 'ehko', 'caminar': 'nehnemi', 'viajar': 'ohtotoka', 'correr': 'cholo', 'existir': 'ka', 'tener': 'pia', 'haber': 'onka', 'vivir': 'nemi', 'morir': 'miki', 'nacer': 'ixua', 'descansar': 'zeui', 'crecer': 'izkaltia', 'hacer': 'chiua', 'usar': 'kehua', 'dejar': 'kaua', 'permitir': 'kaua', 'poner': 'tlalia', 'colocar': 'kania', 'abrir': 'tlapo', 'cerrar': 'tzakua', 'lavar': 'tlapaka', 'buscar': 'temo', 'llenar': 'temi', 'trabajar': 'tekiti', 'transformar': 'xolo', 'dividir': 'zezeki', 'unir': 'uania', 'llevar': 'uihka', 'traer': 'uihka', 'tapar': 'tlapa', 'dar': 'maka', 'acercar': 'naua', 'comer': 'tlakua', 'beber': 'koni', 'respirar': 'ihiyotia', 'dormir': 'kochi', 'poseer': 'ua', 'poder': 'ueli', 'llover': 'kiaui', 'pensar': 'tlalnamiki', 'imaginar': 'izpanilyo', 'conocer': 'ixmati', 'creer': 'neltoka', 'saber': 'mati', 'recordar': 'ilnamiki', 'cantar': 'kuika', 'reír': 'uetzka', 'llorar': 'choka', 'sorprender': 'izamiki', 'asustar': 'mauhtia', 'molestar': 'kuezo', 'alegrar': 'paktia', 'entristecer': 'yolkoko'}
 INFINITIVE_VERBS_SP_TO_NTL = {'abarcar': 'pacho', 'abatir': 'achikopala', 'abrazar': 'pacho', 'abrir': 'tlapo', 'abrir': 'tlapoa', 'abusar': 'achpaniua', 'acabar': 'tlami', 'aceptar': 'zelia', 'acercar': 'naua', 'acertar': 'xihia', 'aclarar': 'chipaua', 'acumular': 'achpania', 'adeudar': 'uihkilia', 'adulterar': 'akaui', 'afirmar': 'kemaihto', 'afirmar': 'kemili', 'afirmar': 'kemilia', 'agitar': 'olinia', 'ahogar': 'amiku', 'alcanzar': 'azi', 'alegrar': 'paktia', 'amar': 'tlazohtla', 'analizar': 'ihiztliko', 'anticipar': 'achto', 'apuntar': 'ahxiltia', 'aromatizar': 'ahuikaua', 'asombrar': 'iza', 'asustar': 'mauhtia', 'atacar': 'yaochiua', 'avanzar': 'nehnemi', 'bailar': 'ihtotia', 'bajar': 'temo', 'bajar': 'temoa', 'bañar': 'altia', 'beber': 'konia', 'bloquear': 'amokaua', 'buscar': 'temo', 'buscar': 'temoa', 'caer': 'uetzka', 'cambiar': 'pala', 'caminar': 'nehnemi', 'cantar': 'kuika', 'cargar': 'mamaua', 'cegar': 'ixmiktia', 'cerrar': 'tzakua', 'colar': 'amimina', 'colocar': 'kania', 'combidar': 'tzitzahtzihko', 'comer': 'tlakua', 'compartir': 'tzitzahtzihko', 'comprobar': 'itachiua', 'confundir': 'amoixmatiua', 'conocer': 'ixmati', 'conocer': 'tlamati', 'contaminar': 'akaui', 'contar': 'poua', 'controlar': 'chikaua', 'convencer': 'neltokachiua', 'correr': 'cholo', 'crear': 'chichiua', 'crecer': 'izkaltia', 'creer': 'neltoka', 'dar': 'maka', 'deber': 'uihkili', 'decidir': 'iltlakui', 'decir': 'ihto', 'decir': 'ilia', 'dejar': 'kaua', 'descansar': 'zeui', 'desear': 'eheleuia', 'deslizar': 'alaua', 'despertar': 'iza', 'detener': 'kehtza', 'dividir': 'zezeki', 'dormir': 'kochi', 'ejecutar': 'chiua', 'elaborar': 'chichiua', 'elevar': 'eua', 'embarcar': 'akalko', 'empapar': 'alou', 'encorbar': 'ahkolkui', 'enfriar': 'zezeui', 'ensuciar': 'tzoyo', 'entrar': 'kalaki', 'entrar': 'kalakia', 'entregar': 'maka', 'entristecer': 'yolkoko', 'erigir': 'eua', 'esperar': 'chia', 'establecer': 'tlali', 'estar': 'ka', 'exagerar': 'achtokzepa', 'exhortar': 'ahuania', 'exhortar': 'ahuia', 'existir': 'ka', 'expresar': 'ihto', 'filtrar': 'amimina', 'fortalecer': 'chikaua', 'gustar': 'paki', 'haber': 'onka', 'habitar': 'chantia', 'hablar': 'tlahto', 'hacer': 'chiua', 'hervir': 'amana', 'humedecer': 'atia', 'humillar': 'achikuepala', 'hundir': 'akalakia', 'imaginar': 'izpanilyo', 'impedir': 'amokaua', 'iniciar': 'peua', 'injuriar': 'amokualtlahto', 'inspirar': 'yolnotza', 'insultar': 'amokualtlahto', 'invitar': 'izpanotza', 'ir': 'yaui', 'jalar': 'an a', 'lavar': 'tlapaka', 'levantar': 'eua', 'limitar': 'amokaua', 'llamar': 'notza', 'llegar': 'ehko', 'llenar': 'temi', 'llevar': 'uihka', 'llorar': 'choka', 'llover': 'kiaui', 'mentir': 'amonelo', 'mojar': 'atia', 'molestar': 'kuezo', 'morir': 'miki', 'mostrar': 'ititi', 'mover': 'oli', 'mover': 'olia', 'moverse': 'mooli', 'nacer': 'ixua', 'necesitar': 'neneki', 'negar': 'amoihto', 'negar': 'amotia', 'nombrar': 'toka', 'observar': 'tlachia', 'ofender': 'amokualtlahto', 'oler': 'ahuia', 'parar': 'kehtza', 'pasar': 'pano', 'pasar': 'panoa', 'pedir': 'ihtlania', 'pensar': 'tlalnamiki', 'perder': 'poliui', 'perfumar': 'ahuikaua', 'permitir': 'kaua', 'pesar': 'etia', 'pinchar': 'chiuahtzoti', 'platicar': 'nonotza', 'poder': 'ueli', 'poner': 'tlalia', 'poseer': 'ua', 'predecir': 'achtoilia', 'preguntar': 'tlahtlani', 'preguntar': 'tlahtlania', 'preservar': 'tlanemonyau', 'prevenir': 'achtochiua', 'progresar': 'ahkuana', 'prologar': 'achtopou', 'proteger': 'chimalhua', 'querer': 'neki', 'rebasar': 'achtou', 'recargar': 'onmamaua', 'rechazar': 'amotilanazneki', 'recordar': 'ilnamiki', 'regañar': 'ahu', 'resbalar': 'alaua', 'resistir': 'chikaua', 'respirar': 'ihiyotia', 'responder': 'nankili', 'responder': 'nankilia', 'reír': 'uetzka', 'saber': 'mati', 'salir': 'kiza', 'seguir': 'totoka', 'separar': 'tzo', 'ser': 'eyo', 'señalar': 'ahxiltia', 'sincerar': 'neltokaihto', 'sobresaltar': 'ahkomana', 'socavar': 'achikuepala', 'sopesar': 'eheua', 'soportar': 'chikoua', 'sorprender': 'izamiki', 'subir': 'eua', 'sumergir': 'akalakia', 'superar': 'achtoua', 'tapar': 'tlapa', 'temblar': 'olinia', 'tener': 'pia', 'terminar': 'tlami', 'trabajar': 'tekiti', 'traer': 'ualika', 'transformar': 'xolo', 'transformar': 'xoloa', 'ungir': 'ahalou', 'unir': 'uania', 'untar': 'ahalou', 'usar': 'kehua', 'velar': 'amokochiua', 'venir': 'uala', 'ver': 'ita', 'verificar': 'itachiya', 'viajar': 'htotoka', 'viajar': 'ohtotoka', 'vibrar': 'olinia', 'vivir': 'nemi', 'volar': 'patlani', 'zambullir': 'akalakia'}
 VERB_VARIANTS_SP_TO_NTL = {'decir': ['ihtoa', 'ilia'], 'expresar': ['ihto'], 'hablar': ['tlahto'], 'llamar': ['notza'], 'platicar': ['nonotza'], 'exhortar': ['ahuia', 'ahuania'], 'preguntar': ['tlahtlani', 'tlahtlania'], 'negar': ['amotia', 'amoihtoa'], 'afirmar': ['kemaihtoa', 'kemilia'], 'sincerar': ['neltokaihto'], 'mentir': ['amoneloa'], 'conocer': ['ixmati', 'tlamati']}
 SPECIAL_VERBS_SP = {'ser', 'estar', 'existir', 'tener', 'haber'}
 REGULAR_VERB_ENDINGS_SP = {'Present': [('o', ('1', 'sg')), ('as', ('2', 'sg')), ('a', ('3', 'sg')), ('amos', ('1', 'pl')), ('an', ('3', 'pl'))], 'Past': [('é', ('1', 'sg')), ('aste', ('2', 'sg')), ('ó', ('3', 'sg')), ('amos', ('1', 'pl')), ('aron', ('3', 'pl')), ('í', ('1', 'sg')), ('iste', ('2', 'sg')), ('ió', ('3', 'sg')), ('imos', ('1', 'pl')), ('ieron', ('3', 'pl'))], 'Future/Subj.': [('é', ('1', 'sg')), ('ás', ('2', 'sg')), ('á', ('3', 'sg')), ('emos', ('1', 'pl')), ('án', ('3', 'pl'))]}
 IRREGULAR_VERB_FORMS_SP = {'voló': ('volar', 'Past', ('3', 'sg')), 'recargas': ('recargar', 'Present', ('2', 'sg')), 'preservará': ('preservar', 'Future/Subj.', ('3', 'sg')), 'resistió': ('resistir', 'Past', ('3', 'sg')), 'cerró': ('cerrar', 'Past', ('3', 'sg')), 'cayó': ('caer', 'Past', ('3', 'sg')), 'cargo': ('cargar', 'Present', ('1', 'sg')), 'cargas': ('cargar', 'Present', ('2', 'sg')), 'carga': ('cargar', 'Present', ('3', 'sg')), 'cargamos': ('cargar', 'Present', ('1', 'pl')), 'cargan': ('cargar', 'Present', ('3', 'pl')), 'cargué': ('cargar', 'Past', ('1', 'sg')), 'cargaste': ('cargar', 'Past', ('2', 'sg')), 'cargó': ('cargar', 'Past', ('3', 'sg')), 'cargamos': ('cargar', 'Past', ('1', 'pl')), 'cargaron': ('cargar', 'Past', ('3', 'pl')), 'cargaré': ('cargar', 'Future', ('1', 'sg')), 'cargarás': ('cargar', 'Future', ('2', 'sg')), 'cargaré': ('cargar', 'Future', ('3', 'sg')), 'cargaremos': ('cargar', 'Future', ('1', 'pl')), 'cargaremos': ('cargar', 'Future', ('2', 'pl')), 'cargarán': ('cargar', 'Future', ('3', 'pl')), 'cargue': ('cargar', 'Subjunctive', ('1', 'sg')), 'cargues': ('cargar', 'Subjunctive', ('2', 'sg')), 'cargue': ('cargar', 'Subjunctive', ('3', 'sg')), 'carguemos': ('cargar', 'Subjunctive', ('1', 'pl')), 'carguen': ('cargar', 'Subjunctive', ('3', 'pl')), 'caigo': ('caer', 'Present', ('1', 'sg')), 'caigas': ('caer', 'Present', ('2', 'sg')), 'caiga': ('caer', 'Present', ('3', 'sg')), 'caigamos': ('caer', 'Present', ('1', 'pl')), 'caigan': ('caer', 'Present', ('3', 'pl')), 'caí': ('caer', 'Past', ('1', 'sg')), 'caiste': ('caer', 'Past', ('2', 'sg')), 'cayó': ('caer', 'Past', ('3', 'sg')), 'caigamos': ('caer', 'Past', ('1', 'pl')), 'cayeron': ('caer', 'Past', ('3', 'pl')), 'cairé': ('caer', 'Future', ('1', 'sg')), 'cairás': ('caer', 'Future', ('2', 'sg')), 'cairé': ('caer', 'Future', ('3', 'sg')), 'cairemos': ('caer', 'Future', ('1', 'pl')), 'cairán': ('caer', 'Future', ('3', 'pl')), 'caiga': ('caer', 'Subjunctive', ('1', 'sg')), 'caigas': ('caer', 'Subjunctive', ('2', 'sg')), 'caiga': ('caer', 'Subjunctive', ('3', 'sg')), 'caigamos': ('caer', 'Subjunctive', ('1', 'pl')), 'caigan': ('caer', 'Subjunctive', ('3', 'pl')), 'veo': ('ver', 'Present', ('1', 'sg')), 'ves': ('ver', 'Present', ('2', 'sg')), 've': ('ver', 'Present', ('3', 'sg')), 'vemos': ('ver', 'Present', ('1', 'pl')), 'ven': ('ver', 'Present', ('3', 'pl')), 'vi': ('ver', 'Past', ('1', 'sg')), 'viste': ('ver', 'Past', ('2', 'sg')), 'vió': ('ver', 'Past', ('3', 'sg')), 'vimos': ('ver', 'Past', ('1', 'pl')), 'vieron': ('ver', 'Past', ('3', 'pl')), 'veré': ('ver', 'Future', ('1', 'sg')), 'verás': ('ver', 'Future', ('2', 'sg')), 'verá': ('ver', 'Future', ('3', 'sg')), 'veremos': ('ver', 'Future', ('3', 'sg')), 'verán': ('ver', 'Future', ('1', 'pl')), 'verán': ('ver', 'Future', ('3', 'pl')), 'vea': ('ver', 'Subjunctive', ('1', 'sg')), 'veas': ('ver', 'Subjunctive', ('2', 'sg')), 'vea': ('ver', 'Subjunctive', ('3', 'sg')), 'veamos': ('ver', 'Subjunctive', ('1', 'pl')), 'vean': ('ver', 'Subjunctive', ('3', 'pl')), 'doy': ('dar', 'Present', ('1', 'sg')), 'das': ('dar', 'Present', ('2', 'sg')), 'da': ('dar', 'Present', ('3', 'sg')), 'damos': ('dar', 'Present', ('1', 'pl')), 'dan': ('dar', 'Present', ('3', 'pl')), 'di': ('dar', 'Past', ('1', 'sg')), 'diste': ('dar', 'Past', ('2', 'sg')), 'dio': ('dar', 'Past', ('3', 'sg')), 'dimos': ('dar', 'Past', ('1', 'pl')), 'dieron': ('dar', 'Past', ('3', 'pl')), 'daré': ('dar', 'Future', ('1', 'sg')), 'darás': ('dar', 'Future', ('2', 'sg')), 'dará': ('dar', 'Future', ('3', 'sg')), 'daremos': ('dar', 'Future', ('1', 'pl')), 'darán': ('dar', 'Future', ('3', 'pl')), 'diera': ('dar', 'Subjunctive', ('1', 'sg')), 'dierás': ('dar', 'Subjunctive', ('2', 'sg')), 'dierá': ('dar', 'Subjunctive', ('3', 'sg')), 'diéramos': ('dar', 'Subjunctive', ('1', 'pl')), 'dieran': ('dar', 'Subjunctive', ('3', 'pl')), 'hago': ('hacer', 'Present', ('1', 'sg')), 'haces': ('hacer', 'Present', ('2', 'sg')), 'hace': ('hacer', 'Present', ('3', 'sg')), 'hacemos': ('hacer', 'Present', ('1', 'pl')), 'hacen': ('hacer', 'Present', ('3', 'pl')), 'hice': ('hacer', 'Past', ('1', 'sg')), 'hiciste': ('hacer', 'Past', ('2', 'sg')), 'hizo': ('hacer', 'Past', ('3', 'sg')), 'hicieron': ('hacer', 'Past', ('2', 'pl')), 'hicieron': ('hacer', 'Past', ('3', 'pl')), 'haré': ('hacer', 'Future', ('1', 'sg')), 'harás': ('hacer', 'Future', ('2', 'sg')), 'hará': ('hacer', 'Future', ('3', 'sg')), 'haremos': ('hacer', 'Future', ('1', 'pl')), 'harán': ('hacer', 'Future', ('3', 'pl')), 'haga': ('hacer', 'Subjunctive', ('1', 'sg')), 'hagas': ('hacer', 'Subjunctive', ('2', 'sg')), 'haga': ('hacer', 'Subjunctive', ('3', 'sg')), 'hagamos': ('hacer', 'Subjunctive', ('1', 'pl')), 'hagan': ('hacer', 'Subjunctive', ('3', 'pl')), 'quiero': ('querer', 'Present', ('1', 'sg')), 'quieres': ('querer', 'Present', ('2', 'sg')), 'quiere': ('querer', 'Present', ('3', 'sg')), 'queremos': ('querer', 'Present', ('1', 'pl')), 'quieren': ('querer', 'Present', ('3', 'pl')), 'quise': ('querer', 'Past', ('1', 'sg')), 'quisiste': ('querer', 'Past', ('2', 'sg')), 'quiso': ('querer', 'Past', ('3', 'sg')), 'quisimos': ('querer', 'Past', ('1', 'pl')), 'quisieron': ('querer', 'Past', ('3', 'pl')), 'querré': ('querer', 'Futuro', ('1', 'sg')), 'querrás': ('querer', 'Futuro', ('2', 'sg')), 'querrá': ('querer', 'Futuro', ('3', 'sg')), 'quisimos': ('querer', 'Futuro', ('1', 'pl')), 'querrán': ('querer', 'Futuro', ('3', 'pl')), 'quiera': ('querer', 'Subjunctive', ('1', 'sg')), 'quieras': ('querer', 'Subjunctive', ('2', 'sg')), 'quiera': ('querer', 'Subjunctive', ('3', 'sg')), 'queramos': ('querer', 'Subjunctive', ('1', 'pl')), 'quieran': ('querer', 'Subjunctive', ('3', 'pl')), 'voy': ('ir', 'Present', ('1', 'sg')), 'vas': ('ir', 'Present', ('2', 'sg')), 'va': ('ir', 'Present', ('3', 'sg')), 'vamos': ('ir', 'Present', ('1', 'pl')), 'van': ('ir', 'Present', ('3', 'pl')), 'fui': ('ir', 'Past', ('1', 'sg')), 'fuiste': ('ir', 'Past', ('2', 'sg')), 'fue': ('ir', 'Past', ('3', 'sg')), 'fuimos': ('ir', 'Past', ('1', 'pl')), 'fueron': ('ir', 'Past', ('3', 'pl')), 'iré': ('ir', 'Future', ('1', 'sg')), 'irás': ('ir', 'Future', ('2', 'sg')), 'irá': ('ir', 'Future', ('3', 'sg')), 'iremos': ('ir', 'Future', ('1', 'pl')), 'irán': ('ir', 'Future', ('3', 'pl')), 'vaya': ('ir', 'Subjunctive', ('1', 'sg')), 'vayas': ('ir', 'Subjunctive', ('2', 'sg')), 'vaya': ('ir', 'Subjunctive', ('3', 'sg')), 'vamos': ('ir', 'Subjunctive', ('1', 'pl')), 'vayan': ('ir', 'Subjunctive', ('3', 'pl')), 'vengo': ('venir', 'Present', ('1', 'sg')), 'vienes': ('venir', 'Present', ('2', 'sg')), 'viene': ('venir', 'Present', ('3', 'sg')), 'venimos': ('venir', 'Present', ('1', 'pl')), 'vienen': ('venir', 'Present', ('2', 'pl')), 'vine': ('venir', 'Past', ('1', 'sg')), 'viniste': ('venir', 'Past', ('2', 'sg')), 'vino': ('venir', 'Past', ('3', 'sg')), 'vinimos': ('venir', 'Past', ('1', 'pl')), 'vinieron': ('venir', 'Past', ('2', 'pl')), 'vendré': ('venir', 'Future', ('1', 'sg')), 'vendrás': ('venir', 'Future', ('2', 'sg')), 'vendrá': ('venir', 'Future', ('3', 'sg')), 'vendremos': ('venir', 'Future', ('1', 'pl')), 'vendrán': ('venir', 'Future', ('2', 'pl')), 'venga': ('venir', 'Subjunctive', ('1', 'sg')), 'vengas': ('venir', 'Subjunctive', ('2', 'sg')), 'venga': ('venir', 'Subjunctive', ('3', 'sg')), 'vengamos': ('venir', 'Subjunctive', ('1', 'pl')), 'vengan': ('venir', 'Subjunctive', ('2', 'pl')), 'digo': ('decir', 'Present', ('1', 'sg')), 'dices': ('decir', 'Present', ('2', 'sg')), 'dice': ('decir', 'Present', ('3', 'sg')), 'decimos': ('decir', 'Present', ('1', 'pl')), 'dicen': ('decir', 'Present', ('2', 'pl')), 'dije': ('decir', 'Past', ('1', 'sg')), 'dijiste': ('decir', 'Past', ('2', 'sg')), 'dijo': ('decir', 'Past', ('3', 'sg')), 'dijimos': ('decir', 'Past', ('1', 'pl')), 'dijeron': ('decir', 'Past', ('2', 'pl')), 'diré': ('decir', 'Future', ('1', 'sg')), 'dirás': ('decir', 'Future', ('2', 'sg')), 'dirá': ('decir', 'Future', ('3', 'sg')), 'diremos': ('decir', 'Future', ('1', 'pl')), 'dirán': ('decir', 'Future', ('2', 'pl')), 'diga': ('decir', 'Subjunctive', ('1', 'sg')), 'digas': ('decir', 'Subjunctive', ('2', 'sg')), 'diga': ('decir', 'Subjunctive', ('3', 'sg')), 'digamos': ('decir', 'Subjunctive', ('1', 'pl')), 'digan': ('decir', 'Subjunctive', ('2', 'pl')), 'decidido': ('decidir', 'Present', ('1', 'sg')), 'decidides': ('decidir', 'Present', ('2', 'sg')), 'decidide': ('decidir', 'Present', ('3', 'sg')), 'decidimos': ('decidir', 'Present', ('1', 'pl')), 'deciden': ('decidir', 'Present', ('2', 'pl')), 'decidí': ('decidir', 'Past', ('1', 'sg')), 'decidiste': ('decidir', 'Past', ('2', 'sg')), 'decidió': ('decidir', 'Past', ('3', 'sg')), 'decidimos': ('decidir', 'Past', ('1', 'pl')), 'decidieron': ('decidir', 'Past', ('2', 'pl')), 'decidiré': ('decidir', 'Future', ('1', 'sg')), 'decidirás': ('decidir', 'Future', ('2', 'sg')), 'decidirá': ('decidir', 'Future', ('3', 'sg')), 'decidiremos': ('decidir', 'Future', ('1', 'pl')), 'decidirán': ('decidir', 'Future', ('2', 'pl')), 'decidía': ('decidir', 'Copreterite', ('1', 'sg')), 'decidías': ('decidir', 'Copreterite', ('2', 'sg')), 'decidíamos': ('decidir', 'Copreterite', ('1', 'pl')), 'decidían': ('decidir', 'Copreterite', ('3', 'pl')), 'decidida': ('decidir', 'Subjunctive', ('1', 'sg')), 'decididas': ('decidir', 'Subjunctive', ('2', 'sg')), 'decidida': ('decidir', 'Subjunctive', ('3', 'sg')), 'decididamos': ('decidir', 'Subjunctive', ('1', 'pl')), 'decididan': ('decidir', 'Subjunctive', ('2', 'pl')), 'muero': ('morir', 'Present', ('1', 'sg')), 'mueres': ('morir', 'Present', ('2', 'sg')), 'muere': ('morir', 'Present', ('3', 'sg')), 'morimos': ('morir', 'Present', ('1', 'pl')), 'mueren': ('morir', 'Present', ('2', 'pl')), 'morí': ('morir', 'Past', ('1', 'sg')), 'moriste': ('morir', 'Past', ('2', 'sg')), 'murió': ('morir', 'Past', ('3', 'sg')), 'morimos': ('morir', 'Past', ('1', 'pl')), 'murieron': ('morir', 'Past', ('2', 'pl')), 'moriré': ('morir', 'Future', ('1', 'sg')), 'morirás': ('morir', 'Future', ('2', 'sg')), 'morirá': ('morir', 'Future', ('3', 'sg')), 'moriremos': ('morir', 'Future', ('1', 'pl')), 'morirán': ('morir', 'Future', ('2', 'pl')), 'muera': ('morir', 'Subjunctive', ('1', 'sg')), 'mueras': ('morir', 'Subjunctive', ('2', 'sg')), 'muera': ('morir', 'Subjunctive', ('3', 'sg')), 'muéramos': ('morir', 'Subjunctive', ('1', 'pl')), 'mueran': ('morir', 'Subjunctive', ('2', 'pl')), 'sé': ('saber', 'Present', ('1', 'sg')), 'sabes': ('saber', 'Present', ('2', 'sg')), 'sabe': ('saber', 'Present', ('3', 'sg')), 'sabemos': ('saber', 'Present', ('1', 'pl')), 'saben': ('saber', 'Present', ('2', 'pl')), 'supe': ('saber', 'Past', ('1', 'sg')), 'supiste': ('saber', 'Past', ('2', 'sg')), 'supo': ('saber', 'Past', ('3', 'sg')), 'supimos': ('saber', 'Past', ('1', 'pl')), 'supieron': ('saber', 'Past', ('2', 'pl')), 'sabré': ('saber', 'Future', ('1', 'sg')), 'sabrás': ('saber', 'Future', ('2', 'sg')), 'sabrá': ('saber', 'Future', ('3', 'sg')), 'sabremos': ('saber', 'Future', ('1', 'pl')), 'sabrán': ('saber', 'Future', ('2', 'pl')), 'sepa': ('saber', 'Subjunctive', ('1', 'sg')), 'sepas': ('saber', 'Subjunctive', ('2', 'sg')), 'sepa': ('saber', 'Subjunctive', ('3', 'sg')), 'sepamos': ('saber', 'Subjunctive', ('1', 'pl')), 'sepan': ('saber', 'Subjunctive', ('2', 'pl')), 'recuerdo': ('recordar', 'Present', ('1', 'sg')), 'recuerdas': ('recordar', 'Present', ('2', 'sg')), 'recuerda': ('recordar', 'Present', ('3', 'sg')), 'recordamos': ('recordar', 'Present', ('1', 'pl')), 'recuerdan': ('recordar', 'Present', ('2', 'pl')), 'recordé': ('recordar', 'Past', ('1', 'sg')), 'recordaste': ('recordar', 'Past', ('2', 'sg')), 'recordó': ('recordar', 'Past', ('3', 'sg')), 'recordamos': ('recordar', 'Past', ('1', 'pl')), 'recordaron': ('recordar', 'Past', ('2', 'pl')), 'recordaré': ('recordar', 'Future', ('1', 'sg')), 'recordarás': ('recordar', 'Future', ('2', 'sg')), 'recordará': ('recordar', 'Future', ('3', 'sg')), 'recordaremos': ('recordar', 'Future', ('1', 'pl')), 'recordarán': ('recordar', 'Future', ('2', 'pl')), 'recuerde': ('recordar', 'Subjunctive', ('1', 'sg')), 'recuerdes': ('recordar', 'Subjunctive', ('2', 'sg')), 'recuerde': ('recordar', 'Subjunctive', ('3', 'sg')), 'recordemos': ('recordar', 'Subjunctive', ('1', 'pl')), 'recueden': ('recordar', 'Subjunctive', ('2', 'pl'))}
 SUFFIX_MAP = {'Present': {'sg': '', 'pl': 'h'}, 'Past': {'sg': 'k', 'pl': 'keh'}, 'Future': {'sg': 'z', 'pl': 'zteh'}, 'Subjunctive': {'sg': 'z', 'pl': 'zteh'}, 'Future/Subj.': {'sg': 'z', 'pl': 'zteh'}, 'Copreterite': {'sg': 'ya', 'pl': 'yah'}, 'Postpreterite': {'sg': 'zya', 'pl': 'zyah'}}
+# Raíz verbal documentada: quemar -> tlatia (pretérito: tlatiak).
+CORE_VERBS_SP_TO_NTL['quemar'] = 'tlatia'
+INFINITIVE_VERBS_SP_TO_NTL['quemar'] = 'tlatia'
+
 TRANSITIVE_VERBS_SP = {'abrir', 'acompañar', 'acompañar', 'agarrar', 'agarrar', 'amar', 'arreglar', 'arreglar', 'atrapar', 'atrapar', 'ayudar', 'ayudar', 'beber', 'buscar', 'calcular', 'cambiar', 'cerrar', 'comer', 'comparar', 'comprar', 'conocer', 'construir', 'contar', 'controlar', 'corregir', 'cortar', 'crear', 'cuidar', 'dar', 'decir', 'decorar', 'dibujar', 'dividir', 'elaborar', 'emplear', 'empujar', 'encontrar', 'enseñar', 'escribir', 'escuchar', 'explicar', 'fabricar', 'fortalecer', 'golpear', 'hacer', 'intercambiar', 'invitar', 'jalar', 'juntar', 'lavar', 'leer', 'limpiar', 'llamar', 'llenar', 'llevar', 'medir', 'mirar', 'mostrar', 'nombrar', 'observar', 'olvidar', 'oír', 'pedir', 'pesar', 'pintar', 'poner', 'preguntar', 'producir', 'pronunciar', 'proteger', 'quitar', 'reconocer', 'recordar', 'reparar', 'respetar', 'responder', 'romper', 'saludar', 'seguir', 'separar', 'sorprender', 'tomar', 'traducir', 'traer', 'transformar', 'unir', 'usar', 'utilizar', 'vaciar', 'vender', 'ver'}
 INTRANSITIVE_VERBS_SP = {'vivir', 'morir', 'caer', 'llegar', 'salir', 'entrar', 'caminar', 'correr', 'dormir', 'nacer', 'volar', 'respirar', 'llover', 'crecer', 'existir', 'estar', 'ir', 'venir', 'descansar'}
 PRONOMINAL_VERBS_SP = {'acercar', 'mover', 'lavar', 'vestir', 'peinar', 'cambiar', 'levantar', 'elevar', 'sumergir', 'hundir', 'caer'}
@@ -1929,6 +2143,10 @@ def detect_regular_verb(tokens: list[str]):
 	return (None, None, None, None)
 
 def detect_finite_verb(tokens: list[str]) -> tuple[str | None, str | None, tuple[str, str] | None, str | None]:
+	# Forma irregular española documentada: conserva la raíz náhuatl indicada.
+	# Se procesa como verbo finito, con o sin pronombre sujeto y con cualquier clítico.
+	if 'pertenezco' in tokens:
+		return ('pertenecer', 'ua', ('1', 'sg'), 'Present')
 	if 'como' in tokens and any((x in tokens for x in {'tan', 'kexki', 'igual', 'mismo', 'misma', 'antes', 'achto'})):
 		tokens = [tk for tk in tokens if tk != 'como']
 
@@ -2843,6 +3061,16 @@ def detect_nominal_blocks_sp(tokens: list[str]) -> tuple[list[str], set[int]]:
 				_add(f'{_article_prefix(tk)}{adj} {noun}', {i, i + 1, i + 2})
 				i += 3
 				continue
+		# Un sintagma nominal con artículo puede terminar directamente en el
+		# sustantivo: «un respiro». Al consumir ambos índices, una forma
+		# homógrafa con un verbo en primera persona («respiro») no se vuelve a
+		# analizar como predicado y no duplica el núcleo nominal.
+		if tk in articles and i + 1 < len(tokens):
+			noun = _noun_ntl(tokens[i + 1])
+			if noun:
+				_add(f'{_article_prefix(tk)}{noun}', {i, i + 1})
+				i += 2
+				continue
 		if tk in {'rosa', 'rosas'}:
 			_add('xokoxochitl', {i})
 			i += 1
@@ -3188,6 +3416,17 @@ def detect_spanish_structure(text: str) -> dict:
 			if lexical and verb_ntl in all_variants(lexical) and verb_ntl.startswith(('ni', 'ti', 'an')):
 				verb_is_preconjugated = True
 
+		# Respaldo estrecho para participios que el léxico principal sí reconoce,
+		# pero que aún no aparecen en ado_ido. Si siguen inmediatamente a haber,
+		# se conserva la forma léxica y no se agrega la -i del presente simple.
+		if (
+			verb_sp
+			and verb_ntl
+			and not verb_is_preconjugated
+			and is_haber_participle_fallback_sp(tokens, verb_sp)
+		):
+			verb_is_preconjugated = True
+
 		if verb_sp and verb_ntl and not verb_is_preconjugated:
 			infinitive_candidates = []
 
@@ -3337,6 +3576,19 @@ def detect_spanish_structure(text: str) -> dict:
 						if verb_ntl.startswith(prefix) and len(verb_ntl) > len(prefix):
 							verb_ntl = verb_ntl[len(prefix):].strip()
 							break
+
+	# Un clítico me/te/nos es reflexivo sólo cuando refiere al sujeto.
+	# Si difiere de la persona/número del verbo, es objeto y no debe generar
+	# nimo/timo. La misma regla sirve con sujeto explícito o elíptico.
+	clitic_person = {'me': ('1', 'sg'), 'te': ('2', 'sg'), 'nos': ('1', 'pl')}
+	clitics_present = [tk for tk in tokens if tk in clitic_person]
+	finite_subject = subject or detected_subject
+	if (finite_subject and len(clitics_present) == 1
+			and clitic_person[clitics_present[0]] != finite_subject
+			and not has_double_clitic):
+		explicit_reflexive = None
+		reflexive = None
+		direct_object = CLITIC_OBJECT_MAP_SP_TO_NTL[clitics_present[0]]
 
 	if 'a' in tokens and 'ustedes' in tokens and ('los' in tokens):
 		reflexive = 'mo'
@@ -3722,18 +3974,11 @@ def build_ntl_finite_verb(root_ntl: str, time: str | None, person: str, number: 
 	if time == 'Past':
 		past_root = root_ntl
 
-		# 'chiua' conserva su -a al formar el pretérito: chiua + k -> chiuak.
-		# 'maka' también conserva la vocal final al formar el pretérito:
-		# maka + k -> makak. La regla también cubre raíces estructuradas
-		# que terminan en -maka, sin alterar verbos como ititi o machilia.
-		if past_root == 'chiua' or past_root.endswith(('maka', 'tlakua', 'peua', 'uetzka')):
-			# Estas raíces conservan la vocal final antes de -k:
-			# maka -> makak; tlakua -> tlakuak; peua -> peuak; uetzka -> uetzkak.
-			pass
-		elif past_root in FINAL_I_PRESERVING_VERB_ROOTS_NTL or past_root.endswith('iti'):
-			# achi, ixmati y los verbos terminados en -iti conservan la i antes de -k.
-			pass
-		elif past_root.endswith(('a', 'i')):
+		# La a final pertenece a la raíz verbal y se conserva ante el
+		# sufijo de pretérito, sin depender de las consonantes precedentes.
+		# notza -> notzak; tlatia -> tlatiak; maka -> makak.
+		# El tratamiento de la i final se mantiene independiente.
+		if past_root.endswith('i') and past_root not in FINAL_I_PRESERVING_VERB_ROOTS_NTL and not past_root.endswith('iti'):
 			past_root = past_root[:-1]
 
 		if number == 'pl':
@@ -4504,6 +4749,17 @@ def translate_negative_section_sp(t: str) -> str | None:
 	semi = choose_semipronoun(person, number)
 	suffix = choose_suffix(time or 'Present', number)
 	verb_form = fuse_k(verb_ntl, suffix)
+	# En «no me importa/interesa/gusta», el clítico expresa al experimentante,
+	# no un objeto acusativo. Sólo se aplica a la oración breve completa para que
+	# no absorba sujetos ni cláusulas coordinadas/subordinadas.
+	if verb_sp in DATIVE_EXPERIENCER_VERBS_SP and tokens and tokens[0] == 'no':
+		if len(tokens) == 3 and tokens[1] in REFLEXIVE_MAP_SP_TO_NTL:
+			finite_form = detect_finite_verb([tokens[2]])
+			if finite_form[0] == verb_sp:
+				experiencer = REFLEXIVE_MAP_SP_TO_NTL[tokens[1]]
+				if experiencer == '∅mo':
+					experiencer = 'mo'
+				return finalize_simple_ntl(['amo', experiencer, verb_form])
 	if not visible_pronoun:
 		if person == '1' and number == 'sg':
 			visible_pronoun = 'nehuatl'
@@ -4628,7 +4884,13 @@ def force_past_verb_final_by_connector_ntl(ntl: str) -> str:
 	return ntl
 
 def translate_temporal_when_section_sp(t: str) -> str | None:
-	t = normalize_input_sp(t)
+	# La forma interrogativa «¿cuándo ...?» no es una subordinada temporal;
+	# se deja para la ruta de preguntas. Sin signos interrogativos, «cuando ...»
+	# puede iniciar una cláusula temporal sin una principal expresa.
+	source_text = str(t or '').strip()
+	if source_text.startswith('¿') or source_text.endswith('?'):
+		return None
+	t = normalize_input_sp(source_text)
 	tokens = t.split()
 	# Acepta la variante gráfica «cuándo» dentro de una oración temporal.
 	# La tilde no debe impedir que se separen ambas cláusulas y se conserve
@@ -4649,9 +4911,9 @@ def translate_temporal_when_section_sp(t: str) -> str | None:
 		left_tokens = left_tokens[:-1]
 
 	left = ' '.join(left_tokens).strip()
-	if not left or not right:
+	if not right:
 		return None
-	left_ntl = translate_sp_to_ntl(left)
+	left_ntl = translate_sp_to_ntl(left) if left else ''
 
 	# Después de «cuando», una forma española ambigua debe tener prioridad
 	# verbal cuando el analizador la reconoce como verbo finito NO subjuntivo.
@@ -4676,10 +4938,12 @@ def translate_temporal_when_section_sp(t: str) -> str | None:
 	else:
 		right_ntl = translate_sp_to_ntl(right)
 
-	if not left_ntl or not right_ntl:
+	if (left and not left_ntl) or not right_ntl:
 		return None
-	left_ntl = force_final_verb_ntl_clause(left_ntl)
 	right_ntl = force_final_verb_ntl_clause(right_ntl)
+	if not left_ntl:
+		return f'ikuak {right_ntl}'
+	left_ntl = force_final_verb_ntl_clause(left_ntl)
 	if complementizer_que:
 		return f'{left_ntl} tlen ikuak {right_ntl}'
 	return f'{left_ntl} ikuak {right_ntl}'
@@ -5197,7 +5461,7 @@ def translate_by_section_sp(sp_text: str, section_type: str) -> str | None:
 		return translate_auxiliary_subordinate_section_sp(t)
 	if section_type == 'TEMPORAL_WHEN':
 		print('>>> USANDO TEMPORAL_WHEN')
-		return translate_temporal_when_section_sp(t)
+		return translate_temporal_when_section_sp(sp_text)
 	if section_type == 'TEMPORAL_WHILE':
 		print('>>> USANDO TEMPORAL_WHILE')
 		return translate_temporal_while_section_sp(t)
@@ -5873,6 +6137,25 @@ def _translate_sp_to_ntl_impl(sp_text, mode='Auto', person='Auto', number='Auto'
 	standalone_haber_value = standalone_haber_forms.get(standalone_haber_key)
 	if standalone_haber_value:
 		return standalone_haber_value
+
+	# El pluscuamperfecto con adverbio se compone antes de las rutas generales;
+	# la condición estructural evita cambiar otros usos de «aik», «achto» o «haber».
+	adverb_pluperfect = _translate_adverb_pluperfect_sp_to_ntl(
+		original_multiline_text,
+		person=person,
+		number=number,
+	)
+	if adverb_pluperfect:
+		return adverb_pluperfect
+
+	# Un adverbio inicial más presente perfecto forma un solo constituyente;
+	# se resuelve antes de las rutas de verbo simple que podrían absorber el
+	# participio y producir una forma como «nekiyok».
+	leading_adverb_perfect = _translate_leading_adverb_present_perfect_sp_to_ntl(
+		original_multiline_text
+	)
+	if leading_adverb_perfect:
+		return leading_adverb_perfect
 
 	# Oraciones complejas validadas por el usuario.
 	# Se resuelven antes de AUXILIARY_SUBORDINATE para impedir que una forma
@@ -7171,6 +7454,70 @@ def translate_ordinal_arrival_predication_sp(text: str) -> str | None:
 	])
 
 
+def translate_present_potential_object_sp(text: str) -> str | None:
+	"""Acción potencial presente con referente personal no reflexivo."""
+	tokens = normalize_input_sp(text).split()
+	visible = None
+	negative = None
+	if tokens and tokens[0] in VISIBLE_PRONOUN_MAP_SP_TO_NTL:
+		visible = VISIBLE_PRONOUN_MAP_SP_TO_NTL[tokens.pop(0)]
+	if tokens and tokens[0] == 'no':
+		negative = 'amo'
+		tokens.pop(0)
+	if len(tokens) < 2:
+		return None
+	clitic = None
+	if tokens[0] in CLITIC_OBJECT_MAP_SP_TO_NTL:
+		clitic = tokens.pop(0)
+	aux = AUXILIARY_FORMS_SP.get(tokens[0]) if tokens else None
+	if not aux or aux[0] != 'poder' or aux[3] != 'Present' or len(tokens) < 2:
+		return None
+	_, modal_root, subject, _ = aux
+	infinitive = tokens[1]
+	if clitic is None:
+		for ending in sorted(CLITIC_OBJECT_MAP_SP_TO_NTL, key=len, reverse=True):
+			if infinitive.endswith(ending):
+				base = strip_accents_for_compare(infinitive[:-len(ending)])
+				if is_spanish_infinitive(base):
+					clitic, infinitive = ending, base
+					break
+	if clitic is None or not is_spanish_infinitive(infinitive):
+		return None
+	# La coincidencia de persona requiere el analizador reflexivo existente.
+	if (clitic, subject) in {('me', ('1', 'sg')), ('te', ('2', 'sg')), ('nos', ('1', 'pl'))}:
+		return None
+	root = 'uihka' if infinitive in UIHKA_DIRECTION_SP_NTL else None
+	if not root:
+		root = first_variant(tolerant_lookup(infinitive, sp_ntl))
+	if not root:
+		root = INFINITIVE_VERBS_SP_TO_NTL.get(infinitive) or CORE_VERBS_SP_TO_NTL.get(infinitive)
+	if isinstance(root, str) and root and ' ' not in root:
+		potential_root = fuse_k(root, 'z')
+	else:
+		# Recuperar la forma futura documentada cuando el infinitivo no está activo.
+		first = first_variant(tolerant_lookup(infinitive + 'é', sp_ntl))
+		second = first_variant(tolerant_lookup(infinitive + 'ás', sp_ntl))
+		if not (isinstance(first, str) and isinstance(second, str)
+				and first.startswith('ni') and second.startswith('ti')
+				and first[2:] == second[2:] and first.endswith('z')
+				and ' ' not in first):
+			return None
+		potential_root = first[2:]
+	# Consumir solamente complementos reconocidos; no descartar otras cláusulas.
+	cardinals = {'dos':'2', 'tres':'3', 'cuatro':'4', 'cinco':'5', 'seis':'6', 'siete':'7', 'ocho':'8', 'nueve':'9', 'diez':'10'}
+	nominal_tokens = [cardinals.get(tk, tk) for tk in tokens[2:] if tk not in ARTICLES_SP]
+	if nominal_tokens and not any(tolerant_lexical_lookup(tk, NOUNS_SP_NTL) for tk in nominal_tokens):
+		return None
+	if any(not (tolerant_lexical_lookup(tk, NOUNS_SP_NTL) or tolerant_lexical_lookup(tk, MODIFIERS_SP_NTL)) for tk in nominal_tokens):
+		return None
+	nominal = _translate_nominal_block_sp(' '.join(nominal_tokens)) if nominal_tokens else None
+	compound = potential_root + modal_root
+	semi = compound_subject_semipronoun(subject)
+	if subject[1] == 'pl':
+		compound += 'h'
+	return finalize_simple_ntl([negative, visible, nominal, semi, CLITIC_OBJECT_MAP_SP_TO_NTL[clitic], compound])
+
+
 def _translate_sp_to_ntl_core(sp_text, mode='Auto', person='Auto', number='Auto', imp_p='xi', imp_n=False):
 	structured_ordinal_arrival = translate_ordinal_arrival_predication_sp(sp_text)
 	if structured_ordinal_arrival:
@@ -7179,6 +7526,10 @@ def _translate_sp_to_ntl_core(sp_text, mode='Auto', person='Auto', number='Auto'
 	# En predicación adjetival, «es» funciona sólo como cópula y no genera
 	# una unidad independiente en la salida náhuatl.
 	sp_text = remove_copular_es_before_modifier_sp(sp_text)
+
+	potential = translate_present_potential_object_sp(sp_text)
+	if potential is not None:
+		return potential
 
 	uihka_special = translate_uihka_family_sp_to_ntl(sp_text)
 	if uihka_special:
@@ -9396,6 +9747,65 @@ def _lexical_ntl_token_to_sp(token: str, category: str | None = None) -> str | N
 	return None
 
 
+def _translate_ntl_adverb_perfect_sequence(tokens: list[str]) -> str | None:
+	"""Compone adverbio + perfecto y coloca los objetos clíticos en español.
+
+	La regla sólo se activa si el segundo elemento es ``ye`` y el resto contiene
+	un perfecto que el analizador ya reconoce. Así no cambia el valor de ``aik``
+	ni el de ``ye`` en otras estructuras.
+	"""
+	if len(tokens) < 4 or tokens[1] != 'ye':
+		return None
+	adv = tolerant_lookup(tokens[0], ADVERBS_NTL_SP)
+	if adv is None:
+		return None
+	adv = first_variant(adv)
+	if isinstance(adv, dict):
+		adv = adv.get('es') or adv.get('sp')
+	if not adv:
+		return None
+
+	perfect_sp, perfect_end = consume_ntl_perfect_prefix(tokens, 1)
+	if not perfect_sp:
+		# Algunas formas perfectas están registradas directamente en NTL→SP,
+		# aunque todavía no tengan entrada en la tabla productiva de participios
+		# (p. ej. ``ihuanik`` → ``importado``). En esta ruta, ``ye`` más una forma
+		# verbal que el diccionario ya identifica como participio basta para
+		# recuperar el perfecto presente sin inventar una raíz.
+		participle = lookup_ntl_sp_exact(tokens[-1])
+		if not participle or not re.search(
+			r'(?:ad[oa]s?|id[oa]s?|t[oa]s?|ch[oa]s?|s[oa]s?)$',
+			participle.strip().lower(),
+		):
+			return None
+		subject = _perfect_subject_from_token(tokens[2])
+		auxiliary = _perfect_auxiliary('present_perfect', subject)
+		if not auxiliary:
+			return None
+		perfect_sp = f'{auxiliary} {participle.strip()}'
+		perfect_end = len(tokens)
+	if perfect_end <= 3:
+		return None
+
+	# El analizador del perfecto reconoce sujeto y verbo, pero no traduce los
+	# objetos intermedios. Se recuperan sólo de ese tramo para evitar tomar
+	# complementos posteriores como clíticos verbales.
+	objects = []
+	for tk in tokens[2:perfect_end - 1]:
+		obj = NTL_OBJECT_MAP_SP.get(tk)
+		if obj and obj not in objects:
+			objects.append(obj)
+
+	parts = [str(adv).strip(), *objects, perfect_sp]
+	for tk in tokens[perfect_end:]:
+		value = _reverse_sp_ntl_lexical_candidate(tk, PREPOSITIONS_SP_NTL)
+		if not value:
+			value = _lexical_ntl_token_to_sp(tk)
+		if value:
+			parts.append(value)
+	return ' '.join(part for part in parts if part).strip()
+
+
 def _translate_ntl_predicate_perfect_sequence(tokens: list[str]) -> str | None:
 	"""Traduce modificador + perfecto y conserva complementos ya delimitados.
 
@@ -9405,6 +9815,9 @@ def _translate_ntl_predicate_perfect_sequence(tokens: list[str]) -> str | None:
 	"""
 	if not tokens:
 		return None
+	adverb_perfect = _translate_ntl_adverb_perfect_sequence(tokens)
+	if adverb_perfect:
+		return adverb_perfect
 	modifier_end = 0
 	while modifier_end < len(tokens) and tokens[modifier_end] in NTL_MODIFIER_SET:
 		modifier_end += 1
@@ -9892,6 +10305,9 @@ def _translate_ntl_to_sp_core(text: str) -> str:
 	# ``ye + forma pasada`` se entrega al analizador general de tiempos perfectos.
 	# No se fija ninguna equivalencia ``ye = he`` ni se codifica un verbo concreto.
 	_pred_tokens = t_norm.split()
+	_adverb_perfect = _translate_ntl_adverb_perfect_sequence(_pred_tokens)
+	if _adverb_perfect:
+		return normalize_sp_output_case(_adverb_perfect)
 	if len(_pred_tokens) >= 4:
 		_modifier_end = 0
 		while _modifier_end < len(_pred_tokens) and _pred_tokens[_modifier_end] in NTL_MODIFIER_SET:
@@ -10238,12 +10654,26 @@ def reorder_documented_adverb_sp_ntl(sp_text: str) -> str | None:
 			rest = tokens[:start] + tokens[end:]
 			if not rest:
 				continue
-			predicate_ntl = lookup_exact_sp_ntl_expression(' '.join(rest))
+			predicate = ' '.join(rest)
+			# Una forma puede tener entrada nominal y verbal con la misma grafía
+			# («respiro» = sustantivo / 1.ª persona de «respirar»). Si, en el
+			# contexto del predicado tras el adverbio, el analizador la reconoce
+			# como verbo finito, construir primero su estructura verbal; no dejar
+			# que la búsqueda léxica exacta la convierta en sustantivo.
+			finite_sp, finite_ntl, _, finite_time = detect_finite_verb(rest)
+			predicate_ntl = None
+			if finite_sp and finite_ntl and finite_time != 'Subjunctive':
+				predicate_structure = detect_spanish_structure(predicate)
+				if isinstance(predicate_structure, dict) and predicate_structure.get('verb_ntl'):
+					predicate_ntl = build_ntl_expression(predicate_structure)
+				if not predicate_ntl:
+					continue
+			else:
+				predicate_ntl = lookup_exact_sp_ntl_expression(predicate)
 			if not predicate_ntl:
 				continue
 			# No reordenar nominales ni expresiones sin predicado verbal.
-			predicate = ' '.join(rest)
-			if not any(predicate in source for source in (sp_ntl, FIXED_PHRASES_SP_TO_NTL)):
+			if not finite_sp and not any(predicate in source for source in (sp_ntl, FIXED_PHRASES_SP_TO_NTL)):
 				continue
 			return f'{adverb_ntl} {predicate_ntl}'
 	return None
@@ -10328,13 +10758,351 @@ def translate_darse_cuenta_with_explicit_subject_sp(sp_text: str) -> str | None:
 	return f'{translated}{closing}'
 
 
-def translate_sp_to_ntl(sp_text, mode='Auto', person='Auto', number='Auto', imp_p='xi', imp_n=False):
+def resolver_predicacion_nominal_con_clitico_sp_ntl(texto: str) -> str | None:
+	"""Analiza sujeto nominal, clítico objeto y verbo finito sin imponer orden español.
+
+	Se activa únicamente cuando los tres constituyentes se reconocen de forma
+	independiente; las expresiones complejas continúan por el motor habitual.
+	"""
+	tokens = normalize_input_sp(texto).split()
+	if len(tokens) < 4:
+		return None
+	cliticos = {'me':'nech', 'te':'mitz', 'nos':'tech', 'os':'anmech'}
+	articulos = {'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'}
+	grupos = []
+	utilizados = set()
+	for indice in range(len(tokens) - 1):
+		if tokens[indice] not in articulos or indice in utilizados:
+			continue
+		sustantivo = first_variant(tolerant_lookup(tokens[indice + 1], NOUNS_SP_NTL))
+		if not sustantivo or indice + 1 in utilizados:
+			continue
+		grupos.append((indice, sustantivo, tokens[indice]))
+		utilizados.update({indice, indice + 1})
+	if len(grupos) != 1:
+		return None
+	cliticos_encontrados = [(i, cliticos[t]) for i, t in enumerate(tokens) if i not in utilizados and t in cliticos]
+	if len(cliticos_encontrados) != 1:
+		return None
+	utilizados.add(cliticos_encontrados[0][0])
+	indices_verbales = [i for i in range(len(tokens)) if i not in utilizados]
+	if len(indices_verbales) != 1:
+		return None
+	indice_verbo = indices_verbales[0]
+	verbo_es, verbo_ntl, sujeto, tiempo = detect_finite_verb([tokens[indice_verbo]])
+	if not verbo_es or not verbo_ntl or not sujeto or not tiempo:
+		return None
+	# El grupo nominal representa al sujeto sólo si concuerda con la flexión.
+	# Evita confundir un objeto nominal con sujeto y reasignar el clítico.
+	articulo = grupos[0][2]
+	numero_nominal = 'pl' if articulo in {'los', 'las', 'unos', 'unas'} else 'sg'
+	if sujeto != ('3', numero_nominal):
+		return None
+	estructura = {
+		'subject':sujeto,
+		'time':tiempo,
+		'verb_sp':verbo_es,
+		'verb_ntl':verbo_ntl,
+		'nouns':[grupos[0][1]],
+		'direct_object':cliticos_encontrados[0][1],
+	}
+	return build_ntl_expression(estructura)
+
+
+# Construcción negativa con «poder» + infinitivo transitivo enclítico.
+# Se extrae el objeto del infinitivo antes del análisis nominal; nunca es plural sustantival.
+_NEGATIVE_PODER_PRESENT_SUBJECTS_SP_NTL = {
+	'puedo':('1', 'sg'),
+	'puedes':('2', 'sg'),
+	'puede':('3', 'sg'),
+	'podemos':('1', 'pl'),
+	'pueden':('3', 'pl'),
+}
+
+
+def translate_negative_poder_enclitic_sp_ntl(text: str) -> str | None:
+	words = normalize_input_sp(text).split()
+	if not words:
+		return None
+	visible = ''
+	if words[0] in VISIBLE_PRONOUN_MAP_SP_TO_NTL:
+		visible = VISIBLE_PRONOUN_MAP_SP_TO_NTL[words.pop(0)]
+	if len(words) != 3 or words[0] != 'no':
+		return None
+	subject = _NEGATIVE_PODER_PRESENT_SUBJECTS_SP_NTL.get(words[1])
+	if not subject:
+		return None
+	infinitive, obj = split_infinitive_with_clitic_sp(words[2])
+	if not obj or infinitive == words[2]:
+		return None
+	# «abandonar» comparte equivalencia léxica con «dejar»: kaua.
+	root = {'abandonar':'kaua'}.get(infinitive)
+	if not root:
+		root = first_variant(tolerant_lookup(infinitive, sp_ntl))
+	if not root:
+		root = INFINITIVE_VERBS_SP_TO_NTL.get(infinitive) or CORE_VERBS_SP_TO_NTL.get(infinitive)
+	if not isinstance(root, str) or not root or ' ' in root:
+		return None
+	semi = SEMIPRONOUN_MAP_NTL.get(subject, '').replace('∅', '')
+	if subject[1] == 'pl':
+		root += 'h'
+	return ' '.join(part for part in ('amo', visible, semi, root, obj) if part)
+
+
+# Locución «estar de acuerdo»: paradigma de nelilia, sin traducir sus componentes.
+_ACUERDO_PARADIGMAS = (
+	(['estar'], ['asentir'], ['nelilia']),
+	(['estoy', 'estás', 'está', 'estamos', 'están', 'están'], ['asiento', 'asientes', 'asiente', 'asentimos', 'asienten', 'asienten'], ['ninelilia', 'tinelilia', 'nelilia', 'tineliliah', 'anneliliah', 'neliliah']),
+	(['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvieron', 'estuvieron'], ['asentí', 'asentiste', 'asintió', 'asentimos', 'asintieron', 'asintieron'], ['onineliliak', 'otineliliak', 'oneliliak', 'otineliliakeh', 'oanneliliakeh', 'oneliliakeh']),
+	(['estaré', 'estarás', 'estará', 'estaremos', 'estarán', 'estarán'], ['asentiré', 'asentirás', 'asentirá', 'asentiremos', 'asentirán', 'asentirán'], ['nineliliaz', 'tineliliaz', 'neliliaz', 'tineliliazkeh', 'anneliliazkeh', 'neliliazkeh']),
+	(['estaba', 'estabas', 'estaba', 'estábamos', 'estaban', 'estaban'], ['asentía', 'asentías', 'asentía', 'asentíamos', 'asentían', 'asentían'], ['nineliliaya', 'tineliliaya', 'neliliaya', 'tineliliayakeh', 'anneliliayakeh', 'neliliayakeh']),
+	(['estaría', 'estarías', 'estaría', 'estaríamos', 'estarían', 'estarían'], ['asentiría', 'asentirías', 'asentiría', 'asentiríamos', 'asentirían', 'asentirían'], ['nineliliazya', 'tineliliazya', 'neliliazya', 'tineliliazyah', 'anneliliazyah', 'neliliazyah']),
+	(['esté', 'estés', 'esté', 'estemos', 'estén', 'estén'], ['asienta', 'asientas', 'asienta', 'asintamos', 'asientan', 'asientan'], ['nineliliaz', 'tineliliaz', 'neliliaz', 'tineliliazkeh', 'anneliliazkeh', 'neliliazkeh']),
+	(['estuviera', 'estuvieras', 'estuviera', 'estuviéramos', 'estuvieran', 'estuvieran'], ['asintiera', 'asintieras', 'asintiera', 'asintiéramos', 'asintieran', 'asintieran'], ['nineliliaz', 'tineliliaz', 'neliliaz', 'tineliliazkeh', 'anneliliazkeh', 'neliliazkeh']),
+	(['estuviese', 'estuvieses', 'estuviese', 'estuviésemos', 'estuviesen', 'estuviesen'], ['asintiese', 'asintieses', 'asintiese', 'asintiésemos', 'asintiesen', 'asintiesen'], ['nineliliaz', 'tineliliaz', 'neliliaz', 'tineliliazkeh', 'anneliliazkeh', 'neliliazkeh']),
+	(['estuviere', 'estuvieres', 'estuviere', 'estuviéremos', 'estuvieren', 'estuvieren'], ['asintiere', 'asintieres', 'asintiere', 'asintiéremos', 'asintieren', 'asintieren'], ['nineliliaz', 'tineliliaz', 'neliliaz', 'tineliliazkeh', 'anneliliazkeh', 'neliliazkeh']),
+	(['estando'], ['asintiendo'], ['neliliatika']),
+	(['estado'], ['asentido'], ['']),
+	(['estad'], ['asentid'], ['xineliliah']),
+)
+_ACUERDO_FORMAS = {}
+for _estar, _asentir, _nelilia in _ACUERDO_PARADIGMAS:
+	for _i, (_e, _a, _n) in enumerate(zip(_estar, _asentir, _nelilia)):
+		_ACUERDO_FORMAS.setdefault(_e, []).append((_i + 1 if len(_estar) == 6 else 0, _a, _n))
+# Segunda persona plural peninsular: se canaliza a la misma persona del Náhuatl.
+for _forma, _equiv in {'estáis':'están', 'estuvisteis':'estuvieron', 'estaréis':'estarán', 'estabais':'estaban', 'estaríais':'estarían', 'estéis':'estén', 'estuvierais':'estuvieran', 'estuvieseis':'estuviesen', 'estuviereis':'estuvieren'}.items():
+	_ACUERDO_FORMAS[_forma] = [c for c in _ACUERDO_FORMAS[_equiv] if c[0] == 5]
+# El participio se deriva del pretérito documentado oneliliak y se entrega
+# al constructor general de tiempos compuestos, no a una regla especial.
+ado_ido.setdefault('asentido', 'oneliliak')
+_ACUERDO_PATRON = re.compile(r'(?<!\w)(' + '|'.join(sorted(map(re.escape, _ACUERDO_FORMAS), key=len, reverse=True)) + r')\s+de\s+acuerdo(?!\w)', re.IGNORECASE)
+
+
+def _normalizar_acuerdo_sp(text):
+	return _ACUERDO_PATRON.sub(lambda m: _ACUERDO_FORMAS[m.group(1).lower()][-1][1], str(text or ''))
+
+
+def _resolver_acuerdo_sp(text, mode='Auto'):
+	words = normalize_input_sp(text).split()
+	people = {'yo':1, 'tú':2, 'él':3, 'ella':3, 'usted':3, 'nosotros':4, 'nosotras':4, 'ustedes':5, 'vosotros':5, 'vosotras':5, 'ellos':6, 'ellas':6}
+	neg = 'no' in words
+	if neg:
+		words.remove('no')
+	person = people.get(words[0]) if words else None
+	if person:
+		words = words[1:]
+	if len(words) == 4 and words[2:] == ['de', 'acuerdo'] and words[1] == 'estado' and words[0] in COMPOUND_AUXILIARIES_SP:
+		subject = COMPOUND_AUXILIARIES_SP[words[0]]['subject']
+		if person:
+			subject = (str((person - 1) % 3 + 1), 'pl' if person > 3 else 'sg')
+		value = build_compound_participle_ntl(words[0], 'asentido', subject)
+		return ('amo ' if neg else '') + value if value else None
+	if len(words) != 3 or words[1:] != ['de', 'acuerdo']:
+		return None
+	choices = _ACUERDO_FORMAS.get(words[0], [])
+	if person:
+		choices = [c for c in choices if c[0] in (0, person)]
+	if not choices:
+		return None
+	value = choices[-1][2]
+	if str(mode).lower().startswith('imp') and words[0] in {'está', 'esté', 'estén', 'estad'}:
+		value = 'xineliliah' if words[0] in {'estén', 'estad'} else 'xinelilia'
+	return ('amo ' if neg else '') + value if value else None
+
+
+# Las variantes de asentir se incorporan al léxico en memoria, sin editar archivos.
+for _estar, _asentir, _nelilia in _ACUERDO_PARADIGMAS:
+	for _a, _n in zip(_asentir, _nelilia):
+		if _n:
+			sp_ntl[_a] = _n
+# En sentido inverso, las formas compartidas con el subjuntivo conservan
+# la lectura indicativa sin contexto; no se inventa una distinción morfológica.
+for _estar, _asentir, _nelilia in reversed(_ACUERDO_PARADIGMAS[:6]):
+	for _a, _n in zip(_asentir, _nelilia):
+		if _n:
+			ntl_sp[_n] = _a
+ntl_sp['nelilia'] = 'asiente'
+ntl_sp['neliliatika'] = 'asintiendo'
+
+
+def resolve_prepositional_nominal_sp(text: str) -> str | None:
+	"""Resuelve grupos «de + modificador adverbial + núcleo nominal ambiguo».
+	No aplica a cláusulas verbales ni a locuciones verbales ya canalizadas.
+	Las equivalencias se obtienen del léxico, no de frases particulares.
+	"""
+	words = normalize_input_sp(text).strip(' .;:!?¡¿').split()
+	if len(words) < 3 or words[0] != 'de':
+		return None
+	nucleus = words[-1]
+	# La lectura nominal debe estar documentada independientemente del verbo.
+	if nucleus not in sp_ntl:
+		return None
+	nominal = first_variant(NOUNS_SP_NTL.get(nucleus)) or first_variant(MODIFIERS_SP_NTL.get(nucleus))
+	if not nominal or nominal == first_variant(sp_ntl.get(nucleus)):
+		return None
+	# El segmento intermedio debe ser un modificador documentado completo.
+	modifier = ' '.join(words[1:-1])
+	value = first_variant(ADVERBS_SP_NTL.get(modifier)) or first_variant(MODIFIERS_SP_NTL.get(modifier))
+	if not value:
+		return None
+	return f'{value} {nominal}'
+
+
+# Índice independiente de imperativos: conserva las entradas que Python
+# sobrescribe cuando una misma clave figura en varios paradigmas.
+_imperativos_fuente_cache = {}
+
+
+def _imperativos_documentados_fuente(source, key):
+	import ast
+	if source is sp_ntl:
+		module = sp_ntl_mod
+		name = 'sp_ntl'
+	elif source is LOCUCIONES_SP_NTL:
+		name = 'LOCUCIONES_SP_NTL'
+		module = sys.modules.get(f'{__package__}.{name}') or sys.modules.get(name)
+	else:
+		return []
+	filename = getattr(module, '__file__', None)
+	if not filename:
+		return []
+	try:
+		path = Path(filename)
+		stamp = (str(path), path.stat().st_mtime_ns, name)
+		if stamp not in _imperativos_fuente_cache:
+			import tokenize
+			with tokenize.open(path) as stream:
+				tree = ast.parse(stream.read(), filename=str(path))
+			index = {}
+			for node in ast.walk(tree):
+				if isinstance(node, ast.Assign):
+					targets = node.targets
+				elif isinstance(node, ast.AnnAssign):
+					targets = [node.target]
+				else:
+					continue
+				if not any(isinstance(t, ast.Name) and t.id == name for t in targets):
+					continue
+				if not isinstance(node.value, ast.Dict):
+					continue
+				for k, v in zip(node.value.keys, node.value.values):
+					try:
+						raw_key = ast.literal_eval(k)
+						raw_value = ast.literal_eval(v)
+					except (ValueError, TypeError, SyntaxError):
+						continue
+					if not isinstance(raw_key, str):
+						continue
+					for value in all_variants(raw_value):
+						if isinstance(value, str) and re.fullmatch(r'(xokon|xon|xi)\s*(\S.*)', value.strip()):
+							index.setdefault(strip_accents_for_compare(normalize_input_sp(raw_key)), []).append(value)
+			_imperativos_fuente_cache[stamp] = index
+		return _imperativos_fuente_cache[stamp].get(strip_accents_for_compare(normalize_input_sp(key)), [])
+	except (OSError, SyntaxError, UnicodeError):
+		return []
+
+
+def resolver_imperativo_con_encliticos_sp_ntl(texto: str) -> str | None:
+	"""Recupera imperativos documentados, simples o multipalabra, sin excepciones léxicas.
+
+	La forma española sin enclíticos debe existir en una base verbal y su
+	equivalencia debe tener marca imperativa. No se inventa la raíz ni el número.
+	"""
+	words = normalize_input_sp(str(texto or '')).split()
+	if not words:
+		return None
+	verb = strip_accents_for_compare(words[0])
+	# «les» sin referente explícito se interpreta como tercera plural;
+	# «os» identifica segunda plural. «se» conserva la marca mo del motor.
+	objects = {**CLITIC_OBJECT_MAP_SP_TO_NTL, 'os': 'anmech', 'les': 'kin', 'se': 'mo'}
+	pairs = dict(DOUBLE_CLITIC_OBJECT_MAP_SP_TO_NTL)
+	pairs.update({'os' + c: 'anmech ' + objects[c] for c in ('lo', 'la', 'los', 'las')})
+	endings = {**objects, **pairs}
+	for ending in sorted(endings, key=len, reverse=True):
+		if not verb.endswith(ending):
+			continue
+		bare = verb[:-len(ending)]
+		if not bare:
+			continue
+		candidates = [bare]
+		# En imperativos plurales, -n + nos conserva ambas n; con se,
+		# la n pertenece al verbo. En vosotros, -d se pierde ante os.
+		if ending.startswith('os'):
+			candidates = [bare + 'd']
+		for candidate in candidates:
+			key = ' '.join([candidate, *words[1:]])
+			for source in (LOCUCIONES_SP_NTL, sp_ntl):
+				values = all_variants(tolerant_lookup(key, source))
+				values += _imperativos_documentados_fuente(source, key)
+				for value in values:
+					if not isinstance(value, str):
+						continue
+					match = re.fullmatch(r'(xokon|xon|xi)\s*(\S.*)', value.strip())
+					if not match:
+						continue
+					prefix, body = match.groups()
+					marker = endings[ending]
+					# xokon ya contiene un objeto; no acumular otro por inferencia.
+					if prefix == 'xokon':
+						continue
+					# Mantener los componentes visibles y el sufijo de la base.
+					# Se conserva la salida fusionada previa para los demás acusativos.
+					if marker == 'mitz' or ' ' in marker or ' ' in body or ' ' in value.strip():
+						return f'{prefix} {marker} {body}'
+					return fuse_k(fuse_k(prefix, marker), body)
+	return None
+
+
+def _translate_sp_to_ntl_dispatch(sp_text, mode='Auto', person='Auto', number='Auto', imp_p='xi', imp_n=False):
+	# Las negativas breves con clítico deben resolverse antes de la ruta de
+	# verbos documentados: esa ruta puede consumir la secuencia léxica y dejar
+	# fuera la negación («no») y el clítico. Limitamos esta vía a la forma exacta
+	# «no + clítico + verbo», sin sujeto ni complementos, para no alterar otras
+	# estructuras.
+	negative_tokens = normalize_input_sp(str(sp_text or '')).split()
+	if (
+		len(negative_tokens) == 3
+		and negative_tokens[0] == 'no'
+	):
+		finite = detect_finite_verb([negative_tokens[2]])
+		if finite[0] and finite[1]:
+			verb_sp, verb_ntl, verb_subject, time = finite
+			clitic = negative_tokens[1]
+			if verb_sp in DATIVE_EXPERIENCER_VERBS_SP and clitic in REFLEXIVE_MAP_SP_TO_NTL:
+				clitic_ntl = REFLEXIVE_MAP_SP_TO_NTL[clitic]
+				clitic_ntl = 'mo' if clitic_ntl == '∅mo' else clitic_ntl
+			elif clitic in CLITIC_OBJECT_MAP_SP_TO_NTL and verb_sp not in PRONOMINAL_VERBS_SP:
+				clitic_ntl = CLITIC_OBJECT_MAP_SP_TO_NTL[clitic]
+			else:
+				clitic_ntl = None
+			if clitic_ntl:
+				_, number = verb_subject or ('3', 'sg')
+				suffix = choose_suffix(time or 'Present', number)
+				verb_form = fuse_k(verb_ntl, suffix)
+				return finalize_simple_ntl(['amo', clitic_ntl, verb_form])
+
+	acuerdo = _resolver_acuerdo_sp(sp_text, mode)
+	if acuerdo is not None:
+		return acuerdo
+	sp_text = _normalizar_acuerdo_sp(sp_text)
 	sp_text = _normalizar_llevar_a_cabo_sp(sp_text)
+	negative_enclitic = translate_negative_poder_enclitic_sp_ntl(sp_text)
+	if negative_enclitic is not None:
+		return negative_enclitic
 	# Componer cualquier grupo nominal «sustantivo de sustantivo» reconocido.
 	# Respetar primero las expresiones completas del léxico.
 	exact_expression = lookup_exact_sp_ntl_expression(sp_text)
 	if exact_expression:
 		return exact_expression
+	imperativo = resolver_imperativo_con_encliticos_sp_ntl(sp_text)
+	if imperativo is not None:
+		return imperativo
+	prepositional_nominal = resolve_prepositional_nominal_sp(sp_text)
+	if prepositional_nominal is not None:
+		return prepositional_nominal
+	predicacion_nominal = resolver_predicacion_nominal_con_clitico_sp_ntl(sp_text)
+	if predicacion_nominal is not None:
+		return predicacion_nominal
 	explicit_darse_cuenta = translate_darse_cuenta_with_explicit_subject_sp(sp_text)
 	if explicit_darse_cuenta:
 		return explicit_darse_cuenta
@@ -10349,13 +11117,19 @@ def translate_sp_to_ntl(sp_text, mode='Auto', person='Auto', number='Auto', imp_
 		translated = _translate_sp_to_ntl_core(
 			sp_text, mode=mode, person=person, number=number, imp_p=imp_p, imp_n=imp_n
 		)
-	# En náhuatl se conserva únicamente el signo de cierre.
+	return translated
+
+
+def translate_sp_to_ntl(sp_text, mode='Auto', person='Auto', number='Auto', imp_p='xi', imp_n=False):
+	# Todas las rutas de traducción pasan por la misma puntuación de salida.
 	source = str(sp_text or '').strip()
-	closing_match = re.search(r'([!?]+)[\s]*$', source)
-	closing = closing_match.group(1) if closing_match else ''
+	translated = _translate_sp_to_ntl_dispatch(
+		sp_text, mode=mode, person=person, number=number, imp_p=imp_p, imp_n=imp_n
+	)
 	translated = str(translated or '').strip()
-	if closing and translated and not translated.endswith(closing):
-		translated += closing
+	closing_match = re.search(r'([!?]+)\s*$', source)
+	if closing_match and translated:
+		translated = translated.lstrip('¿¡').rstrip('!?') + closing_match.group(1)
 	return translated
 
 

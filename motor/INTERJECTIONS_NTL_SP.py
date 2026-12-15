@@ -2,6 +2,8 @@
 
 # Interjecciones: español -> náhuatl
 INTERJECTIONS_NTL_SP = {
+	"ik tlamik":'fiú',
+	"iktlamik":'al fin',
 	"panolti":'hola',
 	"to itazkeh":'adiós',
 	"ay":'ay',
@@ -28,5 +30,6 @@ INTERJECTIONS_NTL_SP = {
 	"híjole": "izamik",
 	"no mames": "nmms",
 	"no manches": "nmms",
-	"ah chinga": "ah chinga"
+	"ah chinga": "ah chinga",
+	"okze tlaitl ma chiuah":'a otra cosa mariposa'
 }

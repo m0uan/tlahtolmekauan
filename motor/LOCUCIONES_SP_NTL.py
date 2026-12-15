@@ -2517,4 +2517,12 @@ LOCUCIONES_SP_NTL = {
 	'agarráremos el hilo':'tiontlamatizkeh',
 	'agarraren el hilo':'ontlamatizkeh',
 	'ustedes agarraren el hilo':'anontlamatizkeh',
+
+	"pérate tantito":'xichiatzin',
+	"pérese tantito":'xichiatzin',
+	"espérate tantito":'xichiatzin',
+	"espérase tantito":'xichiatzin',
+	"per se":'moaxka',
+	"por sí misma":'moaxka',
+	"por sí mismo":'moaxka',
 }

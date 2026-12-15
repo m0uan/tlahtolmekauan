@@ -14,6 +14,7 @@ o reutilización no autorizada.
 """
 PREPOSITIONS_SP_NTL = {
 	"a lo largo de":'ipal',
+	"a lo que":'tlen',
 	"a través de":'ipal',
 	"a":'ki',
 	"al":'inin',
@@ -51,7 +52,10 @@ PREPOSITIONS_SP_NTL = {
 	"para":'inik',
 	"pero":'ak',
 	"pero":'yeze',
+	"por medio de":'ipalli',
+	"por medio del":'ipalli',
 	"por medio de":'ipal',
 	"por":'ik',
-	"sobre":'ipan'
+	"sobre":'ipan',
+	"y":'uan'
 }

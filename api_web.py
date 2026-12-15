@@ -4,6 +4,7 @@ from pathlib import Path
 
 import os
 import importlib.util
+import hashlib
 import socket
 import sys
 import threading
@@ -39,6 +40,7 @@ if str(MOTOR_DIR) not in sys.path:
 
 
 MOTOR_ERROR = None
+MOTOR_SHA256 = None
 TOOLS_ERROR = None
 LICENSE_ERROR = None
 
@@ -86,7 +88,12 @@ try:
 	translate_ntl_to_sp = motor_mod.translate_ntl_to_sp
 	translate_sp_to_ntl = motor_mod.translate_sp_to_ntl
 
+	# Identificador del archivo que se cargó al iniciar este proceso.
+	# No recalcular por petición: el código ya importado podria ser distinto
+	# de un archivo reemplazado posteriormente en el disco.
+	MOTOR_SHA256 = hashlib.sha256(motor_file.read_bytes()).hexdigest()
 	logger.info("Motor cargado desde: %s", motor_file)
+	logger.info("Motor SHA-256: %s", MOTOR_SHA256)
 except Exception:
 	MOTOR_ERROR = traceback.format_exc()
 
@@ -225,6 +232,16 @@ def salud():
 			"poualyotl": callable(descomponer_numero),
 		},
 	}, 200
+
+
+@app.get("/api/version-motor")
+def version_motor():
+	"""Identifica el motor cargado, sin exponer rutas ni código fuente."""
+	return {
+		"ok": MOTOR_SHA256 is not None,
+		"archivo": "Nahuatl_Translator.py",
+		"sha256": MOTOR_SHA256,
+	}, 200 if MOTOR_SHA256 is not None else 503
 
 
 @app.before_request

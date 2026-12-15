@@ -6,4 +6,19 @@
 EXPRESIONES_FIJAS_SP_NTL = {
 	"por si acaso": ["ik koch", "ik intla koch"],
 	"por aquello de las moscas": ["ik koch", "ik intla koch"],
+	"no da el ancho":'amoazi',
+	"inepto":'amoazik',
+	"incapaz":'amoazik',
+	"incompetente":'amouelik',
+	"competente":'ueltok',
+	"darse cuenta":'mo ontlamati',
+	"evidente":'neltok',
+	"obvio":'neltok',
+	"a todas luces":'ixkohtik',
+	"riesgo":'poliuizuelli',
+	"desde el comienzo":'ixkipa peualiztli',
+	"desde el inicio":'ixkipa peualiztli',
+	"desde el arranque":'ixkipa peualiztli',
+	"no da el ancho":'amo ueli',
+	"que te vaya bien":'ma kualli ti mitz yaui'
 }
