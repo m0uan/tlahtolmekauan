@@ -80019,6 +80019,7 @@ ntl_sp = {
 	"zezekchiuaz":'hiciera frío',
 	"tizezekchiuazkeh":'hiciéramos frío',
 	"anzezekchiuazkeh":'hicieran frío',
+	"zezekchiuazkeh":'hicieran frío',
 # Subjuntivo Pasado -se:
 	"nizezekchiuaz":'hiciese frío',
 	"tizezekchiuaz":'hicieses frío',
