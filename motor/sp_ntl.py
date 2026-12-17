@@ -57807,7 +57807,6 @@ sp_ntl={
 # Participio:
 	"iluminada":'tlauelik',
 	"iluminado":'tlauelik',
-
 # Presente (tlapanoyotl):
 	"ilumino":'nitlaueli',
 	"iluminas":'titlaueli',
@@ -57878,6 +57877,87 @@ sp_ntl={
 	"reiluminamos":'tiontlauelih',
 	"reiluminaron":'anontlauelih',
 	"reiluminaron":'ontlauelih',
+
+# Imperativo:
+	"ruega":'xiihtlania',
+	"rueguen":'xiihtlaniah',
+# Infinitivo:
+#	"ruegar":'ihtlania',
+#	"ruegar":'ihtlania',
+	"ruegación":'ihtlaniayotl',
+# Participio:
+	"ruegada":'ihtlaniak',
+	"ruegado":'ihtlaniak',
+# Presente (tlapanoyotl):
+	"ruego":'niihtlania',
+	"ruegas":'tiihtlania',
+	"ruega":'ihtlania',
+	"ruegamos":'tiihtlaniah',
+	"ruegan":'anihtlaniah',
+	"ruegan":'ihtlaniah',
+# Pasado / Pretérito (otlapanokyotl):
+	"rogé":'oniihtlaniak',
+	"rogaste":'otiihtlaniak',
+	"rogó":'oihtlaniak',
+	"rogamos":'otiihtlaniakeh',
+	"rogaron":'oanihtlaniakeh',
+	"rogaron":'oihtlaniakeh',
+# Futuro (tlapanozyotl):
+	"rogaré":'niihtlaniaz',
+	"rogarás":'tiihtlaniaz',
+	"rogará":'ihtlaniaz',
+	"rogaremos":'tiihtlaniazkeh',
+	"rogarán":'anihtlaniazkeh',
+	"rogarán":'ihtlaniazkeh',
+# Subjuntivo - Presente (tlapanozyotl):
+	"ruegue":'niihtlaniaz',
+	"ruegues":'tiihtlaniaz',
+	"ruegue":'ihtlaniaz',
+	"rueguemos":'tiihtlaniazkeh',
+	"rueguen":'anihtlaniazkeh',
+	"rueguen":'ihtlaniazkeh',
+# Subjuntivo - Pasado (tlapanozyotl) - ra:
+	"rogara":'niihtlaniaz',
+	"rogaras":'tiihtlaniaz',
+	"rogara":'ihtlaniaz',
+	"rogáramos":'tiihtlaniazkeh',
+	"rogaran":'anihtlaniazkeh',
+	"rogaran":'ihtlaniazkeh',
+# Subjuntivo - Pasado (tlapanozyotl) - se:
+	"rogase":'niihtlaniaz',
+	"rogases":'tiihtlaniaz',
+	"rogase":'ihtlaniaz',
+	"rogásemos":'tiihtlaniazkeh',
+	"rogasen":'anihtlaniazkeh',
+	"rogasen":'ihtlaniazkeh',
+# Subjuntivo - Futuro (tlapanozyotl) - re:
+	"rogare":'niihtlaniaz',
+	"rogares":'tiihtlaniaz',
+	"rogare":'ihtlaniaz',
+	"rogáremos":'tiihtlaniazkeh',
+	"rogaren":'anihtlaniazkeh',
+	"rogaren":'ihtlaniazkeh',
+# Copretérito / Pasado imperfecto (tlapanoyayotl):
+	"rogaba":'niihtlaniaya',
+	"rogabas":'tiihtlaniaya',
+	"rogaba":'ihtlaniaya',
+	"rogábamos":'tiihtlaniayakeh',
+	"rogaban":'anihtlaniayakeh',
+	"rogaban":'ihtlaniayakeh',
+# Pospretérito / Pasado hipotético (tlapanozyayotl):
+	"rogaría":'niihtlaniazya',
+	"rogarías":'tiihtlaniazya',
+	"rogaría":'ihtlaniazya',
+	"rogaríamos":'tiihtlaniazyakeh',
+	"rogarían":'anihtlaniazyakeh',
+	"rogarían":'ihtlaniazyakeh',
+# Enfatizante (-on-):
+	"reruego":'nionihtlania',
+	"reruegas":'tionihtlania',
+	"reruega":'onihtlania',
+	"rerogamos":'tionihtlaniah',
+	"rerogaron":'anonihtlaniah',
+	"rerogaron":'onihtlaniah',
 
 # Imperativo:
 	"lleva":'xitlauihka',
@@ -76089,6 +76169,87 @@ sp_ntl={
 	"revisitamos":'tionitazyauih',
 	"revisitan":'anonitazyauih',
 	"revisitan":'nitazyauih',
+
+# Imperativo:
+	"alumbra":'xitlauelia',
+	"alumbruen":'xitlaueliah',
+# Infinitivo:
+#	"alumbrar":'tlauelia',
+#	"alumbrar":'tlauelia',
+	"alumbración":'tlaueliayotl',
+# Participio:
+	"alumbrada":'tlaueliak',
+	"alumbrado":'tlaueliak',
+# Presente (tlapanoyotl):
+	"alumbro":'nitlauelia',
+	"alumbras":'titlauelia',
+	"alumbra":'tlauelia',
+	"alumbramos":'titlaueliah',
+	"alumbran":'antlaueliah',
+	"alumbran":'tlaueliah',
+# Pasado / Pretérito (otlapanokyotl):
+	"alumbré":'onitlaueliak',
+	"alumbraste":'otitlaueliak',
+	"alumbró":'otlaueliak',
+	"alumbramos":'otitlaueliakeh',
+	"alumbraron":'oantlaueliakeh',
+	"alumbraron":'otlaueliakeh',
+# Futuro (tlapanozyotl):
+	"alumbraré":'nitlaueliaz',
+	"alumbrarás":'titlaueliaz',
+	"alumbrará":'tlaueliaz',
+	"alumbraremos":'titlaueliazkeh',
+	"alumbrarán":'antlaueliazkeh',
+	"alumbrarán":'tlaueliazkeh',
+# Subjuntivo - Presente (tlapanozyotl):
+	"alumbre":'nitlaueliaz',
+	"alumbres":'titlaueliaz',
+	"alumbre":'tlaueliaz',
+	"alumbremos":'titlaueliazkeh',
+	"alumbren":'antlaueliazkeh',
+	"alumbren":'tlaueliazkeh',
+# Subjuntivo - Pasado (tlapanozyotl) - ra:
+	"alumbrara":'nitlaueliaz',
+	"alumbraras":'titlaueliaz',
+	"alumbrara":'tlaueliaz',
+	"alumbráramos":'titlaueliazkeh',
+	"alumbraran":'antlaueliazkeh',
+	"alumbraran":'tlaueliazkeh',
+# Subjuntivo - Pasado (tlapanozyotl) - se:
+	"alumbrase":'nitlaueliaz',
+	"alumbrases":'titlaueliaz',
+	"alumbrase":'tlaueliaz',
+	"alumbrásemos":'titlaueliazkeh',
+	"alumbrasen":'antlaueliazkeh',
+	"alumbrasen":'tlaueliazkeh',
+# Subjuntivo - Futuro (tlapanozyotl) - re:
+	"alumbrare":'nitlaueliaz',
+	"alumbrares":'titlaueliaz',
+	"alumbrare":'tlaueliaz',
+	"alumbráremos":'titlaueliazkeh',
+	"alumbraren":'antlaueliazkeh',
+	"alumbraren":'tlaueliazkeh',
+# Copretérito / Pasado imperfecto (tlapanoyayotl):
+	"alumbraba":'nitlaueliaya',
+	"alumbrabas":'titlaueliaya',
+	"alumbraba":'tlaueliaya',
+	"alumbrábamos":'titlaueliayakeh',
+	"alumbraban":'antlaueliayakeh',
+	"alumbraban":'tlaueliayakeh',
+# Pospretérito / Pasado hipotético (tlapanozyayotl):
+	"alumbraría":'nitlaueliazya',
+	"alumbrarías":'titlaueliazya',
+	"alumbraría":'tlaueliazya',
+	"alumbraríamos":'titlaueliazyakeh',
+	"alumbrarían":'antlaueliazyakeh',
+	"alumbrarían":'tlaueliazyakeh',
+# Enfatizante (-on-):
+	"realumbro":'niontlauelia',
+	"realumbras":'tiontlauelia',
+	"realumbra":'ontlauelia',
+	"realumbramos":'tiontlaueliah',
+	"realumbraron":'anontlaueliah',
+	"realumbraron":'ontlaueliah',
 
 # Infinitivo
 	"estar en cuenta regresiva":'tepiti',
