@@ -2417,6 +2417,19 @@ update()
 			enlace.innerHTML = '<span class="nav-icon" aria-hidden="true">&lt;/&gt;</span><span>mexihkatl</span>'
 			herramientas.after(enlace)
 		}
+		const marcarSeccion = () => {
+			const enlaces = [...herramientas.parentElement.querySelectorAll('a.nav-item[href^="#"]')]
+			const actual = enlaces.find(a => a.getAttribute('href') === (window.location.hash || '#traductor'))
+			if (!actual) return
+			for (const a of enlaces) {
+				a.classList.toggle('active', a === actual)
+				if (a === actual) a.setAttribute('aria-current', 'location')
+				else a.removeAttribute('aria-current')
+			}
+		}
+		window.addEventListener('hashchange', marcarSeccion)
+		window.addEventListener('pageshow', marcarSeccion)
+		marcarSeccion()
 		return true
 	}
 	if (!insertarAcceso()) {
