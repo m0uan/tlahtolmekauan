@@ -446,6 +446,25 @@
     border: 1px solid rgba(99, 227, 205, .18);
   }
 </style>
+
+<style id="poualaztli-ui">
+#poualaztli{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#poualaztli .utility-tool-description{margin-bottom:0;min-height:0}
+#poualaztli-open{width:auto;min-width:220px;margin:0;flex-shrink:0;position:relative;z-index:1}
+#poualaztli-dialog{margin:auto;padding:0;border:0;border-radius:20px;width:min(1060px,96vw);max-width:100vw;height:94vh;height:94dvh;max-height:100dvh;overflow:hidden;background:#f4f1e8;color:white}
+#poualaztli-dialog[open]{display:flex;flex-direction:column}
+#poualaztli-dialog::backdrop{background:#021b19cc}
+#poualaztli-bar{background:#103f39;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;font:600 16px system-ui}
+#poualaztli-close{font:600 15px system-ui;color:#113b36;background:#ffda94;padding:10px 16px;cursor:pointer;border:0;border-radius:12px}
+#poualaztli-frame{display:block;position:static;flex:1;width:100%;min-height:0;border:0;max-width:none}
+body:has(#poualaztli-dialog[open]){overflow:hidden}
+@media(max-width:740px){
+ #poualaztli{display:block}
+ #poualaztli-open{width:100%;min-width:0;margin-top:14px}
+ #poualaztli-dialog{width:100vw;height:100vh;height:100dvh;border-radius:0}
+ #poualaztli-bar{padding:6px 10px}
+}
+</style>
 </head>
  <body>
     <!-- LICENCIAS: contenido cargado desde components/licencias.html -->
@@ -844,8 +863,8 @@
      <div class="utility-tools-heading">
       <div>
        <p class="eyebrow">HERRAMIENTAS DEL PROYECTO</p>
-       <h2 id="herramientas-title">tonalli uan xiuitl · poualyotl</h2>
-       <p class="utility-tools-intro">Dos módulos del proyecto disponibles directamente desde el navegador.</p>
+       <h2 id="herramientas-title">tonalli uan xiuitl · poualyotl · poualaztli</h2>
+       <p class="utility-tools-intro">Tres módulos del proyecto disponibles directamente desde el navegador.</p>
       </div>
       <span class="utility-tools-status">Módulos activos</span>
      </div>
@@ -898,6 +917,14 @@
         <span class="utility-result-label">Resultado</span>
         <div class="utility-result" aria-live="polite" id="poualyotl-result"></div>
        </div>
+      </article>
+      <article class="utility-tool" id="poualaztli">
+       <div>
+        <div class="utility-tool-topline"><span class="utility-tool-index">03</span><small>Calculadora científica</small></div>
+        <h3>poualaztli</h3>
+        <p class="utility-tool-description">Calcula con números decimales y símbolos patrimoniales. Compara los resultados en distintas bases.</p>
+       </div>
+       <button class="translate-button utility-action" type="button" id="poualaztli-open" aria-haspopup="dialog" aria-controls="poualaztli-dialog"><span>Abrir calculadora</span><b aria-hidden="true">→</b></button>
       </article>
      </div>
     </section>
@@ -1816,5 +1843,232 @@
      });
    })();
   </script>
- </body>
+ 
+<dialog id="poualaztli-dialog" aria-labelledby="poualaztli-label">
+  <div id="poualaztli-bar">
+    <strong id="poualaztli-label">poualaztli · mexihkatl</strong>
+    <button id="poualaztli-close" type="button" autofocus>Cerrar ×</button>
+  </div>
+  <iframe id="poualaztli-frame" sandbox="allow-scripts" title="Calculadora científica poualaztli" data-html="&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;poualaztli · mexihkatl&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:auto;background:#f4f1e8;color:#143c38;font:16px system-ui;max-width:1040px;padding:22px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{margin-bottom:20px}h1{font: bold 34px Georgia;margin:2px 0}small,h2{font:700 12px system-ui;letter-spacing:1.5px;text-transform:uppercase}main{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}article,aside{min-width:0}section,article{background:white;border-radius:20px;padding:18px;box-shadow:0 3px 14px #173d3410}section{margin-bottom:14px}button,input,select{font:inherit;color:inherit;border:0;border-radius:10px;background:#edf2ef;min-width:0;padding:9px}button{cursor:pointer;min-height:43px;touch-action:manipulation}button:hover,button:focus-visible{box-shadow:inset 0 0 0 2px #c18a3b}button:active{transform:scale(.96)}.screen{background:#103f39;color:white;border-radius:15px;padding:16px;margin:12px 0}.screen input{background:#ffffff10;color:white;text-align:right;font-size:22px;width:100%;margin:9px 0}.screen input::placeholder{color:#a6c7ba}output{display:block;text-align:right;font-size:29px;overflow:auto;white-space:nowrap}.gold{color:#ffda94}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:9px}#keys button{font-size:21px;font-weight:550}#keys button:nth-child(5n),.go{background:#10675b;color:white}#keys button:last-child{background:#ecb356;color:#193c37}#symbols{grid-template-columns:repeat(4,1fr)}#symbols button{font:24px Georgia;background:#fcf3df}#symbols small{display:block;font:13px system-ui;letter-spacing:0}#sci button{background:#f5f6f5;font-size:15px;padding:5px}p,details{font-size:14px;line-height:1.5}summary{cursor:pointer}#history{max-height:180px;overflow:auto}#history button{width:100%;text-align:left;margin-top:5px;overflow-wrap:anywhere}#error{color:#ffcf9e}#baseout{font:18px monospace;overflow-wrap:anywhere}h2{margin:3px 0 10px}#examples button{font-size:14px;padding:6px;flex:1}header span{font-size:13px} @media(max-width:740px){main{grid-template-columns:1fr}body{padding:9px}article,section{padding:10px}h1{font-size:28px}header{margin:6px}button{padding:5px}#sci button{font-size:13px}.grid{gap:4px}output{font-size:24px}}
+
+body{overflow-wrap:anywhere}
+output{overflow-wrap:normal}
+#steps,#mem{overflow-wrap:anywhere}
+@media(max-width:740px){
+header{display:none}body{padding:5px}
+article{padding:7px}nav button,nav select{padding:4px}
+.screen{padding:9px;margin:6px 0}.screen input{margin:4px 0}
+#symbols button{font-size:20px;padding:2px}
+#keys button{font-size:19px}
+.grid{margin-top:5px}
+}
+&lt;/style&gt;
+&lt;header&gt;&lt;div&gt;&lt;small&gt;mexihkatl · 0.1&lt;/small&gt;&lt;h1&gt;poualaztli&lt;/h1&gt;&lt;/div&gt;&lt;span&gt;Calculadora científica&lt;/span&gt;&lt;/header&gt;
+&lt;main&gt;&lt;article&gt;
+&lt;nav&gt;&lt;select id=&quot;angle&quot; aria-label=&quot;Ángulo&quot;&gt;&lt;option&gt;Grados&lt;/option&gt;&lt;option&gt;Radianes&lt;/option&gt;&lt;/select&gt;&lt;button id=&quot;mc&quot;&gt;MC&lt;/button&gt;&lt;button id=&quot;mr&quot;&gt;MR&lt;/button&gt;&lt;button id=&quot;mp&quot;&gt;M+&lt;/button&gt;&lt;button id=&quot;mm&quot;&gt;M−&lt;/button&gt;&lt;/nav&gt;
+&lt;div class=&quot;screen&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;small&gt;Operación&lt;/small&gt;&lt;span id=&quot;mem&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;input id=&quot;expr&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; aria-label=&quot;Operación&quot; placeholder=&quot;◯••ʎ.25 + 1&quot; maxlength=&quot;500&quot;&gt;
+&lt;div id=&quot;error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;&lt;small&gt;Decimal&lt;/small&gt;&lt;output id=&quot;dec&quot;&gt;0&lt;/output&gt;
+&lt;small class=&quot;gold&quot;&gt;Patrimonial&lt;/small&gt;&lt;output class=&quot;gold&quot; id=&quot;pat&quot;&gt;⊘&lt;/output&gt;&lt;/div&gt;
+&lt;div class=&quot;grid&quot; id=&quot;symbols&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;grid&quot; id=&quot;sci&quot;&gt;&lt;/div&gt;&lt;div class=&quot;grid&quot; id=&quot;keys&quot;&gt;&lt;/div&gt;
+&lt;/article&gt;&lt;aside&gt;
+&lt;section&gt;&lt;h2&gt;Prueba la regla&lt;/h2&gt;&lt;div class=&quot;row&quot; id=&quot;examples&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;steps&quot;&gt;&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Cómo escribir las cantidades&lt;/summary&gt;
+&lt;p&gt;Escribe un entero decimal o usa los símbolos. • vale 1, — y | valen 5, || vale 10, ≡ vale 15, ◯ vale una cuenta de 20 (una hoja), ʎ una rama de 400 y u un incensario de 8000. ⊘ representa cero provisionalmente.&lt;/p&gt;
+&lt;p&gt;Agrupamos las unidades de 1 a 19 antes de multiplicar. Los signos de escala iguales se suman. Una escala mayor multiplica el grupo inmediato anterior. Para evitar ambigüedades, usa ×, + y paréntesis. El punto conserva décimas y centésimas. Ejemplo: ʎ.05 = 400.05.&lt;/p&gt;
+&lt;p&gt;Los resultados muestran una escritura compacta equivalente. El signo ≈ indica aproximación. Los cálculos básicos conservan fracciones exactas. Las funciones científicas usan precisión de JavaScript.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
+&lt;section&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;Otras bases&lt;/h2&gt;&lt;select id=&quot;base&quot; aria-label=&quot;Base&quot;&gt;&lt;option value=&quot;20&quot;&gt;Vigesimal&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;Binaria&lt;/option&gt;&lt;option value=&quot;8&quot;&gt;Octal&lt;/option&gt;&lt;option value=&quot;16&quot;&gt;Hexadecimal&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p id=&quot;baseout&quot;&gt;0&lt;/p&gt;&lt;small&gt;Solo enteros · A a J valen 10 a 19&lt;/small&gt;&lt;/section&gt;
+&lt;section&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;Historial&lt;/h2&gt;&lt;button id=&quot;clear&quot;&gt;Vaciar&lt;/button&gt;&lt;/div&gt;&lt;div id=&quot;history&quot;&gt;Pulsa = para guardar una operación.&lt;/div&gt;&lt;/section&gt;
+&lt;section&gt;&lt;details open&gt;&lt;summary&gt;Teclado y funciones&lt;/summary&gt;&lt;p&gt;Enter calcula y Esc limpia. Usa * para multiplicar, / para dividir y ^ para potencias. Ans recupera el último resultado confirmado. Escribe 1.2e3 para 1200.&lt;/p&gt;&lt;p&gt;raiz(3,8) calcula la raíz cúbica de 8. C(5,2) calcula combinaciones. log usa base 10 y ln usa base e. % divide entre 100. MR recupera la memoria. Los datos se borran al cerrar.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
+&lt;/aside&gt;&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),input=$(&#x27;expr&#x27;),V={&#x27;•&#x27;:1,&#x27;—&#x27;:5,&#x27;|&#x27;:5,&#x27;≡&#x27;:15,&#x27;◯&#x27;:20,&#x27;ʎ&#x27;:400,u:8000,&#x27;⊘&#x27;:0}
+function fail(s=&#x27;Revisa la operación&#x27;){throw Error(s)}
+function glyph(s){
+  if(s==&#x27;⊘&#x27;)return 0n
+  if(s.includes(&#x27;⊘&#x27;))fail(&#x27;Usa ⊘ solo para cero.&#x27;)
+  let a=[],d=0
+  for(let c of s){
+    let v=V[c]
+    if(v&lt;20){d+=v;if(d&gt;19)fail(&#x27;Separa los grupos de unidades con +.&#x27;);continue}
+    if(d){a.push(BigInt(d));d=0}
+    if(a.length&amp;&amp;a.at(-1)&lt;v)a[a.length-1]*=BigInt(v)
+    else a.push(BigInt(v))
+  }
+  return a.reduce((x,y)=&gt;x+y,BigInt(d))
+}
+function small(n){return [&#x27;&#x27;,&#x27;—&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;][Math.floor(n/5)]+&#x27;•&#x27;.repeat(n%5)}
+function render(n){
+  if(!n)return &#x27;⊘&#x27;
+  let s=&#x27;&#x27;
+  for(let [v,g] of [[8000n,&#x27;u&#x27;],[400n,&#x27;ʎ&#x27;],[20n,&#x27;◯&#x27;]]){
+    let d=n/v;n%=v
+    if(d&gt;19n)return null
+    if(d)s+=(d==1n?&#x27;&#x27;:small(Number(d)))+g
+  }
+  return s+small(Number(n))
+}
+function q(n,d=1n,approx=false){
+  if(!d)fail(&#x27;No se puede dividir entre cero.&#x27;)
+  if(d&lt;0n){n=-n;d=-d}
+  let a=n&lt;0n?-n:n,b=d
+  while(b)[a,b]=[b,a%b]
+  if(n.toString().length+d.toString().length&gt;2000)fail(&#x27;Cantidad demasiado grande.&#x27;)
+  return {n:n/a,d:d/a,approx}
+}
+function number(s){
+  let [m,e=&#x27;0&#x27;]=s.split(/[eE]/),[i,f=&#x27;&#x27;]=m.split(&#x27;.&#x27;)
+  if(Math.abs(+e)&gt;500)fail(&#x27;Exponente fuera de rango.&#x27;)
+  let k=BigInt(f.length)-BigInt(e),v=/^\d*$/.test(i)?BigInt(i):glyph(i)
+  return q((v*10n**BigInt(f.length)+BigInt(f))*10n**(k&lt;0n?-k:0n),10n**(k&gt;0n?k:0n))
+}
+function real(x){if(!Number.isFinite(x))fail(&#x27;Resultado fuera del dominio real.&#x27;);let r=number(String(Math.abs(x)));return q(x&lt;0?-r.n:r.n,r.d,true)}
+function val(x){return Number(x.n)/Number(x.d)}
+function op(x,o,y){
+  let {n:a,d:b}=x,{n:c,d:d}=y,t=x.approx||y.approx
+  if(o==&#x27;+&#x27;)return q(a*d+b*c,b*d,t)
+  if(o==&#x27;-&#x27;)return q(a*d-b*c,b*d,t)
+  if(o==&#x27;*&#x27;)return q(a*c,b*d,t)
+  if(o==&#x27;/&#x27;)return q(a*d,b*c,t)
+  if(d==1n&amp;&amp;c&gt;=-500n&amp;&amp;c&lt;=500n)return c&lt;0?q(b**(-c),a**(-c),t):q(a**c,b**c,t)
+  return real(val(x)**val(y))
+}
+function fact(x){
+  if(x.d!=1n||x.n&lt;0n||x.n&gt;300n)fail(&#x27;Factorial válido de 0 a 300.&#x27;)
+  let a=1n;for(let i=2n;i&lt;=x.n;i++)a*=i
+  return q(a,1n,x.approx)
+}
+function fn(f,x,y){
+  if(f==&#x27;C&#x27;&amp;&amp;y)return op(fact(x),&#x27;/&#x27;,op(fact(y),&#x27;*&#x27;,fact(op(x,&#x27;-&#x27;,y))))
+  let a=val(x),k=$(&#x27;angle&#x27;).selectedIndex?1:Math.PI/180
+  if(f==&#x27;raiz&#x27;&amp;&amp;y){let b=val(y);if(!a)fail();return real(b&lt;0&amp;&amp;a%2!=0&amp;&amp;Number.isInteger(a)?-((-b)**(1/a)):b**(1/a))}
+  if(y)fail()
+  if([&#x27;sin&#x27;,&#x27;cos&#x27;,&#x27;tan&#x27;].includes(f)){
+    if(f==&#x27;tan&#x27;&amp;&amp;Math.abs(Math.cos(a*k))&lt;1e-15)fail(&#x27;Tangente indefinida.&#x27;)
+    return real(Math[f](a*k))
+  }
+  if([&#x27;asin&#x27;,&#x27;acos&#x27;,&#x27;atan&#x27;].includes(f))return real(Math[f](a)/k)
+  if([&#x27;sinh&#x27;,&#x27;cosh&#x27;,&#x27;tanh&#x27;,&#x27;asinh&#x27;,&#x27;acosh&#x27;,&#x27;atanh&#x27;,&#x27;sqrt&#x27;,&#x27;exp&#x27;,&#x27;abs&#x27;].includes(f))return real(Math[f](a))
+  if(f==&#x27;ln&#x27;||f==&#x27;log&#x27;)return real(f==&#x27;ln&#x27;?Math.log(a):Math.log10(a))
+  fail()
+}
+let ans=q(0n),memory=q(0n),current=null
+function calc(s){
+  s=s.replaceAll(&#x27;×&#x27;,&#x27;*&#x27;).replaceAll(&#x27;÷&#x27;,&#x27;/&#x27;).replaceAll(&#x27;−&#x27;,&#x27;-&#x27;).replaceAll(&#x27;‖&#x27;,&#x27;||&#x27;).replaceAll(&#x27;○&#x27;,&#x27;◯&#x27;).trim()
+  if(s.length&gt;500)fail(&#x27;Expresión demasiado larga.&#x27;)
+  let re=/\s+|[•—|≡◯ʎu⊘]+(?:\.\d+)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[a-zA-Z]+|./gu
+  let ts=s.match(re)?.filter(t=&gt;t.trim())||[],i=0
+  function eat(t){if(ts[i]==t){i++;return true}}
+  function expr(p=0){
+    let t=ts[i++],x
+    if(!t)fail(&#x27;Completa la expresión.&#x27;)
+    if(t==&#x27;-&#x27;||t==&#x27;+&#x27;){x=expr(3);if(t==&#x27;-&#x27;)x=q(-x.n,x.d,x.approx)}
+    else if(t==&#x27;(&#x27;){x=expr();if(!eat(&#x27;)&#x27;))fail(&#x27;Falta cerrar el paréntesis.&#x27;)}
+    else if(t==&#x27;π&#x27;||t==&#x27;pi&#x27;||t==&#x27;e&#x27;)x=real(t==&#x27;e&#x27;?Math.E:Math.PI)
+    else if(t==&#x27;Ans&#x27;)x=ans
+    else if(t==&#x27;MR&#x27;)x=memory
+    else if(/^[0-9.•—|≡◯ʎu⊘]/.test(t)&amp;&amp;t!=&#x27;.&#x27;)x=number(t)
+    else if(eat(&#x27;(&#x27;)){let a=expr(),b=eat(&#x27;,&#x27;)?expr():null;if(!eat(&#x27;)&#x27;))fail(&#x27;Falta cerrar el paréntesis.&#x27;);x=fn(t,a,b)}
+    else fail()
+    while(true){
+      if(eat(&#x27;!&#x27;)){x=fact(x);continue}
+      if(eat(&#x27;%&#x27;)){x=op(x,&#x27;/&#x27;,q(100n));continue}
+      let o=ts[i],r=({&#x27;+&#x27;:1,&#x27;-&#x27;:1,&#x27;*&#x27;:2,&#x27;/&#x27;:2,&#x27;^&#x27;:3})[o]
+      if(!r||r&lt;p)break
+      i++;x=op(x,o,expr(r+(o==&#x27;^&#x27;?0:1)))
+    }
+    return x
+  }
+  let r=expr();if(i!=ts.length)fail(&#x27;Separa las cantidades con un operador.&#x27;);return r
+}
+function entero(n){
+  let s=render(n)
+  if(s!==null)return s
+  let a=entero(n/8000n),r=n%8000n
+  return &#x27;(&#x27;+a+&#x27;)×u&#x27;+(r?&#x27;+&#x27;+render(r):&#x27;&#x27;)
+}
+function show(x){
+  let n=x.n&lt;0n?-x.n:x.n,i=n/x.d,r=n%x.d,f=&#x27;&#x27;
+  while(r&amp;&amp;f.length&lt;16){r*=10n;f+=r/x.d;r%=x.d}
+  let approx=x.approx||r!=0n,sign=x.n&lt;0n?&#x27;-&#x27;:&#x27;&#x27;,prefix=approx?&#x27;≈ &#x27;:&#x27;&#x27;
+  if(r){
+    let rounded=(n*10n**16n+x.d/2n)/x.d
+    i=rounded/10n**16n;f=(rounded%10n**16n).toString().padStart(16,&#x27;0&#x27;).replace(/0+$/,&#x27;&#x27;)
+    if(!rounded)return [&#x27;≈ &#x27;+sign+&#x27;(&#x27;+n+&#x27;/&#x27;+x.d+&#x27;)&#x27;,&#x27;Magnitud inferior a 10⁻¹⁶&#x27;]
+  }
+  let tail=f?&#x27;.&#x27;+f:&#x27;&#x27;,s=entero(i)
+  if(i&gt;=160000n){if(tail)s+=&#x27;+⊘&#x27;+tail;if(sign)s=&#x27;(&#x27;+s+&#x27;)&#x27;}else s+=tail
+  return [prefix+sign+i+tail,prefix+sign+s]
+}
+const examples={&#x27;◯••ʎ&#x27;:&#x27;20 + (2 × 400) = 820&#x27;,&#x27;ʎ••◯&#x27;:&#x27;400 + (2 × 20) = 440&#x27;,&#x27;ʎ◯••&#x27;:&#x27;400 + 20 + 2 = 422&#x27;,&#x27;••◯ʎ&#x27;:&#x27;(2 × 20) × 400 = 16,000&#x27;}
+function update(){
+  current=null;$(&#x27;error&#x27;).textContent=&#x27;&#x27;
+  try{
+    let x=calc(input.value||&#x27;0&#x27;),[d,p]=show(x)
+    $(&#x27;dec&#x27;).textContent=d;$(&#x27;pat&#x27;).textContent=p
+    $(&#x27;baseout&#x27;).textContent=x.d==1n?(x.approx?&#x27;≈ &#x27;:&#x27;&#x27;)+x.n.toString(+$(&#x27;base&#x27;).value).toUpperCase():&#x27;—&#x27;
+    $(&#x27;steps&#x27;).textContent=examples[input.value]||(!x.approx&amp;&amp;x.d!=1n?&#x27;Fracción exacta: &#x27;+x.n+&#x27; / &#x27;+x.d:&#x27;Elige un ejemplo o escribe una operación. Puedes combinar ambos sistemas.&#x27;)
+    current=x
+  }catch(e){
+    $(&#x27;error&#x27;).textContent=e.message
+    for(let k of [&#x27;dec&#x27;,&#x27;pat&#x27;,&#x27;baseout&#x27;,&#x27;steps&#x27;])$(k).textContent=&#x27;—&#x27;
+  }
+}
+function set(s){input.value=s;input.focus();update()}
+function insert(t){
+  input.focus();let a=input.selectionStart,b=input.selectionEnd
+ if(a===0&amp;&amp;b===input.value.length&amp;&amp;b&amp;&amp;/^[+−×÷!%^]/.test(t))t=&#x27;Ans&#x27;+t
+  if(t==&#x27;⌫&#x27;){if(a==b)a=Math.max(0,a-1);t=&#x27;&#x27;}
+  input.setRangeText(t,a,b,&#x27;end&#x27;);update()
+}
+function btn(id,s,action){
+  let b=document.createElement(&#x27;button&#x27;);b.textContent=s;b.onclick=action;$(id).append(b);return b
+}
+function save(){
+  if(!current||!input.value)return
+  ans=current;let s=input.value,d=$(&#x27;dec&#x27;).textContent,h=$(&#x27;history&#x27;)
+  if(!h.children.length)h.textContent=&#x27;&#x27;
+  let saved=current;let b=btn(&#x27;history&#x27;,s+&#x27; → &#x27;+d,()=&gt;{ans=saved;set(&#x27;Ans&#x27;)});h.prepend(b)
+  if(h.children.length&gt;30)h.lastChild.remove()
+  input.focus();input.select()
+}
+for(let s in examples)btn(&#x27;examples&#x27;,s,()=&gt;set(s))
+for(let s of [&#x27;⊘&#x27;,&#x27;•&#x27;,&#x27;—&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;,&#x27;◯&#x27;,&#x27;ʎ&#x27;,&#x27;u&#x27;]){
+  let b=btn(&#x27;symbols&#x27;,s,()=&gt;insert(s));let l=document.createElement(&#x27;small&#x27;);l.textContent=s==&#x27;||&#x27;?10:V[s];b.append(l)
+}
+for(let s of &#x27;sin cos tan π e asin acos atan ln log sinh cosh tanh exp abs √ raiz x² xʸ n! C(n,k) , % Ans E&#x27;.split(&#x27; &#x27;)){
+  let v=({&#x27;√&#x27;:&#x27;sqrt(&#x27;,&#x27;x²&#x27;:&#x27;^2&#x27;,&#x27;xʸ&#x27;:&#x27;^&#x27;,&#x27;n!&#x27;:&#x27;!&#x27;,&#x27;C(n,k)&#x27;:&#x27;C(&#x27;})[s]||(/^[a-z]{2,}$/.test(s)?s+&#x27;(&#x27;:s)
+  btn(&#x27;sci&#x27;,s,()=&gt;insert(v))
+}
+for(let s of &#x27;7 8 9 ⌫ ÷ 4 5 6 AC × 1 2 3 ( − 0 . ) + =&#x27;.split(&#x27; &#x27;))btn(&#x27;keys&#x27;,s,()=&gt;s==&#x27;AC&#x27;?set(&#x27;&#x27;):s==&#x27;=&#x27;?save():insert(s))
+input.oninput=update
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+ if(e.key===&#x27;Escape&#x27;){e.preventDefault();set(&#x27;&#x27;)}
+})
+input.onkeydown=e=&gt;{if(e.key==&#x27;Enter&#x27;){e.preventDefault();save()}if(e.key==&#x27;Escape&#x27;)set(&#x27;&#x27;)}
+$(&#x27;angle&#x27;).onchange=$(&#x27;base&#x27;).onchange=update
+$(&#x27;clear&#x27;).onclick=()=&gt;{$(&#x27;history&#x27;).textContent=&#x27;&#x27;}
+$(&#x27;mc&#x27;).onclick=()=&gt;{memory=q(0n);$(&#x27;mem&#x27;).textContent=&#x27;&#x27;}
+$(&#x27;mr&#x27;).onclick=()=&gt;insert(&#x27;MR&#x27;)
+for(let id of [&#x27;mp&#x27;,&#x27;mm&#x27;])$(id).onclick=()=&gt;{if(current){memory=op(memory,id==&#x27;mp&#x27;?&#x27;+&#x27;:&#x27;-&#x27;,current);$(&#x27;mem&#x27;).textContent=&#x27;M &#x27;+show(memory)[0]}}
+update()
+&lt;/script&gt;&lt;/html&gt;
+"></iframe>
+</dialog>
+<script id="poualaztli-control">
+(() => {
+  const byId = id => document.getElementById('poualaztli-' + id);
+  const panel = byId('dialog'), frame = byId('frame'), launch = byId('open');
+  launch.addEventListener('click', () => {
+    if (!frame.hasAttribute('srcdoc')) frame.srcdoc = frame.dataset.html;
+    panel.showModal();
+  });
+  byId('close').addEventListener('click', () => panel.close());
+  panel.addEventListener('close', () => launch.focus({preventScroll:true}));
+})();
+</script>
+</body>
 </html>
