@@ -471,6 +471,26 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
  #poualaztli-bar{padding:6px 10px}
 }
 </style>
+<style id="mexihkatl-style">
+	#mexihkatl { scroll-margin-top: 1rem; }
+	#mexihkatl a.utility-action,
+	#mexihkatl a.utility-action:visited,
+	#mexihkatl a.utility-action span,
+	#mexihkatl a.utility-action b {
+		color: #fff !important;
+	}
+	#mexihkatl a.utility-action {
+		background: linear-gradient(110deg, #11776b, #09564e);
+	}
+	#mexihkatl a.utility-action:hover,
+	#mexihkatl a.utility-action:focus-visible {
+		background: #08675b;
+	}
+	#mexihkatl a.utility-action:focus-visible {
+		outline: 3px solid #ffda94;
+		outline-offset: 3px;
+	}
+</style>
 </head>
  <body>
     <!-- LICENCIAS: contenido cargado desde components/licencias.html -->
@@ -2384,6 +2404,28 @@ update()
   byId('close').addEventListener('click', () => panel.close());
   panel.addEventListener('close', () => launch.focus({preventScroll:true}));
 })();
+</script>
+<script id="mexihkatl-script">
+(() => {
+	const insertarAcceso = () => {
+		const herramientas = document.querySelector('.sidebar-nav a[href="#herramientas"]')
+		if (!herramientas) return false
+		if (!herramientas.parentElement.querySelector('a[href="#mexihkatl"]')) {
+			const enlace = document.createElement('a')
+			enlace.className = 'nav-item'
+			enlace.href = '#mexihkatl'
+			enlace.innerHTML = '<span class="nav-icon" aria-hidden="true">&lt;/&gt;</span><span>mexihkatl</span>'
+			herramientas.after(enlace)
+		}
+		return true
+	}
+	if (!insertarAcceso()) {
+		const observador = new MutationObserver(() => {
+			if (insertarAcceso()) observador.disconnect()
+		})
+		observador.observe(document.body, { childList: true, subtree: true })
+	}
+})()
 </script>
 </body>
 </html>
