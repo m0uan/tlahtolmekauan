@@ -954,7 +954,7 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
     text-align: center;
     margin: 0 0 15px;
   ">
-    Regla convencionalista de la numeración náhuatl
+    Regla convencional de la numeración náhuatl
   </h4>
 
   <p><strong style="color:#FFD700;">•</strong>
@@ -1128,7 +1128,7 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
     menos que la anterior.
   </p>
 </div>
-       
+
        <button class="translate-button utility-action" type="button" id="poualaztli-open" aria-haspopup="dialog" aria-controls="poualaztli-dialog"><span>Abrir calculadora</span><b aria-hidden="true">→</b></button>
       </article>
      </div>
@@ -2076,12 +2076,16 @@ article{padding:7px}nav button,nav select{padding:4px}
 &lt;div class=&quot;screen&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;small&gt;Operación&lt;/small&gt;&lt;span id=&quot;mem&quot;&gt;&lt;/span&gt;&lt;/div&gt;
 &lt;input id=&quot;expr&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; aria-label=&quot;Operación&quot; placeholder=&quot;◯••ʎ.25 + 1&quot; maxlength=&quot;500&quot;&gt;
 &lt;div id=&quot;error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;&lt;small&gt;Decimal&lt;/small&gt;&lt;output id=&quot;dec&quot;&gt;0&lt;/output&gt;
-&lt;small class=&quot;gold&quot;&gt;Patrimonial&lt;/small&gt;&lt;output class=&quot;gold&quot; id=&quot;pat&quot;&gt;⊘&lt;/output&gt;&lt;/div&gt;
+&lt;small class=&quot;gold&quot;&gt;Patrimonial&lt;/small&gt;&lt;output class=&quot;gold&quot; id=&quot;pat&quot;&gt;⊘&lt;/output&gt;
+&lt;small class=&quot;gold&quot;&gt;Fracción vigesimal&lt;/small&gt;&lt;output id=&quot;vig&quot; style=&quot;font-size:23px;overflow-x:auto&quot;&gt;&lt;/output&gt;&lt;/div&gt;
+&lt;div style=&quot;display:flex;gap:6px;flex-wrap:wrap;margin:6px 0&quot; id=&quot;fracciones20&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;grid&quot; id=&quot;symbols&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;grid&quot; id=&quot;sci&quot;&gt;&lt;/div&gt;&lt;div class=&quot;grid&quot; id=&quot;keys&quot;&gt;&lt;/div&gt;
 &lt;/article&gt;&lt;aside&gt;
 &lt;section&gt;&lt;h2&gt;Prueba la regla&lt;/h2&gt;&lt;div class=&quot;row&quot; id=&quot;examples&quot;&gt;&lt;/div&gt;
 &lt;p id=&quot;steps&quot;&gt;&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Cómo escribir las cantidades&lt;/summary&gt;
+&lt;p&gt;El punto conserva la fracción decimal. La coma inicia las posiciones de base 20 y los dos puntos las separan. ⊘,•:• = 1/20 + 1/400 = 0.0525. Escribe ⊘ para cada posición vacía. La fila vigesimal muestra hasta 16 posiciones. Los puntos suspensivos indican que quedan más.&lt;/p&gt;
+&lt;p&gt;En C y raiz, la primera coma separa argumentos. Encierra entre paréntesis una fracción en el primer argumento. Ejemplo: raiz(2,⊘,—) = 0.5.&lt;/p&gt;
 &lt;p&gt;Escribe un entero decimal o usa los símbolos. • vale 1, — y | valen 5, || vale 10, ≡ vale 15, ◯ vale una cuenta de 20 (una hoja), ʎ una rama de 400 y u un incensario de 8000. ⊘ representa cero.&lt;/p&gt;
 &lt;p&gt;Agrupamos las unidades de 1 a 19 antes de multiplicar. Los signos de escala iguales se suman. Una escala mayor multiplica el grupo inmediato anterior. Para evitar ambigüedades, usa ×, + y paréntesis. El punto conserva décimas y centésimas. Ejemplo: ʎ.05 = 400.05.&lt;/p&gt;
 &lt;p&gt;Los resultados muestran una escritura compacta equivalente. El signo ≈ indica aproximación. Los cálculos básicos conservan fracciones exactas. Las funciones científicas usan precisión de JavaScript.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
@@ -2161,29 +2165,60 @@ function fn(f,x,y){
   fail()
 }
 let ans=q(0n),memory=q(0n),current=null
+function fraccion20(entera, cifras){
+	let n=entera.n,d=1n
+	for(const cifra of cifras){
+		if(!/^(?:⊘|•{1,4}|(?:—|[|]{1,2}|≡)•{0,4})$/.test(cifra))
+			fail(&#x27;Usa un valor de ⊘ a ≡•••• en cada posición. Separa las posiciones con :&#x27;)
+		n=n*20n+glyph(cifra)
+		d*=20n
+	}
+	return q(n,d)
+}
+function mostrar20(x){
+	let n=x.n&lt;0n?-x.n:x.n, i=n/x.d, r=n%x.d, cifras=[]
+	while(r &amp;&amp; cifras.length&lt;16){
+		r*=20n
+		cifras.push(small(Number(r/x.d))||&#x27;⊘&#x27;)
+		r%=x.d
+	}
+	let s=entero(i),f=cifras.length?&#x27;,&#x27;+cifras.join(&#x27;:&#x27;):&#x27;&#x27;
+	if(i&gt;=160000n &amp;&amp; f)s+=&#x27;+⊘&#x27;
+	s+=f
+	if(x.n&lt;0n)s=i&gt;=160000n?&#x27;-(&#x27;+s+&#x27;)&#x27;:&#x27;-&#x27;+s
+	return (r||x.approx?&#x27;≈ &#x27;:&#x27;&#x27;)+s+(r?&#x27;…&#x27;:&#x27;&#x27;)
+}
 function calc(s){
-  s=s.replaceAll(&#x27;×&#x27;,&#x27;*&#x27;).replaceAll(&#x27;÷&#x27;,&#x27;/&#x27;).replaceAll(&#x27;−&#x27;,&#x27;-&#x27;).replaceAll(&#x27;‖&#x27;,&#x27;||&#x27;).replaceAll(&#x27;○&#x27;,&#x27;◯&#x27;).trim()
+  s=s.replaceAll(&#x27;⸺&#x27;,&#x27;—&#x27;).replaceAll(&#x27;×&#x27;,&#x27;*&#x27;).replaceAll(&#x27;÷&#x27;,&#x27;/&#x27;).replaceAll(&#x27;−&#x27;,&#x27;-&#x27;).replaceAll(&#x27;‖&#x27;,&#x27;||&#x27;).replaceAll(&#x27;○&#x27;,&#x27;◯&#x27;).trim()
   if(s.length&gt;500)fail(&#x27;Expresión demasiado larga.&#x27;)
   let re=/\s+|[•—|≡◯ʎu⊘]+(?:\.\d+)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[a-zA-Z]+|./gu
   let ts=s.match(re)?.filter(t=&gt;t.trim())||[],i=0
   function eat(t){if(ts[i]==t){i++;return true}}
-  function expr(p=0){
+  function expr(p=0,reservarComa=false){
     let t=ts[i++],x
     if(!t)fail(&#x27;Completa la expresión.&#x27;)
-    if(t==&#x27;-&#x27;||t==&#x27;+&#x27;){x=expr(3);if(t==&#x27;-&#x27;)x=q(-x.n,x.d,x.approx)}
+    if(t==&#x27;-&#x27;||t==&#x27;+&#x27;){x=expr(3,reservarComa);if(t==&#x27;-&#x27;)x=q(-x.n,x.d,x.approx)}
     else if(t==&#x27;(&#x27;){x=expr();if(!eat(&#x27;)&#x27;))fail(&#x27;Falta cerrar el paréntesis.&#x27;)}
     else if(t==&#x27;π&#x27;||t==&#x27;pi&#x27;||t==&#x27;e&#x27;)x=real(t==&#x27;e&#x27;?Math.E:Math.PI)
     else if(t==&#x27;Ans&#x27;)x=ans
     else if(t==&#x27;MR&#x27;)x=memory
-    else if(/^[0-9.•—|≡◯ʎu⊘]/.test(t)&amp;&amp;t!=&#x27;.&#x27;)x=number(t)
-    else if(eat(&#x27;(&#x27;)){let a=expr(),b=eat(&#x27;,&#x27;)?expr():null;if(!eat(&#x27;)&#x27;))fail(&#x27;Falta cerrar el paréntesis.&#x27;);x=fn(t,a,b)}
+    else if(/^[0-9.•—|≡◯ʎu⊘]/.test(t)&amp;&amp;t!=&#x27;.&#x27;){
+			x=number(t)
+			if(!reservarComa &amp;&amp; eat(&#x27;,&#x27;)){
+				if(!/^[0-9]+$|^[•—|≡◯ʎu⊘]+$/.test(t))fail(&#x27;Usa un entero antes de la coma vigesimal.&#x27;)
+				let cifras=[ts[i++]||&#x27;&#x27;]
+				while(eat(&#x27;:&#x27;))cifras.push(ts[i++]||&#x27;&#x27;)
+				x=fraccion20(x,cifras)
+			}
+		}
+    else if(eat(&#x27;(&#x27;)){let a=expr(0,t==&#x27;C&#x27;||t==&#x27;raiz&#x27;),b=eat(&#x27;,&#x27;)?expr():null;if(!eat(&#x27;)&#x27;))fail(&#x27;Falta cerrar el paréntesis.&#x27;);x=fn(t,a,b)}
     else fail()
     while(true){
       if(eat(&#x27;!&#x27;)){x=fact(x);continue}
       if(eat(&#x27;%&#x27;)){x=op(x,&#x27;/&#x27;,q(100n));continue}
       let o=ts[i],r=({&#x27;+&#x27;:1,&#x27;-&#x27;:1,&#x27;*&#x27;:2,&#x27;/&#x27;:2,&#x27;^&#x27;:3})[o]
       if(!r||r&lt;p)break
-      i++;x=op(x,o,expr(r+(o==&#x27;^&#x27;?0:1)))
+      i++;x=op(x,o,expr(r+(o==&#x27;^&#x27;?0:1),reservarComa))
     }
     return x
   }
@@ -2213,13 +2248,13 @@ function update(){
   current=null;$(&#x27;error&#x27;).textContent=&#x27;&#x27;
   try{
     let x=calc(input.value||&#x27;0&#x27;),[d,p]=show(x)
-    $(&#x27;dec&#x27;).textContent=d;$(&#x27;pat&#x27;).textContent=p
+    $(&#x27;dec&#x27;).textContent=d;$(&#x27;pat&#x27;).textContent=p; $(&#x27;vig&#x27;).textContent=mostrar20(x)
     $(&#x27;baseout&#x27;).textContent=x.d==1n?(x.approx?&#x27;≈ &#x27;:&#x27;&#x27;)+x.n.toString(+$(&#x27;base&#x27;).value).toUpperCase():&#x27;—&#x27;
     $(&#x27;steps&#x27;).textContent=examples[input.value]||(!x.approx&amp;&amp;x.d!=1n?&#x27;Fracción exacta: &#x27;+x.n+&#x27; / &#x27;+x.d:&#x27;Elige un ejemplo o escribe una operación. Puedes combinar ambos sistemas.&#x27;)
     current=x
   }catch(e){
     $(&#x27;error&#x27;).textContent=e.message
-    for(let k of [&#x27;dec&#x27;,&#x27;pat&#x27;,&#x27;baseout&#x27;,&#x27;steps&#x27;])$(k).textContent=&#x27;—&#x27;
+    for(let k of [&#x27;dec&#x27;,&#x27;pat&#x27;,&#x27;vig&#x27;,&#x27;baseout&#x27;,&#x27;steps&#x27;])$(k).textContent=&#x27;—&#x27;
   }
 }
 function set(s){input.value=s;input.focus();update()}
@@ -2240,6 +2275,9 @@ function save(){
   if(h.children.length&gt;30)h.lastChild.remove()
   input.focus();input.select()
 }
+btn(&#x27;fracciones20&#x27;,&#x27;,  Fracción&#x27;,()=&gt;insert(&#x27;,&#x27;))
+btn(&#x27;fracciones20&#x27;,&#x27;:  Posición&#x27;,()=&gt;insert(&#x27;:&#x27;))
+btn(&#x27;fracciones20&#x27;,&#x27;⊘,•:•&#x27;,()=&gt;set(&#x27;⊘,•:•&#x27;))
 for(let s in examples)btn(&#x27;examples&#x27;,s,()=&gt;set(s))
 for(let s of [&#x27;⊘&#x27;,&#x27;•&#x27;,&#x27;—&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;,&#x27;◯&#x27;,&#x27;ʎ&#x27;,&#x27;u&#x27;]){
   let b=btn(&#x27;symbols&#x27;,s,()=&gt;insert(s));let l=document.createElement(&#x27;small&#x27;);l.textContent=s==&#x27;||&#x27;?10:V[s];b.append(l)
