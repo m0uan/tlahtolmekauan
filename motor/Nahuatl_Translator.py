@@ -5608,6 +5608,11 @@ def is_known_spanish_token(token: str) -> bool:
 	if tk in IRREGULAR_VERB_FORMS_SP:
 		return True
 
+	# Un infinitivo documentado con enclítico no es un error ortográfico.
+	enclitico = _infinitivo_enclitico_documentado_sp_ntl(tk)
+	if enclitico and enclitico[2]:
+		return True
+
 	if tolerant_lexical_lookup(tk, NOUNS_SP_NTL):
 		return True
 	if tolerant_lexical_lookup(tk, MODIFIERS_SP_NTL):
@@ -11136,6 +11141,129 @@ def _resolver_forma_homografa_con_sujeto_sp(texto):
 	return f'{VISIBLE_PRONOUN_MAP_SP_TO_NTL[sujeto]} {valor}'
 
 
+# Obligatoriedad presente y finalidad: reconocer los constituyentes antes
+# de que el analizador separe «que», «para» y el enclítico del infinitivo.
+def _raiz_infinitivo_documentado_sp_ntl(infinitivo):
+	if not is_spanish_infinitive(infinitivo):
+		return None
+	raiz = first_variant(sp_ntl.get(infinitivo))
+	if not raiz:
+		raiz = INFINITIVE_VERBS_SP_TO_NTL.get(infinitivo) or CORE_VERBS_SP_TO_NTL.get(infinitivo)
+	return raiz if isinstance(raiz, str) and re.fullmatch(r'[a-zāēīōū]+', raiz) else None
+
+
+def _infinitivo_enclitico_documentado_sp_ntl(palabra):
+	"""Devuelve infinitivo, raíz documentada y clítico español, sin decidir su función."""
+	raiz = _raiz_infinitivo_documentado_sp_ntl(palabra)
+	if raiz:
+		return palabra, raiz, None
+	for clitico in ('nos', 'los', 'las', 'les', 'me', 'te', 'se', 'lo', 'la', 'le'):
+		if palabra.endswith(clitico):
+			infinitivo = strip_accents_for_compare(palabra[:-len(clitico)])
+			raiz = _raiz_infinitivo_documentado_sp_ntl(infinitivo)
+			if raiz:
+				return infinitivo, raiz, clitico
+	return None
+
+
+def _finalidad_infinitiva_documentada_sp_ntl(tokens):
+	"""Conserva la negación dentro de la finalidad, no en el verbo principal."""
+	if len(tokens) not in (2, 3) or tokens[0] != 'para':
+		return None
+	negativa = len(tokens) == 3
+	if negativa and tokens[1] != 'no':
+		return None
+	raiz = _raiz_infinitivo_documentado_sp_ntl(tokens[-1])
+	if not raiz:
+		return None
+	return finalize_simple_ntl(['inik', 'amo' if negativa else '', raiz])
+
+
+def _obligacion_presente_documentada_sp_ntl(texto):
+	"""Tener + que + infinitivo (con o sin clítico) y finalidad opcional."""
+	tokens = normalize_input_sp(texto).split()
+	if not tokens:
+		return None
+	visible = ''
+	sujeto_explicito = None
+	if tokens[0] in VISIBLE_PRONOUN_MAP_SP_TO_NTL:
+		pronombre = tokens.pop(0)
+		visible = VISIBLE_PRONOUN_MAP_SP_TO_NTL[pronombre]
+		sujeto_explicito = PRONOUN_MAP_SP.get(pronombre)
+	negativa = bool(tokens and tokens[0] == 'no')
+	if negativa:
+		tokens.pop(0)
+	clitico_prepuesto = None
+	if tokens and tokens[0] in {'me', 'te', 'se', 'nos', 'lo', 'la', 'los', 'las', 'le', 'les'}:
+		clitico_prepuesto = tokens.pop(0)
+	if len(tokens) < 3 or tokens[1] != 'que':
+		return None
+	aux = AUXILIARY_FORMS_SP.get(tokens[0])
+	if not aux or aux[0] != 'tener' or aux[3] != 'Present':
+		return None
+	sujeto = aux[2]
+	if sujeto_explicito:
+		if sujeto_explicito != sujeto and not (tokens[0] == 'tienen' and sujeto_explicito == ('2', 'pl')):
+			return None
+		sujeto = sujeto_explicito
+	analisis = _infinitivo_enclitico_documentado_sp_ntl(tokens[2])
+	if not analisis:
+		return None
+	infinitivo, raiz, clitico = analisis
+	if clitico and clitico_prepuesto:
+		return None
+	clitico = clitico or clitico_prepuesto
+	finalidad = None
+	if len(tokens) > 3:
+		finalidad = _finalidad_infinitiva_documentada_sp_ntl(tokens[3:])
+		if not finalidad:
+			return None
+	marcador = ''
+	if clitico:
+		if (clitico, sujeto) in {('me', ('1', 'sg')), ('te', ('2', 'sg')), ('nos', ('1', 'pl')), ('se', ('3', 'sg')), ('se', ('3', 'pl')), ('se', ('2', 'pl'))}:
+			marcador = 'mo'
+		elif clitico == 'se':
+			return None
+		else:
+			marcador = CLITIC_OBJECT_MAP_SP_TO_NTL.get(clitico)
+			if not marcador:
+				return None
+	# La acción aún no realizada se concatena con uihkili. Se prefiere
+	# el futuro singular documentado cuando coincide con el paradigma.
+	futuro = first_variant(sp_ntl.get(infinitivo + 'ás'))
+	potencial = fuse_k(raiz, 'z')
+	if isinstance(futuro, str) and re.fullmatch(r'ti[a-zāēīōū]+z', futuro):
+		potencial = futuro[2:]
+	modal = 'uihkilih' if sujeto[1] == 'pl' else 'uihkili'
+	semi = compound_subject_semipronoun(sujeto)
+	if marcador == 'ki' and semi:
+		semi = semi + ('ki' if semi == 'an' else 'k')
+		marcador = ''
+	return finalize_simple_ntl(['amo' if negativa else '', visible, semi, marcador, potencial + '-' + modal, finalidad])
+
+
+def _resolver_obligacion_y_finalidad_sp_ntl(texto):
+	# Una coma sólo se segmenta aquí si la cláusula de la derecha se
+	# analiza completa y la de la izquierda tiene equivalencia documentada.
+	partes = str(texto or '').split(',')
+	if len(partes) == 2:
+		derecha = _obligacion_presente_documentada_sp_ntl(partes[1])
+		if derecha:
+			izquierda = lookup_exact_sp_ntl_expression(partes[0])
+			if isinstance(izquierda, str) and izquierda:
+				return f'{izquierda}, {derecha}'
+		return None
+	if len(partes) != 1:
+		return None
+	resultado = _obligacion_presente_documentada_sp_ntl(texto)
+	if resultado:
+		return resultado
+	tokens = normalize_input_sp(texto).split()
+	if tokens[:2] == ['para', 'no']:
+		return _finalidad_infinitiva_documentada_sp_ntl(tokens)
+	return None
+
+
 def _translate_sp_to_ntl_dispatch(sp_text, mode='Auto', person='Auto', number='Auto', imp_p='xi', imp_n=False):
 	# Las negativas breves con clítico deben resolverse antes de la ruta de
 	# verbos documentados: esa ruta puede consumir la secuencia léxica y dejar
@@ -11177,6 +11305,10 @@ def _translate_sp_to_ntl_dispatch(sp_text, mode='Auto', person='Auto', number='A
 	exact_expression = lookup_exact_sp_ntl_expression(sp_text)
 	if exact_expression:
 		return exact_expression
+	if str(mode).strip().casefold() == 'auto':
+		obligacion = _resolver_obligacion_y_finalidad_sp_ntl(sp_text)
+		if obligacion is not None:
+			return obligacion
 	imperativo = resolver_imperativo_con_encliticos_sp_ntl(sp_text)
 	if str(mode).strip().casefold() == 'auto' and imperativo is None:
 		forma_con_sujeto = _resolver_forma_homografa_con_sujeto_sp(sp_text)
