@@ -533,7 +533,7 @@
 # 	8: ["|•••", "chikoeyi"],
 # 	7: ["|••", "chikome"],
 # 	6: ["|•", "chikoaze"],
-# 	5: ["|", "mahkuil"],
+# 	5: ["|", "makuil"],
 # 	4: ["••••", "naui"],
 # 	3: ["•••", "eyi"],
 # 	2: ["••", "ome"],
@@ -628,7 +628,7 @@ o reutilización no autorizada.
 # Cuatro órdenes vigesimales, del punto al incensario.
 MAXIMO = 20**4 - 1
 UNIDADES = (
-	"nemankan", "ze", "ome", "eyi", "naui", "mahkuil",
+	"nemankan", "ze", "ome", "eyi", "naui", "makuil",
 	"chikoaze", "chikome", "chikoeyi", "chiknaui", "mahtlak",
 	"mahtlak uan ze", "mahtlak uan ome", "mahtlak uan eyi",
 	"mahtlak uan naui", "kaxtol", "kaxtol uan ze", "kaxtol uan ome",
@@ -690,7 +690,7 @@ numeros = {
 	2: ["••", "ome"],
 	3: ["•••", "eyi"],
 	4: ["••••", "naui"],
-	5: ["—", "mahkuil"],
+	5: ["—", "makuil"],
 	6: ["—•", "chikoaze"],
 	7: ["—••", "chikome"],
 	8: ["—•••", "chikoeyi"],
