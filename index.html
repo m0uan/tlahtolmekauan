@@ -2205,7 +2205,7 @@ article{padding:7px}nav button,nav select{padding:4px}
 &lt;section&gt;&lt;h2&gt;Prueba la regla&lt;/h2&gt;&lt;div class=&quot;row&quot; id=&quot;examples&quot;&gt;&lt;/div&gt;
 &lt;p id=&quot;steps&quot;&gt;&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Cómo escribir las cantidades&lt;/summary&gt;
 &lt;p&gt;El punto conserva la fracción decimal. La coma inicia las posiciones de base 20 y los dos puntos las separan. ⊘,•:• = 1/20 + 1/400 = 0.0525. Escribe ⊘ para cada posición vacía. La fila vigesimal muestra hasta 16 posiciones. Los puntos suspensivos indican que quedan más.&lt;/p&gt;
-&lt;p&gt;En C y raiz, la primera coma separa argumentos. Encierra entre paréntesis una fracción en el primer argumento. Ejemplo: raiz(2,⊘,—) = 0.5.&lt;/p&gt;
+&lt;p&gt;En C y raiz, la primera coma separa argumentos. Encierra entre paréntesis una fracción en el primer argumento. Ejemplo: raiz(2,⊘,|) = 0.5.&lt;/p&gt;
 &lt;p&gt;Escribe un entero decimal o usa los símbolos. • vale 1, ⸺ y | valen 5, || vale 10, ≡ vale 15, ◯ vale una cuenta de 20 (una hoja), ʎ una rama de 400 y u un incensario de 8000. ⊘ representa cero.&lt;/p&gt;
 &lt;p&gt;Un grupo en orden descendente que suma de 1 a 19 se multiplica completo por la escala siguiente. Así, ≡••••ʎ equivale a 19 × 400 = 7600. Las sumas ajenas al factor se resuelven después. Los signos de escala iguales se suman. Una escala mayor multiplica el grupo inmediato anterior. Para evitar ambigüedades, usa ×, + y paréntesis. El punto conserva décimas y centésimas. Ejemplo: ʎ.05 = 400.05.&lt;/p&gt;
 &lt;p&gt;Los resultados muestran una escritura compacta equivalente. El signo ≈ indica aproximación. Los cálculos básicos conservan fracciones exactas. Las funciones científicas usan precisión de JavaScript.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
@@ -2229,7 +2229,7 @@ function glyph(s){
   }
   return a.reduce((x,y)=&gt;x+y,BigInt(d))
 }
-function small(n){return [&#x27;&#x27;,&#x27;—&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;][Math.floor(n/5)]+&#x27;•&#x27;.repeat(n%5)}
+function small(n){return [&#x27;&#x27;,&#x27;|&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;][Math.floor(n/5)]+&#x27;•&#x27;.repeat(n%5)}
 function render(n){
   if(!n)return &#x27;⊘&#x27;
   let s=&#x27;&#x27;
@@ -2399,7 +2399,7 @@ btn(&#x27;fracciones20&#x27;,&#x27;,  Fracción&#x27;,()=&gt;insert(&#x27;,&#x27
 btn(&#x27;fracciones20&#x27;,&#x27;:  Posición&#x27;,()=&gt;insert(&#x27;:&#x27;))
 btn(&#x27;fracciones20&#x27;,&#x27;⊘,•:•&#x27;,()=&gt;set(&#x27;⊘,•:•&#x27;))
 for(let s in examples)btn(&#x27;examples&#x27;,s,()=&gt;set(s))
-for(let s of [&#x27;⊘&#x27;,&#x27;•&#x27;,&#x27;—&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;,&#x27;◯&#x27;,&#x27;ʎ&#x27;,&#x27;u&#x27;]){
+for(let s of [&#x27;⊘&#x27;,&#x27;•&#x27;,&#x27;|&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;,&#x27;◯&#x27;,&#x27;ʎ&#x27;,&#x27;u&#x27;]){
   let b=btn(&#x27;symbols&#x27;,s,()=&gt;insert(s));let l=document.createElement(&#x27;small&#x27;);l.textContent=s==&#x27;||&#x27;?10:V[s];b.append(l)
 }
 for(let s of &#x27;sin cos tan π e asin acos atan ln log sinh cosh tanh exp abs √ raiz x² xʸ n! C(n,k) , % Ans E&#x27;.split(&#x27; &#x27;)){
