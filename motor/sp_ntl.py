@@ -76251,6 +76251,76 @@ sp_ntl={
 	"realumbraron":'anontlaueliah',
 	"realumbraron":'ontlaueliah',
 
+# Infinitivo:
+#	"confiar":'neltoka',
+# Gerundio:
+	"confiando":'neltokatika',
+# Participio:
+	"confiado":'neltokak',
+# Presente - Sucede al momento - (panoyotl):
+	"confío":'nineltoka',
+	"confías":'ti neltoka',
+	"confía":'neltoka',
+	"confíamos":'ti neltokah',
+	"confían":'anamoneltokah',
+	"confían":'neltokah',
+# Pasado - Ya pasó - (opanokyotl):
+	"confié":'o ni neltokak',
+	"confiaste":'o ti neltokak',
+	"confió":'o neltokak',
+	"confiamos":'o ti neltokakeh',
+	"confiaron":'o anneltokakeh',
+	"confiaron":'o neltokakeh',
+# Futuro - Aún no ha pasado - (panozyotl):
+	"confiaré":'nineltokaz',
+	"confiarás":'ti neltokaz',
+	"confiará":'neltokaz',
+	"confiaremos":'ti neltokazkeh',
+	"confiarán":'anneltokazkeh',
+	"confiarán":'neltokazkeh',
+# Subjuntivo - Aún no ha pasado - Presente (panozyotl):
+	"confiare":'nineltokaz',
+	"confiares":'ti neltokaz',
+	"confiare":'neltokaz',
+	"confiare":'ti neltokazkeh',
+	"confiaren":'anneltokazkeh',
+	"confiaren":'neltokazkeh',
+# Subjuntivo - Aún no ha pasado (panozyotl) - ra:
+	"confiara":'nineltokaz',
+	"confiaras":'ti neltokaz',
+	"confiara":'neltokaz',
+	"confiáramos":'ti neltokazkeh',
+	"confiaran":'anneltokazkeh',
+	"confiaran":'neltokazkeh',
+# Subjuntivo - Aún no ha pasado (panozyotl) - se:
+	"confiase":'nineltokaz',
+	"confiases":'ti neltokaz',
+	"confiase":'neltokaz',
+	"confiásemos":'ti neltokazkeh',
+	"confiasen":'anneltokazkeh',
+	"confiasen":'neltokazkeh',
+# Subjuntivo - Futuro (panozyotl) - re:
+	"confiare":'nineltokaz',
+	"confiares":'ti neltokaz',
+	"confiare":'neltokaz',
+	"confiáremos":'ti neltokazkeh',
+	"confiaren":'anneltokazkeh',
+	"confiaren":'neltokazkeh',
+# Copretérito / Pasado imperfecto (panoyayotl):
+	"confiaba":'nineltokaya',
+	"confiabas":'ti neltokaya',
+	"confiaba":'neltokaya',
+	"confiábamos":'ti neltokayakeh',
+	"confiaban":'anneltokayakeh',
+	"confiaban":'neltokayakeh',
+# Pospretérito / Pasado hipotético (panozyayotl):
+	"confiaría":'nineltokazya',
+	"confiarías":'ti neltokazya',
+	"confiaría":'neltokazya',
+	"confiaríamos":'ti neltokazyakeh',
+	"confiarían":'anneltokazyakeh',
+	"confiarían":'neltokazyakeh',
+
 # Infinitivo
 	"estar en cuenta regresiva":'tepiti',
 # Gerundio:
