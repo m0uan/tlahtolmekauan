@@ -33291,7 +33291,6 @@ sp_ntl={
 # Participio:
 	"contada":'pouak',
 	"contado":'pouak',
-
 # Presente (panoyotl):
 	"cuento":'nipoua',
 	"cuentas":'tipoua',
@@ -33362,6 +33361,85 @@ sp_ntl={
 	"recontamos":'tionpouah',
 	"recuentan":'anonpouah',
 	"recuentan":'onpouah',
+
+# Imperativo:
+	"cuenta con ello":'xineltoka',
+	"cuenten con ello":'xineltokah',
+# Infinitivo:
+#	"contar con ello":'neltoka',
+# Participio:
+	"contada con ello":'neltokak',
+	"contado con ello":'neltokak',
+# Presente (panoyotl):
+	"cuento con ello":'nineltoka',
+	"cuentas con ello":'tineltoka',
+	"cuenta con ello":'neltoka',
+	"cuentamos con ello":'tineltokah',
+	"cuentan con ello":'anneltokah',
+	"cuentan con ello":'neltokah',
+# Pasado / Pretérito (opanokyotl):
+	"conté con ello":'onineltokak',
+	"contaste con ello":'otineltokak',
+	"contó con ello":'oneltokak',
+	"contamos con ello":'otineltokakeh',
+	"contaron con ello":'oanneltokakeh',
+	"contaron con ello":'oneltokakeh',
+# Futuro (panozyotl):
+	"contaré con ello":'nineltokaz',
+	"contarás con ello":'tineltokaz',
+	"contará con ello":'neltokaz',
+	"contaremos con ello":'tineltokazkeh',
+	"contarán con ello":'anneltokazkeh',
+	"contarán con ello":'neltokazkeh',
+# Subjuntivo - Presente (panozyotl):
+	"conte con ello":'nineltokaz',
+	"contes con ello":'tineltokaz',
+	"conte con ello":'neltokaz',
+	"contemos con ello":'tineltokazkeh',
+	"conten con ello":'anneltokazkeh',
+	"conten con ello":'neltokazkeh',
+# Subjuntivo - Pasado (panozyotl) - ra:
+	"contara con ello":'nineltokaz',
+	"contaras con ello":'neltokaz',
+	"contara con ello":'neltokaz',
+	"contáramos con ello":'tineltokazkeh',
+	"contaran con ello":'anneltokazkeh',
+	"contaran con ello":'neltokazkeh',
+# Subjuntivo - Pasado (panozyotl) - se:
+	"contase con ello":'nineltokaz',
+	"contases con ello":'tineltokaz',
+	"contase con ello":'neltokaz',
+	"contásemos con ello":'tineltokazkeh',
+	"contasen con ello":'anneltokazkeh',
+	"contasen con ello":'neltokazkeh',
+# Subjuntivo - Futuro (panozyotl) - re:
+	"contare con ello":'nineltokaz',
+	"contares con ello":'neltokaz',
+	"contare con ello":'neltokaz',
+	"contáremos con ello":'tineltokazkeh',
+	"contaren con ello":'anneltokazkeh',
+	"contaren con ello":'neltokazkeh',
+# Copretérito / Pasado imperfecto (panoyayotl):
+	"contaba con ello":'nineltokaya',
+	"contabas con ello":'tineltokaya',
+	"contaba con ello":'neltokaya',
+	"contábamos con ello":'tineltokayakeh',
+	"contaban con ello":'anneltokayakeh',
+	"contaban con ello":'neltokayakeh',
+# Pospretérito / Pasado hipotético (panozyayotl):
+	"contaría con ello":'nineltokazya',
+	"contarías con ello":'tineltokazya',
+	"contaría con ello":'neltokazya',
+	"contaríamos con ello":'tineltokazyakeh',
+	"contarían con ello":'anneltokazyakeh',
+	"contarían con ello":'neltokazyakeh',
+# Enfatizante (-on-):
+	"recuento con ello":'nionneltoka',
+	"recuentas con ello":'tionneltoka',
+	"recuenta con ello":'onneltoka',
+	"recontamos con ello":'tionneltokah',
+	"recuentan con ello":'anonneltokah',
+	"recuentan con ello":'onneltokah',
 
 	"muevo":'nioli',
 	"mueves":'tioli',
