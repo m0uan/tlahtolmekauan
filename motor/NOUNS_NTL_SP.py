@@ -2695,6 +2695,7 @@ NOUNS_NTL_SP = {
 	"koliuiztli":'doblamiento',
 	"koliuizuan": ['doblaciones', 'doblamientos',],
 	"kolli":'curva',
+	"kolkan":'punto de inflexión',
 	"kolmatektli":'muñón',
 	"kolo":'escorpión',
 	"koloayotl": ['ondeación', 'ondulación',],
