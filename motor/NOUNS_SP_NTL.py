@@ -7102,6 +7102,7 @@ NOUNS_SP_NTL = {
 	"punteros":'ahxiltik',
 	"punto de inflexión":'kolkan',
 	"punto de llegada":'ehkok xihko',
+	"punto de no retorno":'amotlakuepan',
 	"punto de origen":'peualxihko',
 	"punto de referencia":'mekauhyotl tlakuilli',
 	"puntos de llegada":'ehkok xihko',
