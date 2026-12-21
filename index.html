@@ -2479,7 +2479,6 @@ update()
     const abrir = document.createElement('button');
     abrir.id = 'voz-abrir';
     abrir.type = 'button';
-    abrir.textContent = '🎙 Hablar en náhuatl';
     abrir.style.cssText = 'display:block;padding:12px 18px;margin:10px 0;border:1px solid #69d6bd;border-radius:12px;background:#105b51;color:white;font:inherit;cursor:pointer';
     entrada.after(abrir);
     const dialogo = document.createElement('dialog');
@@ -2490,7 +2489,100 @@ update()
     const [enviar,cerrar] = dialogo.querySelectorAll('button');
     const aviso = dialogo.querySelector('span');
     const panel = dialogo.querySelector('iframe');
-    abrir.onclick = () => {
+  const idioma = () => document.querySelector('.direction-button.active')?.dataset.direction;
+  const motor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mensaje = document.createElement('small');
+  mensaje.setAttribute('role','status');
+  mensaje.style.cssText = 'display:block;line-height:1.5;margin-bottom:8px;';
+  abrir.after(mensaje);
+  let sesion = null;
+  let anterior;
+  function actualizar() {
+    const modo = idioma();
+    if (modo !== anterior) {
+      anterior = modo;
+      cancelar();
+      if (dialogo.open) dialogo.close();
+      mensaje.textContent = '';
+    }
+    const esp = modo === 'sp_ntl';
+    abrir.style.display = esp || modo === 'ntl_sp' ? 'block' : 'none';
+    abrir.disabled = esp && !motor;
+    abrir.textContent = esp ? (sesion ? 'Detener dictado' : '🎙 Hablar en español') : '🎙 Hablar en náhuatl';
+    abrir.setAttribute('aria-pressed',String(Boolean(sesion)));
+    if (esp && !motor) mensaje.textContent = 'El dictado en español no está disponible en este navegador. Puedes escribir la entrada.';
+    else if (esp && !mensaje.textContent) mensaje.textContent = 'El navegador puede enviar el audio a su servicio de dictado.';
+  }
+  function cancelar() {
+    const activa = sesion;
+    sesion = null;
+    if (activa) try { activa.abort(); } catch {}
+  }
+  function agregar(texto) {
+    const previo = entrada.value.trimEnd();
+    entrada.value = previo ? previo + ' ' + texto : texto;
+    entrada.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  function dictar() {
+    if (!motor || idioma() !== 'sp_ntl') return;
+    if (sesion) {
+      try { sesion.stop(); } catch { cancelar(); actualizar(); }
+      return;
+    }
+    try {
+      const r = new motor();
+      sesion = r;
+      r.lang = 'es-MX';
+      r.continuous = false;
+      r.interimResults = false;
+      let recibido = false;
+      r.onresult = evento => {
+        if (sesion !== r || idioma() !== 'sp_ntl' || recibido) return;
+        const texto = evento.results[0][0].transcript.trim();
+        if (!texto) return;
+        recibido = true;
+        agregar(texto);
+        mensaje.textContent = 'Revisa el texto antes de traducir.';
+      };
+      r.onerror = evento => {
+        if (sesion !== r) return;
+        sesion = null;
+        mensaje.textContent = ({
+          'not-allowed':'Permite el uso del micrófono en el navegador.',
+          'service-not-allowed':'Este navegador no permite el servicio de dictado.',
+          'audio-capture':'Comprueba la conexión del micrófono.',
+          'no-speech':'No se detectó voz. Intenta de nuevo.',
+          'network':'No se pudo conectar al servicio de dictado.'
+        })[evento.error] || 'El dictado se interrumpió. Puedes escribir la entrada.';
+        actualizar();
+      };
+      r.onend = () => {
+        if (sesion !== r) return;
+        sesion = null;
+        if (!recibido) mensaje.textContent = 'No se recibió texto. Intenta de nuevo.';
+        actualizar();
+      };
+      mensaje.textContent = 'Escuchando en español…';
+      actualizar();
+      r.start();
+    } catch {
+      cancelar();
+      mensaje.textContent = 'No se pudo iniciar el dictado en español.';
+      actualizar();
+    }
+  }
+  const cambios = new MutationObserver(actualizar);
+  document.querySelectorAll('.direction-button').forEach(b => cambios.observe(b,{attributes:true,attributeFilter:['class']}));
+  window.addEventListener('pagehide', () => { cancelar(); actualizar(); });
+  document.getElementById('clear-button')?.addEventListener('click', () => {
+    cancelar();
+    mensaje.textContent = '';
+    actualizar();
+  });
+  actualizar();
+  abrir.onclick = () => {
+    if (idioma() === 'sp_ntl') return dictar();
+    if (idioma() !== 'ntl_sp') return;
       aviso.textContent = 'Elige una sugerencia antes de añadirla.';
       enviar.disabled = true;
       panel.onload = () => { enviar.disabled = !panel.contentDocument?.getElementById('line'); };
@@ -2506,12 +2598,8 @@ update()
     enviar.onclick = () => {
       const texto = panel.contentDocument?.getElementById('line')?.value.trim();
       if (!texto) { aviso.textContent = 'Selecciona una expresión o escribe el texto.'; return; }
-      const previo = entrada.value.trimEnd();
-      const cambio = !direccion.classList.contains('active');
-      if (cambio && previo && !confirm('¿Cambiar a Náhuatl → Español y conservar el texto anterior junto con la nueva expresión?')) return;
-      if (cambio) direccion.click();
-      entrada.value = previo ? previo + ' ' + texto : texto;
-      entrada.dispatchEvent(new Event('input',{bubbles:true}));
+    if (idioma() !== 'ntl_sp') { dialogo.close(); return; }
+    agregar(texto);
       dialogo.close();
     };
   }
