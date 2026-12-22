@@ -2658,7 +2658,7 @@ update()
   estado.style.display = 'block';
   estado.insertAdjacentElement('afterend', reproductor);
   let disponible = false, ocupado = false, url = null, ultimoTexto = '';
-  let modoAnterior = null, consultaFallida = false;
+  let modoAnterior = null, consultaFallida = false, idiomas = new Set();
   const direccionActual = () => document.querySelector('.direction-button.active')?.dataset.direction;
   function limpiarAudio() {
     reproductor.pause();
@@ -2673,28 +2673,27 @@ update()
     const aNahuatl = direccion === 'sp_ntl';
     const aEspanol = direccion === 'ntl_sp';
     boton.textContent = aEspanol ? 'Escuchar español' : 'Escuchar náhuatl';
-    boton.disabled = !aNahuatl || !disponible || ocupado || !salida.value.trim();
-    selector.disabled = !aNahuatl;
+    const idioma = aNahuatl ? 'nahuatl' : aEspanol ? 'espanol' : '';
+    boton.disabled = !idiomas.has(idioma) || ocupado || !salida.value.trim();
+    selector.disabled = !idioma;
     if (direccion !== modoAnterior) {
       modoAnterior = direccion;
       limpiarAudio();
-      estado.textContent = aEspanol
-        ? 'La síntesis en español aún no está disponible.'
-        : aNahuatl ? (disponible ? 'Voz disponible.' : consultaFallida
-          ? 'No se pudo consultar el servicio de voz.' : 'Comprobando la voz…') : '';
+      estado.textContent = idiomas.has(idioma) ? 'Voz disponible.'
+        : consultaFallida ? 'El servicio de voz no está disponible.' : 'Comprobando la voz…';
     }
     if (url && salida.value.trim() !== ultimoTexto) {
       limpiarAudio();
-      estado.textContent = aNahuatl && disponible ? 'Voz disponible.' : '';
+      estado.textContent = idiomas.has(idioma) ? 'Voz disponible.' : '';
     }
   }
   fetch('/api/voz/estado', {cache:'no-store'}).then(async r => {
     if (!r.ok) throw Error();
     const d = await r.json();
     disponible = d.disponible === true;
+    idiomas = new Set(disponible ? (d.idiomas || ['nahuatl']) : []);
     consultaFallida = !disponible;
-    if (direccionActual() === 'sp_ntl') estado.textContent = disponible
-      ? 'Voz disponible.' : 'El servidor no tiene disponible el sintetizador.';
+    estado.textContent = disponible ? 'Voz disponible.' : 'El servidor no tiene disponible el sintetizador.';
     actualizar();
   }).catch(() => {
     consultaFallida = true;
@@ -2709,13 +2708,15 @@ update()
   actualizar();
   boton.addEventListener('click', async () => {
     const texto = salida.value.trim();
-    if (!disponible || ocupado || direccionActual() !== 'sp_ntl' || !texto) return;
+    const direccion = direccionActual();
+    const idioma = direccion === 'sp_ntl' ? 'nahuatl' : direccion === 'ntl_sp' ? 'espanol' : '';
+    if (!idiomas.has(idioma) || ocupado || !texto) return;
     ocupado = true; actualizar();
     estado.textContent = 'Generando audio…';
     try {
       const r = await fetch('/api/voz', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({texto, idioma:'nahuatl', voz:selector.value})
+        body:JSON.stringify({texto, idioma, voz:selector.value})
       });
       if (!r.ok) {
         let detalle = '';
@@ -2726,7 +2727,7 @@ update()
         throw Error('El servidor no devolvió un archivo WAV.');
       }
       const audio = await r.blob();
-      if (direccionActual() !== 'sp_ntl' || salida.value.trim() !== texto) return;
+      if (direccionActual() !== direccion || salida.value.trim() !== texto) return;
       limpiarAudio();
       url = URL.createObjectURL(audio);
       ultimoTexto = texto;
@@ -2735,11 +2736,11 @@ update()
       estado.textContent = 'Audio listo. Pulsa reproducir en el control de audio.';
       try { await reproductor.play(); } catch (_) {}
     } catch (e) {
-      if (direccionActual() === 'sp_ntl') estado.textContent = e.message || 'No se pudo generar el audio.';
+      if (direccionActual() === direccion) estado.textContent = e.message || 'No se pudo generar el audio.';
     } finally { ocupado = false; actualizar(); }
   });
   reproductor.addEventListener('error', () => {
-    if (direccionActual() === 'sp_ntl') estado.textContent = 'El navegador no pudo reproducir el WAV.';
+    estado.textContent = 'El navegador no pudo reproducir el WAV.';
   });
 })();
 </script>
