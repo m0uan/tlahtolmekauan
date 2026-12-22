@@ -20,5 +20,8 @@ EXPRESIONES_FIJAS_SP_NTL = {
 	"desde el inicio":'ixkipa peualiztli',
 	"desde el arranque":'ixkipa peualiztli',
 	"no da el ancho":'amo ueli',
-	"que te vaya bien":'ma kualli ti mitz yaui'
+	"que te vaya bien":'ma kualli ti mitz yaui',
+	# Exclamaciones coloquiales de aprobación
+	"vientos": "kualli",
+	"vientos huracanados": "miak kualli",
 }
