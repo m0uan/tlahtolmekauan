@@ -12,12 +12,14 @@ import unicodedata
 import unittest
 
 DIGRAFOS = ("ch", "ll", "tl", "tz")
+# Secuencias leídas en una sílaba según los ejemplos del usuario.
+SECUENCIAS_VOCALICAS = ("ua", "ia")
 VOCALES = frozenset("aeio")
 LETRAS = frozenset("aehikl mnoptuxyz".replace(" ", ""))
 CONFIRMADAS = {"x": "ʃ", "ll": "lː", "tz": "t͡s"}
 SIMPLES = {c: c for c in "aeioklm npt".replace(" ", "")}
 PROVISIONALES = {"ch": "t͡ʃ", "tl": "t͡ɬ", "h": "h", "z": "s"}
-MAPA = {**SIMPLES, **PROVISIONALES, **CONFIRMADAS}
+MAPA = {**SIMPLES, **PROVISIONALES, **CONFIRMADAS, "ua": "wa", "ia": "ia̯"}
 
 
 @dataclass(frozen=True)
@@ -33,7 +35,7 @@ def unidades(palabra):
 	i = 0
 	while i < len(palabra):
 		par = palabra[i:i + 2]
-		g = par if par in DIGRAFOS else palabra[i]
+		g = par if par in DIGRAFOS or par in SECUENCIAS_VOCALICAS else palabra[i]
 		resultado.append(Unidad(g, i, i + len(g)))
 		i += len(g)
 	return resultado
@@ -44,7 +46,7 @@ def silabificar(palabra, partes):
 	avisos = []
 	if any(u.grafia in {"u", "y"} for u in partes):
 		return None, None, ["u o y: falta determinar su función silábica en esta palabra."]
-	nucleos = [i for i, u in enumerate(partes) if u.grafia in VOCALES]
+	nucleos = [i for i, u in enumerate(partes) if u.grafia in VOCALES or u.grafia in SECUENCIAS_VOCALICAS]
 	if not nucleos:
 		return None, None, ["No se identificó un núcleo vocálico."]
 	cortes = []
@@ -144,11 +146,15 @@ class Pruebas(unittest.TestCase):
 		self.assertEqual(analizar_palabra("atl")["silaba_tonica"], "atl")
 
 	def test_u_y_vocales(self):
-		for palabra in ("ua", "yaui", "teotl"):
+		for palabra in ("yaui", "teotl"):
 			r = analizar_palabra(palabra)
 			self.assertIsNone(r["silabas_propuestas"])
 			self.assertTrue(r["avisos"])
-		self.assertEqual(analizar_palabra("ua")["transcripcion_parcial"], "⟨u⟩a")
+		self.assertEqual(analizar_palabra("ua")["ipa_segmental"], "wa")
+		self.assertEqual(analizar_palabra("miak")["silabas_propuestas"], ["miak"])
+		self.assertEqual(analizar_palabra("miak")["ipa_acentuado"], "ˈmia̯k")
+		self.assertEqual(analizar_palabra("kualli")["silabas_propuestas"], ["kual", "li"])
+		self.assertEqual(analizar_palabra("kualli")["ipa_acentuado"], "ˈkwalːi")
 
 	def test_desconocido(self):
 		self.assertIsNone(analizar_palabra("w")["ipa_segmental"])

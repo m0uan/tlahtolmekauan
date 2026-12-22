@@ -22,6 +22,7 @@ VOCALES = {
 	"i": (270, 2290, 3010),
 	"o": (570, 840, 2410),
 	"u": (300, 870, 2240),
+	"ia̯": (270, 2290, 3010),
 }
 # Duración en segundos, tipo de excitación y lugar aproximado.
 CONSONANTES = {
@@ -103,7 +104,8 @@ def _renderizar_palabra(ipa, rng, perfil):
 	ultimo_ruido = 0.0
 	for pos, (f, acento) in enumerate(segmentos):
 		es_vocal = f in VOCALES
-		duracion, tipo, lugar = (.115 if acento else .085, "vocal", 0) if es_vocal else CONSONANTES[f]
+		duracion, tipo, lugar = ((.145 if acento else .115, "vocal", 0) if f == "ia̯" else
+			(.115 if acento else .085, "vocal", 0)) if es_vocal else CONSONANTES[f]
 		n = round(duracion * FRECUENCIA)
 		vecino = next((VOCALES[g] for g, _ in segmentos[pos+1:] if g in VOCALES), VOCALES["a"])
 		anterior = next((VOCALES[g] for g, _ in reversed(segmentos[:pos]) if g in VOCALES), vecino)
@@ -120,6 +122,10 @@ def _renderizar_palabra(ipa, rng, perfil):
 			ultimo_ruido = ruido
 			if tipo == "vocal":
 				formantes = VOCALES[f]
+				if f == "ia̯":
+					mezcla_diptongo = max(0.0, min(1.0, (t - .35) / .65))
+					formantes = tuple(a * (1 - mezcla_diptongo) + b * mezcla_diptongo
+						for a, b in zip(VOCALES["i"], VOCALES["a"]))
 				entrada = voz
 				ganancia = 1.0
 			elif tipo in ("glide_u", "glide_i", "aproximante", "vibrante"):
