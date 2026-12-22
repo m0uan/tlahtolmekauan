@@ -494,7 +494,7 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
 <style>
 #escuchar-traduccion {
   background: #18b6a4 !important;
-  color: #ffffff !important;
+  color: #062b28 !important;
   border: 2px solid #087e72 !important;
   border-radius: 12px;
   padding: 10px 18px;
@@ -659,7 +659,7 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
         </span>
        </div>
 
-       <textarea id="texto-entrada" rows="9" style="height: auto !important; min-height: 14rem !important;" placeholder="Escribe una expresión...
+       <textarea id="texto-entrada" placeholder="Escribe una expresión...
         xitlakuilo ze ilyotl..." spellcheck="false"></textarea>
 
         <div class="translator-notes">
@@ -714,7 +714,7 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
       </select>
       <button type="button" id="escuchar-traduccion" disabled>Escuchar náhuatl</button>
       <span id="estado-voz" role="status"></span>
-      <textarea id="texto-resultado" rows="9" style="height: auto !important; min-height: 14rem !important;" placeholder="nikan mo tlamik-ititiz.
+      <textarea id="texto-resultado" placeholder="nikan mo tlamik-ititiz.
         Aquí se mostrará resultado" readonly=""></textarea>
 
         <div class="translator-notes" id="ntl-sp-output-note" hidden>
@@ -1019,10 +1019,10 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
   </p>
 
   <p><strong style="color:#FFD700;">••••</strong>
-    <strong>Principio de integridad del factor.</strong> Cuando los símbolos de un grupo están en orden descendente y suman menos de veinte, forman una sola cantidad. Si les sigue una cantidad mayor, esta multiplica al grupo completo. La regencia multiplicativa inmediata prevalece sobre cualquier suma pendiente ajena al grupo.
+    <strong>Principio de integridad del factor.</strong> Una escala mayor multiplica el grupo contiguo anterior cuyo valor total sea menor que ella. Si al añadir una cantidad anterior el factor alcanza o supera la escala, esa cantidad queda fuera.
   </p>
   <p>
-    En <strong>≡••••ʎ</strong>, el grupo <strong>≡••••</strong> vale 19. Por eso, ʎ multiplica a 19. En <strong>◯••ʎ</strong>, la veintena queda fuera del factor porque ya vale 20. El signo ʎ multiplica únicamente a los dos puntos y después se suma la veintena.
+    En <strong>≡••••ʎ</strong>, ʎ multiplica a 19 y el resultado es 7600. En <strong>◯••ʎ</strong>, el factor es 20 + 2 = 22. Como 22 es menor que 400, el resultado es 22 × 400 = 8800.
   </p>
 
   <h4 style="
@@ -1051,8 +1051,8 @@ body:has(#poualaztli-dialog[open]){overflow:hidden}
       <tbody>
         <tr>
           <td style="font-size:24px;">◯••ʎ</td>
-          <td>20 + (2 × 400)</td>
-          <td>820</td>
+          <td>(20 + 2) × 400</td>
+          <td>8,800</td>
         </tr>
         <tr>
           <td style="font-size:24px;">ʎ••◯</td>
@@ -2236,7 +2236,7 @@ article{padding:7px}nav button,nav select{padding:4px}
 &lt;p&gt;El punto conserva la fracción decimal. La coma inicia las posiciones de base 20 y los dos puntos las separan. ⊘,•:• = 1/20 + 1/400 = 0.0525. Escribe ⊘ para cada posición vacía. La fila vigesimal muestra hasta 16 posiciones. Los puntos suspensivos indican que quedan más.&lt;/p&gt;
 &lt;p&gt;En C y raiz, la primera coma separa argumentos. Encierra entre paréntesis una fracción en el primer argumento. Ejemplo: raiz(2,⊘,|) = 0.5.&lt;/p&gt;
 &lt;p&gt;Escribe un entero decimal o usa los símbolos. • vale 1, ⸺ y | valen 5, || vale 10, ≡ vale 15, ◯ vale una cuenta de 20 (una hoja), ʎ una rama de 400 y u un incensario de 8000. ⊘ representa cero.&lt;/p&gt;
-&lt;p&gt;Un grupo en orden descendente que suma de 1 a 19 se multiplica completo por la escala siguiente. Así, ≡••••ʎ equivale a 19 × 400 = 7600. Las sumas ajenas al factor se resuelven después. Los signos de escala iguales se suman. Una escala mayor multiplica el grupo inmediato anterior. Para evitar ambigüedades, usa ×, + y paréntesis. El punto conserva décimas y centésimas. Ejemplo: ʎ.05 = 400.05.&lt;/p&gt;
+&lt;p&gt;Una escala mayor multiplica el grupo contiguo anterior cuyo valor total sea menor que ella. Así, ≡••••ʎ equivale a 19 × 400 = 7600 y ◯••ʎ equivale a (20 + 2) × 400 = 8800. Si al añadir una cantidad anterior el factor alcanza o supera la escala, esa cantidad queda fuera. Los signos de escala iguales se suman. Para evitar ambigüedades, usa ×, + y paréntesis. El punto conserva décimas y centésimas. Ejemplo: ʎ.05 = 400.05.&lt;/p&gt;
 &lt;p&gt;Los resultados muestran una escritura compacta equivalente. El signo ≈ indica aproximación. Los cálculos básicos conservan fracciones exactas. Las funciones científicas usan precisión de JavaScript.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
 &lt;section&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;Otras bases&lt;/h2&gt;&lt;select id=&quot;base&quot; aria-label=&quot;Base&quot;&gt;&lt;option value=&quot;20&quot;&gt;Vigesimal&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;Binaria&lt;/option&gt;&lt;option value=&quot;8&quot;&gt;Octal&lt;/option&gt;&lt;option value=&quot;16&quot;&gt;Hexadecimal&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p id=&quot;baseout&quot;&gt;0&lt;/p&gt;&lt;small&gt;Solo enteros · A a J valen 10 a 19&lt;/small&gt;&lt;/section&gt;
 &lt;section&gt;&lt;div class=&quot;row&quot;&gt;&lt;h2&gt;Historial&lt;/h2&gt;&lt;button id=&quot;clear&quot;&gt;Vaciar&lt;/button&gt;&lt;/div&gt;&lt;div id=&quot;history&quot;&gt;Pulsa = para guardar una operación.&lt;/div&gt;&lt;/section&gt;
@@ -2251,10 +2251,13 @@ function glyph(s){
   let a=[],d=0
   for(let c of s){
     let v=V[c]
+    if(v===undefined)fail(&#x27;Símbolo desconocido.&#x27;)
     if(v&lt;20){d+=v;if(d&gt;19)fail(&#x27;Separa los grupos de unidades con +.&#x27;);continue}
     if(d){a.push(BigInt(d));d=0}
-    if(a.length&amp;&amp;a.at(-1)&lt;v)a[a.length-1]*=BigInt(v)
-    else a.push(BigInt(v))
+    // La escala multiplica el mayor grupo contiguo anterior cuyo valor sea menor.
+    let factor=0n, escala=BigInt(v)
+    while(a.length &amp;&amp; factor+a.at(-1)&lt;escala)factor+=a.pop()
+    a.push((factor||1n)*escala)
   }
   return a.reduce((x,y)=&gt;x+y,BigInt(d))
 }
@@ -2392,7 +2395,7 @@ function show(x){
   if(i&gt;=160000n){if(tail)s+=&#x27;+⊘&#x27;+tail;if(sign)s=&#x27;(&#x27;+s+&#x27;)&#x27;}else s+=tail
   return [prefix+sign+i+tail,prefix+sign+s]
 }
-const examples={&quot;|••◯&quot;: &quot;7 × 20 = 140&quot;, &quot;≡••••ʎ&quot;: &quot;19 × 400 = 7,600&quot;, &quot;≡••••◯&quot;: &quot;19 × 20 = 380&quot;, &quot;••ʎ◯&quot;: &quot;2 × 400 + 20 = 820&quot;, &quot;≡••••ʎ≡••••◯≡••••&quot;: &quot;19 × 400 + 19 × 20 + 19 = 7,999&quot;,&#x27;◯••ʎ&#x27;:&#x27;20 + (2 × 400) = 820&#x27;,&#x27;ʎ••◯&#x27;:&#x27;400 + (2 × 20) = 440&#x27;,&#x27;ʎ◯••&#x27;:&#x27;400 + 20 + 2 = 422&#x27;,&#x27;••◯ʎ&#x27;:&#x27;(2 × 20) × 400 = 16,000&#x27;}
+const examples={&quot;|••◯&quot;: &quot;7 × 20 = 140&quot;, &quot;≡••••ʎ&quot;: &quot;19 × 400 = 7,600&quot;, &quot;≡••••◯&quot;: &quot;19 × 20 = 380&quot;, &quot;••ʎ◯&quot;: &quot;2 × 400 + 20 = 820&quot;, &quot;≡••••ʎ≡••••◯≡••••&quot;: &quot;19 × 400 + 19 × 20 + 19 = 7,999&quot;,&#x27;◯••ʎ&#x27;:&#x27;(20 + 2) × 400 = 8,800&#x27;,&#x27;ʎ••◯&#x27;:&#x27;400 + (2 × 20) = 440&#x27;,&#x27;ʎ◯••&#x27;:&#x27;400 + 20 + 2 = 422&#x27;,&#x27;••◯ʎ&#x27;:&#x27;(2 × 20) × 400 = 16,000&#x27;}
 function update(){
   current=null;$(&#x27;error&#x27;).textContent=&#x27;&#x27;
   try{
