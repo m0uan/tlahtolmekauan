@@ -2617,39 +2617,74 @@ update()
 <!-- FIN VOZ 03 -->
 <script>
 (() => {
-	const boton = document.getElementById('escuchar-traduccion');
-	const estado = document.getElementById('estado-voz');
-	const salida = document.getElementById('texto-resultado');
-	let disponible = false, ocupado = false, audio = null, url = null;
-	const actualizar = () => {
-		const direccion = document.querySelector('.direction-button.active')?.dataset.direction;
-		boton.disabled = !disponible || ocupado || direccion !== 'sp_ntl' || !salida.value.trim();
-	};
-	fetch('/api/voz/estado').then(r => r.json()).then(d => {
-		disponible = d.disponible === true;
-		if (!disponible) estado.textContent = 'Voz aún no disponible.';
-		actualizar();
-	}).catch(() => { estado.textContent = 'Voz no disponible.'; });
-	new MutationObserver(actualizar).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
-	salida.addEventListener('input', actualizar);
-	document.addEventListener('click', () => setTimeout(actualizar, 0));
-	setInterval(actualizar, 500);
-	boton.addEventListener('click', async () => {
-		if (!disponible || ocupado) return;
-		const texto = salida.value.trim();
-		if (!texto) return;
-		ocupado = true; actualizar(); estado.textContent = 'Preparando audio…';
-		try {
-			const r = await fetch('/api/voz', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({texto, idioma:'nahuatl', voz:document.getElementById('seleccion-voz').value})});
-			if (!r.ok) { const d = await r.json(); throw Error(d.error || 'No se pudo generar audio.'); }
-			const blob = await r.blob();
-			if (audio) audio.pause();
-			if (url) URL.revokeObjectURL(url);
-			url = URL.createObjectURL(blob); audio = new Audio(url);
-			await audio.play(); estado.textContent = 'Reproduciendo.';
-		} catch (e) { estado.textContent = e.message; }
-		finally { ocupado = false; actualizar(); }
-	});
+  const boton = document.getElementById('escuchar-traduccion');
+  const estado = document.getElementById('estado-voz');
+  const salida = document.getElementById('texto-resultado');
+  const selector = document.getElementById('seleccion-voz');
+  const reproductor = document.createElement('audio');
+  reproductor.controls = true;
+  reproductor.preload = 'none';
+  reproductor.hidden = true;
+  estado.setAttribute('role', 'status');
+  estado.style.display = 'block';
+  estado.insertAdjacentElement('afterend', reproductor);
+  let disponible = false, ocupado = false, url = null, ultimoTexto = '';
+  function actualizar() {
+    const direccion = document.querySelector('.direction-button.active')?.dataset.direction;
+    boton.disabled = !disponible || ocupado || direccion !== 'sp_ntl' || !salida.value.trim();
+    if (url && salida.value.trim() !== ultimoTexto) {
+      reproductor.pause();
+      reproductor.removeAttribute('src');
+      reproductor.hidden = true;
+      URL.revokeObjectURL(url);
+      url = null;
+      estado.textContent = '';
+    }
+  }
+  estado.textContent = 'Comprobando la voz…';
+  fetch('/api/voz/estado', {cache:'no-store'}).then(async r => {
+    if (!r.ok) throw Error();
+    const d = await r.json();
+    disponible = d.disponible === true;
+    estado.textContent = disponible ? 'Voz disponible.' : 'El servidor no tiene disponible el sintetizador.';
+    actualizar();
+  }).catch(() => { estado.textContent = 'No se pudo consultar el servicio de voz.'; actualizar(); });
+  setInterval(actualizar, 500);
+  boton.addEventListener('click', async () => {
+    const texto = salida.value.trim();
+    if (!disponible || ocupado || !texto) return;
+    ocupado = true; actualizar();
+    estado.textContent = 'Generando audio…';
+    try {
+      const r = await fetch('/api/voz', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({texto, idioma:'nahuatl', voz:selector.value})
+      });
+      if (!r.ok) {
+        let detalle = '';
+        try { detalle = (await r.json()).error || ''; } catch (_) {}
+        throw Error(detalle || 'El servidor no pudo generar el audio (HTTP ' + r.status + ').');
+      }
+      if (!(r.headers.get('content-type') || '').includes('audio/wav')) {
+        throw Error('El servidor no devolvió un archivo WAV.');
+      }
+      const audio = await r.blob();
+      if (salida.value.trim() !== texto) { estado.textContent = 'La traducción cambió. Pulsa Escuchar de nuevo.'; return; }
+      reproductor.pause();
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(audio);
+      ultimoTexto = texto;
+      reproductor.src = url;
+      reproductor.hidden = false;
+      estado.textContent = 'Audio listo. Pulsa reproducir en el control de audio.';
+      try { await reproductor.play(); } catch (_) {}
+    } catch (e) {
+      estado.textContent = e.message || 'No se pudo generar el audio.';
+    } finally { ocupado = false; actualizar(); }
+  });
+  reproductor.addEventListener('error', () => {
+    estado.textContent = 'El navegador no pudo reproducir el WAV.';
+  });
 })();
 </script>
 </body>
