@@ -2075,7 +2075,7 @@ NOUNS_NTL_SP = {
 	"iuhtlauaueyotl":'capacidad',
 	"iuhtli":'propósito',
 	"iuhuan":'propósitos',
-	"ix":'frente',
+	"ixko":'frente',
 	"ixayotl":'lágrima',
 	"ixchiualiz": ['causamiento', 'enfrentamiento',],
 	"ixchiualizko": ['causación', 'enfrentación',],
