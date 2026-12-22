@@ -24,6 +24,7 @@ from api.licencia import registrar_rutas_licencia
 from api.pagos import registrar_rutas_pagos
 from api.propietario import registrar_ruta_propietario
 from api.traduccion import registrar_ruta_traduccion
+from voz.rutas import registrar_rutas_voz
 from api.sugerencias import registrar_ruta_sugerencias
 from utils.logger import logger
 
@@ -323,6 +324,8 @@ registrar_rutas_licencia(
 	LICENSE_MANAGER,
 	InvalidLicense,
 )
+
+registrar_rutas_voz(app)
 
 registrar_ruta_traduccion(
 	app,
