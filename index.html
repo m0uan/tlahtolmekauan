@@ -2658,7 +2658,14 @@ update()
   estado.style.display = 'block';
   estado.insertAdjacentElement('afterend', reproductor);
   let disponible = false, ocupado = false, url = null, ultimoTexto = '';
-  let modoAnterior = null, consultaFallida = false, idiomas = new Set();
+  let modoAnterior = null, consultaFallida = false, consultaTerminada = false, idiomas = new Set();
+  function mensajeDisponibilidad(idioma) {
+    if (!idioma) return '';
+    if (idiomas.has(idioma)) return 'Voz disponible.';
+    if (consultaFallida) return 'No se pudo consultar el servicio de voz. Recarga para reintentar.';
+    if (consultaTerminada) return 'El servidor aún no ofrece voz para este idioma.';
+    return 'Comprobando la voz…';
+  }
   const direccionActual = () => document.querySelector('.direction-button.active')?.dataset.direction;
   function limpiarAudio() {
     reproductor.pause();
@@ -2679,27 +2686,35 @@ update()
     if (direccion !== modoAnterior) {
       modoAnterior = direccion;
       limpiarAudio();
-      estado.textContent = idiomas.has(idioma) ? 'Voz disponible.'
-        : consultaFallida ? 'El servicio de voz no está disponible.' : 'Comprobando la voz…';
+      estado.textContent = mensajeDisponibilidad(idioma);
     }
     if (url && salida.value.trim() !== ultimoTexto) {
       limpiarAudio();
       estado.textContent = idiomas.has(idioma) ? 'Voz disponible.' : '';
     }
   }
-  fetch('/api/voz/estado', {cache:'no-store'}).then(async r => {
-    if (!r.ok) throw Error();
-    const d = await r.json();
-    disponible = d.disponible === true;
-    idiomas = new Set(disponible ? (d.idiomas || ['nahuatl']) : []);
-    consultaFallida = !disponible;
-    estado.textContent = disponible ? 'Voz disponible.' : 'El servidor no tiene disponible el sintetizador.';
-    actualizar();
-  }).catch(() => {
-    consultaFallida = true;
-    if (direccionActual() === 'sp_ntl') estado.textContent = 'No se pudo consultar el servicio de voz.';
-    actualizar();
-  });
+  async function comprobarVoz() {
+    const control = new AbortController();
+    const limite = setTimeout(() => control.abort(), 10000);
+    try {
+      const r = await fetch('/api/voz/estado', {cache:'no-store', signal:control.signal});
+      if (!r.ok) throw Error();
+      const d = await r.json();
+      disponible = d.disponible === true;
+      idiomas = new Set(disponible ? (d.idiomas || ['nahuatl']) : []);
+      consultaFallida = !disponible;
+      if (!disponible) consultaFallida = true;
+    } catch (_) {
+      consultaFallida = true;
+    } finally {
+      consultaTerminada = true;
+      clearTimeout(limite);
+      actualizar();
+      const d = direccionActual();
+      estado.textContent = mensajeDisponibilidad(d === 'sp_ntl' ? 'nahuatl' : d === 'ntl_sp' ? 'espanol' : '');
+    }
+  }
+  comprobarVoz();
   document.querySelectorAll('.direction-button').forEach(b => {
     new MutationObserver(actualizar).observe(b, {attributes:true, attributeFilter:['class']});
     b.addEventListener('click', () => setTimeout(actualizar, 0));
