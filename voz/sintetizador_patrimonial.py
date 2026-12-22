@@ -21,6 +21,7 @@ VOCALES = {
 	"e": (530, 1840, 2480),
 	"i": (270, 2290, 3010),
 	"o": (570, 840, 2410),
+	"u": (300, 870, 2240),
 }
 # Duración en segundos, tipo de excitación y lugar aproximado.
 CONSONANTES = {
@@ -37,6 +38,17 @@ CONSONANTES = {
 	"t͡ʃ": (.115, "africada", 1),
 	"t͡ɬ": (.115, "africada", 2),
 	"lː": (.145, "lateral", 1),
+	"b": (.065, "sonora", 0),
+	"d": (.060, "sonora", 1),
+	"ɡ": (.065, "sonora", 2),
+	"f": (.095, "fricativa", 0),
+	"x": (.095, "fricativa", 2),
+	"ɲ": (.085, "nasal", 1),
+	"ɾ": (.035, "vibrante", 1),
+	"r": (.105, "vibrante", 1),
+	"ʝ": (.070, "aproximante", 1),
+	"w": (.050, "glide_u", 2),
+	"j": (.050, "glide_i", 1),
 }
 # Ancho de banda de los resonadores.
 ANCHOS = (90, 120, 180)
@@ -110,10 +122,23 @@ def _renderizar_palabra(ipa, rng, perfil):
 				formantes = VOCALES[f]
 				entrada = voz
 				ganancia = 1.0
+			elif tipo in ("glide_u", "glide_i", "aproximante", "vibrante"):
+				formantes = (VOCALES["u"] if tipo == "glide_u" else
+					VOCALES["i"] if tipo in ("glide_i", "aproximante") else (300, 1600, 2500))
+				entrada = voz
+				if tipo == "vibrante":
+					entrada *= (0.12 if tipo == "vibrante" and
+						(math.sin(2 * math.pi * 28 * j / FRECUENCIA) > .72) else 1)
+				ganancia = .65
 			elif tipo in ("nasal", "lateral"):
 				formantes = (250, 1000 if tipo == "nasal" else 1200, 2500)
 				entrada = voz
 				ganancia = .45 if tipo == "nasal" else .6
+			elif tipo == "sonora":
+				formantes = ((500, 2400, 3400) if lugar == 1 else
+					(900, 3500, 5000) if lugar == 0 else (700, 1800, 3000))
+				entrada = voz * .12 + (agudo * .5 if .70 < t < .90 else 0)
+				ganancia = .7
 			else:
 				formantes = ((500, 2400, 3400) if lugar == 1 else
 					(900, 3500, 5000) if lugar == 0 else (700, 1800, 3000))
