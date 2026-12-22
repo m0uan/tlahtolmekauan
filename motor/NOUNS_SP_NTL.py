@@ -7031,6 +7031,7 @@ NOUNS_SP_NTL = {
 	"proturberancia":'chipotl',
 	"proturberancias":'chipotl',
 	"provecho":'tlainyotl',
+	"providencia":'makayotl',
 	"provocaciones": ['chiuiliayotl','ikchiuayotl',],
 	"provocación": ['chiuiliayotl','ikchiuayotl',],
 	"provocador":'chiuiliakatl',
