@@ -73,7 +73,9 @@ def analizar_palabra(palabra):
 		"ipa_segmental": None, "ipa_acentuado": None, "transcripcion_parcial": None, "avisos": []
 	}
 	avisos = salida["avisos"]
-	if not palabra or any(c not in LETRAS for c in palabra):
+	# La c se admite únicamente como parte del dígrafo ch.
+	if not palabra or any(c not in LETRAS and not (c == "c" and palabra[i:i+2] == "ch")
+			for i, c in enumerate(palabra)):
 		avisos.append("La entrada contiene caracteres ajenos al alfabeto patrimonial configurado.")
 		return salida
 	partes = unidades(palabra)
