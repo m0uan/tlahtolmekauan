@@ -54304,7 +54304,6 @@ sp_ntl={
 # Participio:
 	"terminada":'tlamik',
 	"terminado":'tlamik',
-
 # Presente (tlamiyotl):
 	"termino":'nitlami',
 	"terminas":'titlami',
@@ -54375,6 +54374,87 @@ sp_ntl={
 	"reterminamos":'tiontlamih',
 	"reterminaron":'anontlamih',
 	"reterminaron":'ontlamih',
+
+# Imperativo:
+	"acaba":'xitlami',
+	"acaben":'xitlamih',
+# Infinitivo:
+#	"acabar":'tlami',
+	"acabante":'tlamitok',
+	"acabación":'tlamiyotl',
+# Participio:
+	"acabada":'tlamik',
+	"acabado":'tlamik',
+# Presente (tlamiyotl):
+	"acabo":'nitlami',
+	"acabas":'titlami',
+	"acaba":'tlami',
+	"acabamos":'titlamih',
+	"acaban":'antlamih',
+	"acaban":'tlamih',
+# Pasado / Pretérito (otlamikyotl):
+	"acabé":'onitlamik',
+	"acabaste":'otitlamik',
+	"acabó":'otlamik',
+	"acabamos":'otitlamikeh',
+	"acabaron":'oantlamikeh',
+	"acabaron":'otlamikeh',
+# Futuro (tlapanozyotl):
+	"acabaré":'nitlamiz',
+	"acabarás":'titlamiz',
+	"acabará":'tlamiz',
+	"acabaremos":'titlamizkeh',
+	"acabarán":'antlamizkeh',
+	"acabarán":'tlamizkeh',
+# Subjuntivo - Presente (tlapanozyotl):
+	"acabe":'nitlamiz',
+	"acabes":'titlamiz',
+	"acabe":'tlamiz',
+	"acabemos":'titlamizkeh',
+	"acaben":'antlamizkeh',
+	"acaben":'tlamizkeh',
+# Subjunitivo - Pasado (tlapanozyotl) - ra:
+	"acabara":'nitlamiz',
+	"acabaras":'titlamiz',
+	"acabara":'tlamiz',
+	"acabáramos":'titlamizkeh',
+	"acabaran":'antlamizkeh',
+	"acabaran":'tlamizkeh',
+# Subjuntivo - Pasado (tlapanozyotl) - se:
+	"acabase":'nitlamiz',
+	"acabases":'titlamiz',
+	"acabase":'tlamiz',
+	"acabásemos":'titlamizkeh',
+	"acabasen":'antlamizkeh',
+	"acabasen":'tlamizkeh',
+# Subjuntivo - Futuro (tlapanozyotl) - re:
+	"acabare":'nitlamiz',
+	"acabares":'titlamiz',
+	"acabare":'tlamiz',
+	"acabáremos":'titlamizkeh',
+	"acabaren":'antlamizkeh',
+	"acabaren":'tlamizkeh',
+# Copretérito / Pasado imperfecto (tlapanoyayotl):
+	"acababa":'nitlamiya',
+	"acababas":'titlamiya',
+	"acababa":'tlamiya',
+	"acabábamos":'titlamiyakeh',
+	"acababan":'antlamiyakeh',
+	"acababan":'tlamiyakeh',
+# Pospretérito / Pasado hipotético (tlapanozyayotl):
+	"acabaría":'nitlamizya',
+	"acabarías":'titlamizya',
+	"acabaría":'tlamizya',
+	"acabaríamos":'titlamizyakeh',
+	"acabarían":'antlamizyakeh',
+	"acabarían":'tlamizyakeh',
+# Enfatizante (-on-):
+	"reacabo":'niontlami',
+	"reacabas":'tiontlami',
+	"reacaba":'ontlami',
+	"reacabamos":'tiontlamih',
+	"reacabaron":'anontlamih',
+	"reacabaron":'ontlamih',
 
 # Imperativo:
 	"finiquita":'xitlami',
