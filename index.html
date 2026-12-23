@@ -2310,6 +2310,7 @@ function fact(x){
   return q(a,1n,x.approx)
 }
 function fn(f,x,y){
+  if(f==&#x27;sen&#x27;)f=&#x27;sin&#x27;
   if(f==&#x27;C&#x27;&amp;&amp;y)return op(fact(x),&#x27;/&#x27;,op(fact(y),&#x27;*&#x27;,fact(op(x,&#x27;-&#x27;,y))))
   let a=val(x),k=$(&#x27;angle&#x27;).selectedIndex?1:Math.PI/180
   if(f==&#x27;raiz&#x27;&amp;&amp;y){let b=val(y);if(!a)fail();return real(b&lt;0&amp;&amp;a%2!=0&amp;&amp;Number.isInteger(a)?-((-b)**(1/a)):b**(1/a))}
@@ -2488,7 +2489,7 @@ for(let s in examples)btn(&#x27;examples&#x27;,s,()=&gt;set(s))
 for(let s of [&#x27;⊘&#x27;,&#x27;•&#x27;,&#x27;|&#x27;,&#x27;||&#x27;,&#x27;≡&#x27;,&#x27;◯&#x27;,&#x27;ʎ&#x27;,&#x27;u&#x27;]){
   let b=btn(&#x27;symbols&#x27;,s,()=&gt;insert(s));let l=document.createElement(&#x27;small&#x27;);l.textContent=s==&#x27;||&#x27;?10:V[s];b.append(l)
 }
-for(let s of &#x27;sin cos tan π e asin acos atan ln log sinh cosh tanh exp abs √ raiz x² xʸ n! C(n,k) , % Ans E&#x27;.split(&#x27; &#x27;)){
+for(let s of &#x27;sen cos tan π e asin acos atan ln log sinh cosh tanh exp abs √ raiz x² xʸ n! C(n,k) , % Ans E&#x27;.split(&#x27; &#x27;)){
   let v=({&#x27;√&#x27;:&#x27;sqrt(&#x27;,&#x27;x²&#x27;:&#x27;^2&#x27;,&#x27;xʸ&#x27;:&#x27;^&#x27;,&#x27;n!&#x27;:&#x27;!&#x27;,&#x27;C(n,k)&#x27;:&#x27;C(&#x27;})[s]||(/^[a-z]{2,}$/.test(s)?s+&#x27;(&#x27;:s)
   btn(&#x27;sci&#x27;,s,()=&gt;insert(v))
 }
