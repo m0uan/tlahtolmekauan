@@ -2315,10 +2315,57 @@ function fn(f,x,y){
   if(f==&#x27;raiz&#x27;&amp;&amp;y){let b=val(y);if(!a)fail();return real(b&lt;0&amp;&amp;a%2!=0&amp;&amp;Number.isInteger(a)?-((-b)**(1/a)):b**(1/a))}
   if(y)fail()
   if([&#x27;sin&#x27;,&#x27;cos&#x27;,&#x27;tan&#x27;].includes(f)){
+    const grados=!$(&#x27;angle&#x27;).selectedIndex
+    if(grados){
+      // Reduce el ángulo racional antes de convertirlo a Number.
+      const vuelta=360n*x.d, resto=((x.n%vuelta)+vuelta)%vuelta
+      if(resto%x.d==0n){
+        const g=Number(resto/x.d), cuadrante=Math.floor(g/90)
+        const ref=g%90, medio=q(1n,2n), uno=q(1n), cero=q(0n)
+        const pares={
+          0:[cero,uno],30:[medio,real(Math.sqrt(3)/2)],
+          45:[real(Math.SQRT1_2),real(Math.SQRT1_2)],
+          60:[real(Math.sqrt(3)/2),medio]
+        }
+        if(pares[ref]){
+          let [sen,cos]=pares[ref]
+          const negar=v=&gt;q(-v.n,v.d,v.approx)
+          if(cuadrante==1)[sen,cos]=[cos,negar(sen)]
+          if(cuadrante==2)[sen,cos]=[negar(sen),negar(cos)]
+          if(cuadrante==3)[sen,cos]=[negar(cos),sen]
+          if(f==&#x27;sin&#x27;)return q(sen.n,sen.d,sen.approx||x.approx)
+          if(f==&#x27;cos&#x27;)return q(cos.n,cos.d,cos.approx||x.approx)
+          if(!cos.n)fail(&#x27;Tangente indefinida.&#x27;)
+          if(ref==45)return q(sen.n&lt;0n != cos.n&lt;0n ? -1n : 1n,1n,x.approx)
+          const r=op(sen,&#x27;/&#x27;,cos)
+          return q(r.n,r.d,r.approx||x.approx)
+        }
+      }
+      return real(Math[f](val(q(resto,x.d))*k))
+    }
     if(f==&#x27;tan&#x27;&amp;&amp;Math.abs(Math.cos(a*k))&lt;1e-15)fail(&#x27;Tangente indefinida.&#x27;)
     return real(Math[f](a*k))
   }
-  if([&#x27;asin&#x27;,&#x27;acos&#x27;,&#x27;atan&#x27;].includes(f))return real(Math[f](a)/k)
+  if([&#x27;asin&#x27;,&#x27;acos&#x27;,&#x27;atan&#x27;].includes(f)){
+    if(!($(&#x27;angle&#x27;).selectedIndex)&amp;&amp;!x.approx){
+      const dos=x.n*2n, d=x.d
+      if(f==&#x27;asin&#x27;){
+        if(x.n==0n)return q(0n)
+        if(dos==d||dos==-d)return q(dos&gt;0n?30n:-30n)
+        if(x.n==d||x.n==-d)return q(x.n&gt;0n?90n:-90n)
+      }
+      if(f==&#x27;acos&#x27;){
+        if(x.n==0n)return q(90n)
+        if(dos==d||dos==-d)return q(dos&gt;0n?60n:120n)
+        if(x.n==d||x.n==-d)return q(x.n&gt;0n?0n:180n)
+      }
+      if(f==&#x27;atan&#x27;){
+        if(x.n==0n)return q(0n)
+        if(x.n==d||x.n==-d)return q(x.n&gt;0n?45n:-45n)
+      }
+    }
+    return real(Math[f](a)/k)
+  }
   if([&#x27;sinh&#x27;,&#x27;cosh&#x27;,&#x27;tanh&#x27;,&#x27;asinh&#x27;,&#x27;acosh&#x27;,&#x27;atanh&#x27;,&#x27;sqrt&#x27;,&#x27;exp&#x27;,&#x27;abs&#x27;].includes(f))return real(Math[f](a))
   if(f==&#x27;ln&#x27;||f==&#x27;log&#x27;)return real(f==&#x27;ln&#x27;?Math.log(a):Math.log10(a))
   fail()
