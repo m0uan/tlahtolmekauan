@@ -6896,6 +6896,7 @@ NOUNS_SP_NTL = {
 	"pospretéritos":'panozyayotl',
 	"pozo": ['akomolli','atekochko','atekochtli','atlakomulko',],
 	"pozos": ['atekochko','atlakomulko',],
+	"potencia":'tlauelli',
 	"preciosidad":'ketzalyotl',
 	"preciosidades":'ketzalyotl',
 	"precisiones":'melaiuakanyotl',

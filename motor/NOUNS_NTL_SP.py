@@ -5264,6 +5264,7 @@ NOUNS_NTL_SP = {
 	"tlauelkauan":'iluminadoras',
 	"tlauelkauan":'iluminadores',
 	"tlauelli":'electricidad',
+	"tlauelli":'potencia',
 	"tlauelpahtekatl":'radióloga',
 	"tlauelpahtekatl":'radiólogo',
 	"tlauelpahtekauan":'radiólogas',
