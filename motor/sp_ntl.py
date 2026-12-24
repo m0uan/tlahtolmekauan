@@ -19969,16 +19969,12 @@ sp_ntl={
 
 # Infinitivo:
 	"querer":'neki',
-# Sustantiquero:
-	"querencia":'nekitok',
-	"querencia":'nekiyotl',	
-	"querencia":'nekiyo',	
 # Imperativo:
 	"quiere":'xineki',
 	"quieran":'xinekih',
 # Desiderativo:
-	"quega":'maneki',
-	"quegan":'manekih',
+	"quiera":'maneki',
+	"quieran":'manekih',
 # Gerundio:
 	"queriendo":'nekitika',
 	"queriente":'nekitok',
@@ -76480,6 +76476,102 @@ sp_ntl={
 	"confiarían":'neltokazyakeh',
 
 # Infinitivo:
+	"encender":'uelmaka',
+# Imperativo:
+	"enciende":'xiuelmaka',
+	"enciendan":'xiuelmakah',
+# Desiderativo:
+	"encienda":'mauelmaka',
+	"enciendan":'mauelmakah',
+# Gerundio:
+	"encendiendo":'uelmakatika',
+	"encendiente":'uelmakatok',
+# Indicativo: Presente:
+	"enciendo":'niuelmaka',
+	"enciendes":'tiuelmaka',
+	"enciende":'uelmaka',
+	"encendemos":'tiuelmakah',
+	"encienden":'anuelmakah',
+	"encienden":'uelmakah',
+# Indicativo: Pasado:
+	"encendí":'oniuelmakak',
+	"encendiste":'otiuelmakak',
+	"encedió":'ouelmakak',
+	"encendimos":'otiuelmakakeh',
+	"encendieron":'oanuelmakakeh',
+	"encendieron":'ouelmakakeh',
+# Indicativo: Futuro:
+	"encenderé":'niuelmakaz',
+	"encenderás":'tiuelmakaz',
+	"encenderá":'uelmakaz',
+	"encenderemos":'tiuelmakazkeh',
+	"encenderán":'anuelmakazkeh',
+	"encenderán":'uelmakazkeh',
+# Indicativo: Pretérito Imperfecto / Copretérito:
+	"encendía":'niuelmakaya',
+	"encendías":'tiuelmakaya',
+	"encendía":'uelmakaya',
+	"encendíamos":'tiuelmakayakeh',
+	"encendían":'anuelmakayakeh',
+	"encendían":'uelmakayakeh',
+# Indicativo: Futuro Imperfecto / Potencial / Pospretérito:
+	"encendía":'niuelmakazya',
+	"encendías":'tiuelmakazya',
+	"encendía":'uelmakazya',
+	"encendíamos":'tiuelmakazyah',
+	"encendían":'anuelmakazyah',
+	"encendían":'uelmakazyah',
+# Subjuntivo Presente:
+	"encienda":'niuelmakaz',
+	"enciendas":'tiuelmakaz',
+	"encienda":'uelmakaz',
+	"quiéramos":'tiuelmakazkeh',
+	"enciendan":'anuelmakazkeh',
+	"enciendan":'uelmakazkeh',
+# Subjuntivo Pasado -ra:
+	"encendiera":'niuelmakaz',
+	"encendieras":'tiuelmakaz',
+	"encendiera":'uelmakaz',
+	"encendiéramos":'tiuelmakazkeh',
+	"encendieran":'anuelmakazkeh',
+	"encendieran":'uelmakazkeh',
+# Subjuntivo Pasado -se:
+	"encendiese":'niuelmakaz',
+	"encendieses":'tiuelmakaz',
+	"encendiese":'uelmakaz',
+	"encendiésemos":'tiuelmakazkeh',
+	"encendiesen":'anuelmakazkeh',
+	"encendiesen":'uelmakazkeh',
+# Subjuntivo Futuro -re:
+	"encendiere":'niuelmakaz',
+	"encendieres":'tiuelmakaz',
+	"encendiere":'uelmakaz',
+	"encendiéremos":'tiuelmakazkeh',
+	"encendieren":'anuelmakazkeh',
+	"encendieren":'uelmakazkeh',
+# Copretérito / Pasado Imperfecto (panoyayotl):
+	"encendía":'niuelmakaya',
+	"encendías":'tiuelmakaya',
+	"encendía":'uelmakaya',
+	"encendíamos":'tiuelmakayakeh',
+	"encendían":'anuelmakayakeh',
+	"encendían":'uelmakayakeh',
+# Pospretérito / Pasado Hipotético (panozyayotl):
+	"encendería":'niuelmakazya',
+	"encenderías":'tiuelmakazya',
+	"encendería":'uelmakazya',
+	"encenderíamos":'tiuelmakazyakeh',
+	"encenderían":'anuelmakazyakeh',
+	"encenderían":'uelmakazyakeh',
+# Enfatizante (ontok):
+	"reenciendo":'nionuelmaka',
+	"reenciendes":'tionuelmaka',
+	"reenciende":'onuelmaka',
+	"reencendimos":'tionuelmakah',
+	"reencienden":'anonuelmakah',
+	"reencienden":'onuelmakah',
+
+# Infinitivo:
 #	"valer":'patiyo',	
 # Imperativo:
 	"vale":'xipatiyo',
@@ -76576,7 +76668,7 @@ sp_ntl={
 	"revalen":'onpatiyoh',
 
 # Infinitivo:
-#	"valer queso":'tlami',	
+	"valer queso":'tlami',	
 # Imperativo:
 	"vale queso":'xitlami',
 	"valgan queso":'xitlamih',
@@ -76670,6 +76762,87 @@ sp_ntl={
 	"revalemos queso":'tiontlamih',
 	"revalen queso":'anontlamih',
 	"revalen queso":'ontlamih',
+
+# Imperativo:
+	"apaga":'xiuelkuitla',
+	"apagen":'xiuelkuitlah',
+# Infinitivo:
+	"apagar":'uelkuitla',
+	"apagante":'uelkuitlatok',
+	"apagación":'uelkuitlayotl',
+# Participio:
+	"apagada":'uelkuitlak',
+	"apagado":'uelkuitlak',
+# Presente (uelkuitlayotl):
+	"apago":'niuelkuitla',
+	"apagas":'tiuelkuitla',
+	"apaga":'uelkuitla',
+	"apagamos":'tiuelkuitlah',
+	"apagan":'anuelkuitlah',
+	"apagan":'uelkuitlah',
+# Pasado / Pretérito (ouelkuitlakyotl):
+	"apagué":'oniuelkuitlak',
+	"apagaste":'otiuelkuitlak',
+	"apagó":'ouelkuitlak',
+	"apagamos":'otiuelkuitlakeh',
+	"apagaron":'oanuelkuitlakeh',
+	"apagaron":'ouelkuitlakeh',
+# Futuro (tlapanozyotl):
+	"apagaré":'niuelkuitlaz',
+	"apagarás":'tiuelkuitlaz',
+	"apagará":'uelkuitlaz',
+	"apagaremos":'tiuelkuitlazkeh',
+	"apagarán":'anuelkuitlazkeh',
+	"apagarán":'uelkuitlazkeh',
+# Subjuntivo - Presente (tlapanozyotl):
+	"apague":'niuelkuitlaz',
+	"apagues":'tiuelkuitlaz',
+	"apague":'uelkuitlaz',
+	"apaguemos":'tiuelkuitlazkeh',
+	"apaguen":'anuelkuitlazkeh',
+	"apaguen":'uelkuitlazkeh',
+# Subjunitivo - Pasado (tlapanozyotl) - ra:
+	"apagara":'niuelkuitlaz',
+	"apagaras":'tiuelkuitlaz',
+	"apagara":'uelkuitlaz',
+	"apagáramos":'tiuelkuitlazkeh',
+	"apagaran":'anuelkuitlazkeh',
+	"apagaran":'uelkuitlazkeh',
+# Subjuntivo - Pasado (tlapanozyotl) - se:
+	"apagase":'niuelkuitlaz',
+	"apagases":'tiuelkuitlaz',
+	"apagase":'uelkuitlaz',
+	"apagásemos":'tiuelkuitlazkeh',
+	"apagasen":'anuelkuitlazkeh',
+	"apagasen":'uelkuitlazkeh',
+# Subjuntivo - Futuro (tlapanozyotl) - re:
+	"apagare":'niuelkuitlaz',
+	"apagares":'tiuelkuitlaz',
+	"apagare":'uelkuitlaz',
+	"apagáremos":'tiuelkuitlazkeh',
+	"apagaren":'anuelkuitlazkeh',
+	"apagaren":'uelkuitlazkeh',
+# Copretérito / Pasado imperfecto (tlapanoyayotl):
+	"apagaba":'niuelkuitlaya',
+	"apagabas":'tiuelkuitlaya',
+	"apagaba":'uelkuitlaya',
+	"apagábamos":'tiuelkuitlayakeh',
+	"apagaban":'anuelkuitlayakeh',
+	"apagaban":'uelkuitlayakeh',
+# Pospretérito / Pasado hipotético (tlapanozyayotl):
+	"apagaría":'niuelkuitlazya',
+	"apagarías":'tiuelkuitlazya',
+	"apagaría":'uelkuitlazya',
+	"apagaríamos":'tiuelkuitlazyakeh',
+	"apagarían":'anuelkuitlazyakeh',
+	"apagarían":'uelkuitlazyakeh',
+# Enfatizante (-on-):
+	"reapago":'nionuelkuitla',
+	"reapagas":'tionuelkuitla',
+	"reapaga":'onuelkuitla',
+	"reapagamos":'tionuelkuitlah',
+	"reapagaron":'anonuelkuitlah',
+	"reapagaron":'onuelkuitlah',
 
 # Infinitivo
 	"estar en cuenta regresiva":'tepiti',
