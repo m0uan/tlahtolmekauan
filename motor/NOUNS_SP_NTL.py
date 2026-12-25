@@ -3408,6 +3408,7 @@ NOUNS_SP_NTL = {
 	"enfrentadías":'yaoliztli',
 	"enfrentamiento": ['ixchiualiztli','yaoliztli',],
 	"enfrentamientos": ['ixchiualiztli','yaoliztli',],
+	"enfrentante":'ixchiuatok',
 	"enfrentatorio":'yaolizko',
 	"enfrentatorios":'yaolizko',
 	"enfriaciones":'zekuiyotl',
