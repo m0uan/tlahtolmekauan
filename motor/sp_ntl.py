@@ -13631,10 +13631,10 @@ sp_ntl={
 # Enfatizante (ontok):
 	"reayudo":'nionpaleui',
 	"reayudas":'tionpaleui',
-	"reayuda":'npaleui',
+	"reayuda":'onpaleui',
 	"reayudamos":'tionpaleuih',
 	"reayudan":'anonpaleuih',
-	"reayudan":'npaleuih',
+	"reayudan":'onpaleuih',
 
 # Infinitivo:
 #	"alcanzar":'azi',
@@ -74863,7 +74863,88 @@ sp_ntl={
 	"recomparten":'onkotoniah',
 
 # Infinitivo:
-#	"ayudar el paro":'paleuia',
+	"procurar":'paleuia',
+# Imperativo:
+	"procura":'xipaleui',
+	"procuren":'xipaleuih',
+# Desiderativo:
+	"procura":'mapaleui',
+	"procuren":'mapaleuih',
+# Participio:
+	"procurado":'paleuik',
+# Presente - Sucede al momento - (panoyotl):
+	"procuro":'nipaleui',
+	"procuras":'tipaleui',
+	"procura":'paleui',
+	"procuramos":'tipaleuih',
+	"procuran":'paleuih',
+	"procuran":'paleuih',
+# Pasado - Ya pasó - (opanokyotl):
+	"procuré":'onipaleuik',
+	"procuraste":'otipaleuik',
+	"procuró":'opaleuik',
+	"procuramos":'otipaleuikeh',
+	"procuraron":'oanauiyokeh',
+	"procuraron":'opaleuikeh',
+# Futuro - Aún no ha pasado - (panozyotl):
+	"procuraré":'nipaleuiz',
+	"procurarás":'tipaleuiz',
+	"procurará":'paleuiz',
+	"procuraremos":'tipaleuizkeh',
+	"procurarán":'anpaleuizkeh',
+	"procurarán":'paleuizkeh',
+# Subjuntivo - Aún no ha pasado - Presente (panozyotl):
+	"procurare":'nipaleuiz',
+	"procurares":'tipaleuiz',
+	"procurare":'paleuiz',
+	"procuraremos":'tipaleuizkeh',
+	"procuraren":'anpaleuizkeh',
+	"procuraren":'paleuizkeh',
+# Subjuntivo - Aún no ha pasado (panozyotl) - ra:
+	"procurara":'nipaleuiz',
+	"procuraras":'tipaleuiz',
+	"procurara":'paleuiz',
+	"procuráramos":'tipaleuizkeh',
+	"procuraran":'anpaleuinazkeh',
+	"procuraran":'paleuizkeh',
+# Subjuntivo - Aún no ha pasado (panozyotl) - se:
+	"procurase":'nipaleuiz',
+	"procurases":'tipaleuiz',
+	"procurase":'paleuiz',
+	"procurásemos":'tipaleuizkeh',
+	"procurasen":'anpaleuizkeh',
+	"procurasen":'paleuizkeh',
+# Subjuntivo - Futuro (panozyotl) - re:
+	"procurare":'nipaleuiz',
+	"procurares":'tipaleuiz',
+	"procurare":'paleuiz',
+	"procuráremos":'tipaleuizkeh',
+	"procuraren":'anpaleuizkeh',
+	"procuraren":'paleuizkeh',
+# Copretérito / Pasado imperfecto (panoyayotl):
+	"procuraba":'nipaleuiya',
+	"procurabas":'tipaleuiya',
+	"procuraba":'paleuiya',
+	"procurábamos":'tipaleuiyakeh',
+	"procuraban":'anpaleuiyakeh',
+	"procuraban":'paleuiyakeh',
+# Pospretérito / Pasado hipotético (panozyayotl):
+	"procuraría":'nipaleuizya',
+	"procurarías":'tipaleuizya',
+	"procuraría":'paleuizya',
+	"procuraríamos":'tipaleuizyakeh',
+	"procurarían":'anpaleuizyakeh',
+	"procurarían":'paleuizyakeh',
+# Enfatizante (ontok):
+	"reprocuro":'nionpaleui',
+	"reprocuras":'tionpaleui',
+	"reprocura":'npaleui',
+	"reprocuramos":'tionpaleuih',
+	"reprocuran":'anonpaleuih',
+	"reprocuran":'onpaleuih',
+
+# Infinitivo:
+	"hacer el paro":'paleuia',
 # Imperativo:
 	"haz el paro":'xipaleui',
 	"hagan el paro":'xipaleuih',

@@ -6882,6 +6882,8 @@ _NOUN_PHRASES_NTL_SP = {
 	"paleuikatl":'perito',
 	"paleuikauan":'peritas',
 	"paleuikauan":'peritos',
+	"paleuilkan":'procuraduría',
+	"paleuilko":'procuraduría',
 	"paleuiltiki":'procurador',
 	"paleuiltiki":'procuradora',
 	"paleuiltikiuan":'procuradoras',
