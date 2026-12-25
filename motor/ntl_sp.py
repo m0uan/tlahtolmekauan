@@ -45835,90 +45835,6 @@ ntl_sp = {
 	"onpehpenah":'reoptaron',
 
 # Imperativo:
-	"xipaleuia":'ayuda',
-	"xipaleuiah":'ayuden',
-# Infinitivo:
-	"paleuia":'ayudar',
-# Participio:
-	"paleuiak":'ayudada',
-	"paleuiak":'ayudado',
-# Adjetivo:
-	"paleuiak":'ayudada',
-	"paleuiak":'ayudado',
-# Adverbio:
-	"paleuiakan":'ayudadamente',
-# Presente (panoyotl):
-	"nipaleuia":'ayudo',
-	"tipaleuia":'ayudas',
-	"paleuia":'ayuda',
-	"tipaleuiah":'ayudamos',
-	"anpaleuiah":'ayudan',
-	"paleuiah":'ayudan',
-# Pasado / Pretérito (opanokyotl):
-	"onipaleuiak":'ayudé',
-	"otipaleuiak":'ayudaste',
-	"opaleuiak":'ayudó',
-	"otipaleuiakeh":'ayudamos',
-	"oanpaleuiakeh":'ayudaron',
-	"opaleuiakeh":'ayudaron',
-# Futuro (panozyotl):
-	"nipaleuiaz":'ayudaré',
-	"tipaleuiaz":'ayudarás',
-	"paleuiaz":'ayudará',
-	"tipaleuiazkeh":'ayudaremos',
-	"anpaleuiazkeh":'ayudarán',
-	"paleuiazkeh":'ayudarán',
-# Subjuntivo - Presente (panozyotl):
-	"nipaleuiaz":'ayude',
-	"tipaleuiaz":'ayudes',
-	"paleuiaz":'ayude',
-	"tipaleuiazkeh":'ayudemos',
-	"anpaleuiazkeh":'ayuden',
-	"paleuiazkeh":'ayuden',
-# Subjuntivo - Pasado (panozyotl) - ra:
-	"nipaleuiaz":'ayudara',
-	"tipaleuiaz":'ayudaras',
-	"paleuiaz":'ayudara',
-	"tipaleuiazkeh":'ayudáramos',
-	"anpaleuiazkeh":'ayudaran',
-	"paleuiazkeh":'ayudaran',
-# Subjuntivo - Pasado (panozyotl) - se:
-	"nipaleuiaz":'ayudase',
-	"tipaleuiaz":'ayudases',
-	"paleuiaz":'ayudase',
-	"tipaleuiazkeh":'ayudásemos',
-	"anpaleuiazkeh":'ayudasen',
-	"paleuiazkeh":'ayudasen',
-# Subjuntivo - Futuro (panozyotl) - re:
-	"nipaleuiaz":'ayudare',
-	"tipaleuiaz":'ayudares',
-	"paleuiaz":'ayudare',
-	"tipaleuiazkeh":'ayudáremos',
-	"anpaleuiazkeh":'ayudaren',
-	"paleuiazkeh":'ayudaren',
-# Copretérito / Pasado imperfecto (panoyayotl):
-	"nipaleuiaya":'ayudaba',
-	"tipaleuiaya":'ayudabas',
-	"paleuiaya":'ayudaba',
-	"tipaleuiayakeh":'ayudábamos',
-	"anpaleuiayakeh":'ayudaban',
-	"paleuiayakeh":'ayudaban',
-# Pospretérito / Pasado hipotético (panozyayotl):
-	"nipaleuiazya":'ayudaría',
-	"tipaleuiazya":'ayudarías',
-	"paleuiazya":'ayudaría',
-	"tipaleuiazyakeh":'ayudaríamos',
-	"anpaleuiazyakeh":'ayudarían',
-	"paleuiazyakeh":'ayudarían',
-# Enfatizante (-on-):
-	"nionpaleuia":'reayudo',
-	"tionpaleuia":'reayudas',
-	"onpaleuia":'reayuda',
-	"tionpaleuiah":'reayudamos',
-	"anonpaleuiah":'reayudaron',
-	"onpaleuiah":'reayudaron',
-
-# Imperativo:
 	"xipaleuia":'auxilia',
 	"xipaleuiah":'auxilien',
 # Infinitivo:
@@ -46005,6 +45921,90 @@ ntl_sp = {
 	"tionpaleuiah":'reauxiliamos',
 	"anonpaleuiah":'reauxiliaron',
 	"onpaleuiah":'reauxiliaron',
+
+# Imperativo:
+	"xipaleuia":'ayuda',
+	"xipaleuiah":'ayuden',
+# Infinitivo:
+	"paleuia":'ayudar',
+# Participio:
+	"paleuiak":'ayudada',
+	"paleuiak":'ayudado',
+# Adjetivo:
+	"paleuiak":'ayudada',
+	"paleuiak":'ayudado',
+# Adverbio:
+	"paleuiakan":'ayudadamente',
+# Presente (panoyotl):
+	"nipaleuia":'ayudo',
+	"tipaleuia":'ayudas',
+	"paleuia":'ayuda',
+	"tipaleuiah":'ayudamos',
+	"anpaleuiah":'ayudan',
+	"paleuiah":'ayudan',
+# Pasado / Pretérito (opanokyotl):
+	"onipaleuiak":'ayudé',
+	"otipaleuiak":'ayudaste',
+	"opaleuiak":'ayudó',
+	"otipaleuiakeh":'ayudamos',
+	"oanpaleuiakeh":'ayudaron',
+	"opaleuiakeh":'ayudaron',
+# Futuro (panozyotl):
+	"nipaleuiaz":'ayudaré',
+	"tipaleuiaz":'ayudarás',
+	"paleuiaz":'ayudará',
+	"tipaleuiazkeh":'ayudaremos',
+	"anpaleuiazkeh":'ayudarán',
+	"paleuiazkeh":'ayudarán',
+# Subjuntivo - Presente (panozyotl):
+	"nipaleuiaz":'ayude',
+	"tipaleuiaz":'ayudes',
+	"paleuiaz":'ayude',
+	"tipaleuiazkeh":'ayudemos',
+	"anpaleuiazkeh":'ayuden',
+	"paleuiazkeh":'ayuden',
+# Subjuntivo - Pasado (panozyotl) - ra:
+	"nipaleuiaz":'ayudara',
+	"tipaleuiaz":'ayudaras',
+	"paleuiaz":'ayudara',
+	"tipaleuiazkeh":'ayudáramos',
+	"anpaleuiazkeh":'ayudaran',
+	"paleuiazkeh":'ayudaran',
+# Subjuntivo - Pasado (panozyotl) - se:
+	"nipaleuiaz":'ayudase',
+	"tipaleuiaz":'ayudases',
+	"paleuiaz":'ayudase',
+	"tipaleuiazkeh":'ayudásemos',
+	"anpaleuiazkeh":'ayudasen',
+	"paleuiazkeh":'ayudasen',
+# Subjuntivo - Futuro (panozyotl) - re:
+	"nipaleuiaz":'ayudare',
+	"tipaleuiaz":'ayudares',
+	"paleuiaz":'ayudare',
+	"tipaleuiazkeh":'ayudáremos',
+	"anpaleuiazkeh":'ayudaren',
+	"paleuiazkeh":'ayudaren',
+# Copretérito / Pasado imperfecto (panoyayotl):
+	"nipaleuiaya":'ayudaba',
+	"tipaleuiaya":'ayudabas',
+	"paleuiaya":'ayudaba',
+	"tipaleuiayakeh":'ayudábamos',
+	"anpaleuiayakeh":'ayudaban',
+	"paleuiayakeh":'ayudaban',
+# Pospretérito / Pasado hipotético (panozyayotl):
+	"nipaleuiazya":'ayudaría',
+	"tipaleuiazya":'ayudarías',
+	"paleuiazya":'ayudaría',
+	"tipaleuiazyakeh":'ayudaríamos',
+	"anpaleuiazyakeh":'ayudarían',
+	"paleuiazyakeh":'ayudarían',
+# Enfatizante (-on-):
+	"nionpaleuia":'reayudo',
+	"tionpaleuia":'reayudas',
+	"onpaleuia":'reayuda',
+	"tionpaleuiah":'reayudamos',
+	"anonpaleuiah":'reayudaron',
+	"onpaleuiah":'reayudaron',
 
 # Imperativo:
 	"xipania":'aplica',
