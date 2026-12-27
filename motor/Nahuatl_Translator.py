@@ -11058,6 +11058,45 @@ def resolver_imperativo_con_encliticos_sp_ntl(texto: str) -> str | None:
 	return None
 
 
+def resolver_imperativo_con_complemento_nominal_sp_ntl(texto: str) -> str | None:
+	"""Reconoce un imperativo inicial seguido de un grupo nominal.
+
+	La forma imperativa se recupera de los paradigmas documentados de
+	``sp_ntl`` o ``LOCUCIONES_SP_NTL``. El complemento se traduce como grupo
+	nominal y se coloca antes del verbo, de acuerdo con el orden del proyecto.
+	Así se distingue ``enciende el motor`` (orden) de ``el motor enciende``
+	(enunciado con ``el motor`` como sujeto).
+	"""
+	words = normalize_input_sp(str(texto or '')).split()
+	if len(words) < 2:
+		return None
+
+	verb = strip_accents_for_compare(words[0])
+	if not verb:
+		return None
+
+	values = []
+	for source in (LOCUCIONES_SP_NTL, sp_ntl):
+		values.extend(all_variants(tolerant_lookup(verb, source)))
+		values.extend(_imperativos_documentados_fuente(source, verb))
+
+	complemento = _translate_nominal_block_sp(' '.join(words[1:]))
+	if not complemento:
+		return None
+
+	seen = set()
+	for value in values:
+		if not isinstance(value, str):
+			continue
+		value = value.strip()
+		if value in seen:
+			continue
+		seen.add(value)
+		if re.fullmatch(r'(?:xokon|xon|xi)\s*\S.*', value):
+			return finalize_simple_ntl([complemento, value])
+	return None
+
+
 _PERSONAS_PARADIGMA_SP = {
 	'yo': 0, 'tú': 1, 'él': 2, 'ella': 2, 'nosotros': 3,
 	'nosotras': 3, 'ustedes': 4, 'ellos': 5, 'ellas': 5,
@@ -11309,6 +11348,9 @@ def _translate_sp_to_ntl_dispatch(sp_text, mode='Auto', person='Auto', number='A
 		obligacion = _resolver_obligacion_y_finalidad_sp_ntl(sp_text)
 		if obligacion is not None:
 			return obligacion
+	imperativo_con_nominal = resolver_imperativo_con_complemento_nominal_sp_ntl(sp_text)
+	if imperativo_con_nominal is not None:
+		return imperativo_con_nominal
 	imperativo = resolver_imperativo_con_encliticos_sp_ntl(sp_text)
 	if str(mode).strip().casefold() == 'auto' and imperativo is None:
 		forma_con_sujeto = _resolver_forma_homografa_con_sujeto_sp(sp_text)
