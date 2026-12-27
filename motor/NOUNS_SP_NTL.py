@@ -6015,6 +6015,8 @@ NOUNS_SP_NTL = {
 	"médulas óseas":'kuitlapanmelauakyouan',
 	"mérito": ['ikpatiyo','ikpatiyotl','iktlapatiyo','iktlapatiyotl','mazeuiliztli',],
 	"méritos": ['ikpatiyotin','iktlapatiyotin',],
+	"motor":'tepozteponaztli',
+	"motor":'teponaztli',
 	"músculo":'nakatl',
 	"músculos":'nakatl',
 	"música":'tzontzonnilizki',

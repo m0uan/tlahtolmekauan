@@ -7142,6 +7142,8 @@ _NOUN_PHRASES_NTL_SP = {
 	"tepetl":'volcán',
 	"teponaztekatl":'maquinista',
 	"teponaztekauan":'maquinistas',
+	"teponaztli":'máquina',
+	"teponaztli":'motor',
 	"tepontekatl":'mecánica industrial',
 	"tepontekatl":'mecánica',
 	"tepontekatl":'mecánico industrial',
