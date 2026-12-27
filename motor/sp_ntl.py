@@ -68975,15 +68975,15 @@ sp_ntl={
 	"aprender":'tzalo',
 # Imperativo:
 	"aprende":'xitzalo',
-	"entristezcan":'xitzaloh',
+	"aprendan":'xitzaloh',
 # Desiderativo:
-	"entristezca":'matzalo',
-	"entristezcan":'matzaloh',
+	"aprenda":'matzalo',
+	"aprendan":'matzaloh',
 # Gerundio:
 	"aprendiendo":'tzalotika',
 	"aprendiente":'tzalotok',
 # Indicativo: Presente:
-	"entristezco":'nitzalo',
+	"aprendo":'nitzalo',
 	"aprendes":'titzalo',
 	"aprende":'tzalo',
 	"aprendemos":'titzaloh',
@@ -69018,12 +69018,12 @@ sp_ntl={
 	"aprenderían":'antzalozyah',
 	"aprenderían":'tzalozyah',
 # Subjuntivo Presente:
-	"entristezca":'nitzaloz',
-	"entristezcas":'titzaloz',
-	"entristezca":'tzaloz',
-	"entristezcamos":'titzalozkeh',
-	"entristezcan":'antzalozkeh',
-	"entristezcan":'tzalozkeh',
+	"aprenda":'nitzaloz',
+	"aprendas":'titzaloz',
+	"aprenda":'tzaloz',
+	"aprendamos":'titzalozkeh',
+	"aprendan":'antzalozkeh',
+	"aprendan":'tzalozkeh',
 # Subjuntivo Pasado -ra:
 	"aprendiera":'nitzaloz',
 	"aprendieras":'titzaloz',
@@ -69060,7 +69060,7 @@ sp_ntl={
 	"aprenderían":'antzalozyakeh',
 	"aprenderían":'tzalozyakeh',
 # Enfatizante (ontok):
-	"reentristezco":'niontzalo',
+	"reaprendo":'niontzalo',
 	"reaprendes":'tiontzalo',
 	"reaprende":'ontzalo',
 	"reaprendemos":'tiontzaloh',
@@ -76925,6 +76925,102 @@ sp_ntl={
 	"reapagaron":'anonuelkuitlah',
 	"reapagaron":'onuelkuitlah',
 
+# Infinitivo:
+	"prender":'uelmaka',
+# Imperativo:
+	"prende":'xiuelmaka',
+	"prendan":'xiuelmakah',
+# Desiderativo:
+	"prenda":'mauelmaka',
+	"prendan":'mauelmakah',
+# Gerundio:
+	"prendiendo":'uelmakatika',
+	"prendiente":'uelmakatok',
+# Indicativo: Presente:
+	"prendo":'niuelmaka',
+	"prendes":'tiuelmaka',
+	"prende":'uelmaka',
+	"prendemos":'tiuelmakah',
+	"prenden":'anuelmakah',
+	"prenden":'uelmakah',
+# Indicativo: Pasado:
+	"prendí":'oniuelmakak',
+	"prendiste":'otiuelmakak',
+	"prendió":'ouelmakak',
+	"prendimos":'otiuelmakakeh',
+	"prendieron":'oanuelmakakeh',
+	"prendieron":'ouelmakakeh',
+# Indicativo: Futuro:
+	"prenderé":'niuelmakaz',
+	"prenderás":'tiuelmakaz',
+	"prenderá":'uelmakaz',
+	"prenderemos":'tiuelmakazkeh',
+	"prenderán":'anuelmakazkeh',
+	"prenderán":'uelmakazkeh',
+# Indicativo: Pretérito Imperfecto / Copretérito:
+	"prendía":'niuelmakaya',
+	"prendías":'tiuelmakaya',
+	"prendía":'uelmakaya',
+	"prendíamos":'tiuelmakayakeh',
+	"prendían":'anuelmakayakeh',
+	"prendían":'uelmakayakeh',
+# Indicativo: Futuro Imperfecto / Potencial / Pospretérito:
+	"prendería":'niuelmakazya',
+	"prenderías":'tiuelmakazya',
+	"prendería":'uelmakazya',
+	"prenderíamos":'tiuelmakazyah',
+	"prenderían":'anuelmakazyah',
+	"prenderían":'uelmakazyah',
+# Subjuntivo Presente:
+	"prenda":'niuelmakaz',
+	"prendas":'tiuelmakaz',
+	"prenda":'uelmakaz',
+	"prendamos":'tiuelmakazkeh',
+	"prendan":'anuelmakazkeh',
+	"prendan":'uelmakazkeh',
+# Subjuntivo Pasado -ra:
+	"prendiera":'niuelmakaz',
+	"prendieras":'tiuelmakaz',
+	"prendiera":'uelmakaz',
+	"prendiéramos":'tiuelmakazkeh',
+	"prendieran":'anuelmakazkeh',
+	"prendieran":'uelmakazkeh',
+# Subjuntivo Pasado -se:
+	"prendiese":'niuelmakaz',
+	"prendieses":'tiuelmakaz',
+	"prendiese":'uelmakaz',
+	"prendiésemos":'tiuelmakazkeh',
+	"prendiesen":'anuelmakazkeh',
+	"prendiesen":'uelmakazkeh',
+# Subjuntivo Futuro -re:
+	"prendiere":'niuelmakaz',
+	"prendieres":'tiuelmakaz',
+	"prendiere":'uelmakaz',
+	"prendiéremos":'tiuelmakazkeh',
+	"prendieren":'anuelmakazkeh',
+	"prendieren":'uelmakazkeh',
+# Copretérito / Pasado Imperfecto (uelmakayayotl):
+	"prendía":'niuelmakaya',
+	"prendías":'tiuelmakaya',
+	"prendía":'uelmakaya',
+	"prendíamos":'tiuelmakayakeh',
+	"prendían":'anuelmakayakeh',
+	"prendían":'uelmakayakeh',
+# Pospretérito / Pasado Hipotético (uelmakazyayotl):
+	"prendería":'niuelmakazya',
+	"prenderías":'tiuelmakazya',
+	"prendería":'uelmakazya',
+	"prenderíamos":'tiuelmakazyakeh',
+	"prenderían":'anuelmakazyakeh',
+	"prenderían":'uelmakazyakeh',
+# Enfatizante (ontok):
+	"reprendo":'nionuelmaka',
+	"reprendes":'tionuelmaka',
+	"reprende":'onuelmaka',
+	"reprendemos":'tionuelmakah',
+	"reprenden":'anonuelmakah',
+	"reprenden":'onuelmakah',
+
 # Infinitivo
 	"estar en cuenta regresiva":'tepiti',
 # Gerundio:
@@ -77811,7 +77907,7 @@ sp_ntl={
 	"encajando":'kalakiatika',
 	"encaneciendo":'kokochpiliuitika',
 	"encantando":'mauizotika',
-	"encendiendo":'tlatlatika',
+#	"encendiendo":'tlatlatika',
 	"encogiendo":'tzinuitika',
 	"encontrando":'namikitika',
 	"encontrando":'namiktiatika',
