@@ -5146,7 +5146,7 @@ NOUNS_NTL_SP = {
 	"tlanializtli": ['consecuencia', 'ganancia', 'meritancia', 'obtenimiento',],
 	"tlanializuan": ['obteniciones', 'obtenimientos',],
 	"tlaniatoktli":'consecuente',
-	"tlaniayotl": ['adquirición', 'ardción', 'consecución', 'ganación', 'meritación', 'obtención',],
+	"tlaniayotl": ['adquisición', 'consecución', 'ganación', 'meritación', 'obtención',],
 	"tlanitekatl": ['conseguidor', 'conseguidora', 'recibidor', 'recibidora',],
 	"tlanitekauan": ['conseguidores', 'recibidores',],
 	"tlankechtli":'encía',
