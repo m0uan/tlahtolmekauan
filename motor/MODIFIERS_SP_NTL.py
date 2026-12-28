@@ -9367,6 +9367,7 @@ MODIFIERS= {
 	"interrogante":'nelyanalli',
 	"interrumpida":['kehtzak', 'nakauayok',],
 	"interrumpido":['kehtzak', 'nakauayok',],
+	"intransigente":'amoixpalteki',
 	"intrigosa":['amokualtzaihtoka', 'amokualtzailihka',],
 	"intrigoso":['amokualtzaihtoka', 'amokualtzailihka',],
 	"intrincada":'ipanitek',

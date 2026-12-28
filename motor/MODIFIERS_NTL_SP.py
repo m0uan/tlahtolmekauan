@@ -8125,6 +8125,7 @@ MODIFIERS= {
 	"amoixmatiki":'ignorante',
 	"amoixmatiuak":['confundido', 'confundida',],
 	"amoixmatiuaz-uelik":'confundible',
+	"amoixpalteki":'intransigente',
 	"amok":'nulo',
 	"amokatik":['inestable', 'vacío', 'vacía',],
 	"amokauak":['cohibido', 'cohibido', 'impedido', 'impedida',],
