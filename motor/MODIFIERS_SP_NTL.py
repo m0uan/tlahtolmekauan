@@ -8195,6 +8195,8 @@ MODIFIERS= {
 	"agrandada":['ixkaltiak', 'ixpankuik', 'izkaliak', 'izkaltiak', 'ueyikchiuak',],
 	"agrandado":['ixkaltiak', 'ixpankuik', 'izkaliak', 'izkaltiak', 'ueyikchiuak',],
 	"agravante":'eyotok',
+	"agresiva":'yaotik',
+	"agresivo":'yaotik',
 	"agriada":'xokok',
 	"agriado":'xokok',
 	"aguacatal":'auakatitlan',

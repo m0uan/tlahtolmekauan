@@ -9106,6 +9106,7 @@ MODIFIERS= {
 	"yaolizko":['confrontatorio', 'confrontatoria',],
 	"yaoliztik":['enfrentativo', 'enfrentativa',],
 	"yaotekatik":['beligerante', 'agresivo',],
+	"yaotik":['agresivo', 'agresiva',],
 	"yauiz-uelik":'ible',
 	"yauk":['ido', 'ida',],
 	"yayauhtik":['intenso', 'intensa',],
