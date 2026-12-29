@@ -2525,4 +2525,6 @@ LOCUCIONES_SP_NTL = {
 	"per se":'moaxka',
 	"por sí misma":'moaxka',
 	"por sí mismo":'moaxka',
+	"en este sentido":'inin achopan',
+	"en ese sentido":'inon achopan',
 }

@@ -4184,6 +4184,7 @@ NOUNS_NTL_SP = {
 	"patlaniliztli": ['volamiento', 'vuelo',],
 	"patlanilizuan": ['volaciones', 'volamientos', 'vuelos',],
 	"patlaniyotl":'volación',
+	"paxtli":'heno',
 	"pazko":'olla',
 	"pechtli":'pivote',
 	"pehpechikatl": ['copulador', 'copuladora',],
