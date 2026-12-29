@@ -80561,6 +80561,175 @@ ntl_sp = {
 	"koltik anonnehnemih":'rejoroban',
 	"koltik onnehnemih":'rejoroban',
 
+# Infinitivo:
+	"azitlampa":'hacer sentido',
+# Imperativo:
+	"xiazitlampa":'haz sentido',
+	"xiazitlampah":'hagan sentido',
+# Desiderativo:
+	"maazitlampa":'haga sentido',
+	"maazitlampah":'hagan sentido',
+# Participio:
+	"azitlampak":'hecho sentido',
+# Gerundio:
+	"azitlampatika":'haciendo sentido',
+	"azitlampak":'hacente sentido',
+# Indicativo Presente:
+	"niazitlampa":'hago sentido',
+	"tiazitlampa":'haces sentido',
+	"azitlampa":'hace sentido',
+	"tiazitlampah":'hacemos sentido',
+	"anazitlampah":'hacen sentido',
+	"azitlampah":'hacen sentido',
+# Indicativo Pasado:
+	"oniazitlampak":'hice sentido',
+	"otiazitlampak":'hiciste sentido',
+	"oazitlampak":'hizo sentido',
+	"otiazitlampakeh":'hicimos sentido',
+	"oanazitlampakeh":'hicieron sentido',
+	"oazitlampakeh":'hicieron sentido',
+# Indicativo Futuro:
+	"niazitlampaz":'haré sentido',
+	"tiazitlampaz":'harás sentido',
+	"azitlampaz":'hará sentido',
+	"tiazitlampazkeh":'haremos sentido',
+	"anazitlampazkeh":'harán sentido',
+	"azitlampazkeh":'harán sentido',
+# Indicativo Pretérito Imperfecto / Copretérito:
+	"niazitlampaya":'hacía sentido',
+	"tiazitlampaya":'hacías sentido',
+	"azitlampaya":'hacía sentido',
+	"tiazitlampayakeh":'hacíamos sentido',
+	"anazitlampayakeh":'hacían sentido',
+	"azitlampayakeh":'hacían sentido',
+# Indicativo Futuro Imperfecto / Potencial / Pospretérito:
+	"niazitlampazya":'haría sentido',
+	"tiazitlampazya":'harías sentido',
+	"azitlampazya":'haría sentido',
+	"tiazitlampazyah":'haríamos sentido',
+	"anazitlampazyah":'harían sentido',
+	"azitlampazyah":'harían sentido',
+# Subjuntivo Presente:
+	"niazitlampaz":'haga sentido',
+	"tiazitlampaz":'hagas sentido',
+	"azitlampaz":'haga sentido',
+	"tiazitlampazkeh":'hagamos sentido',
+	"anazitlampazkeh":'hagan sentido',
+	"azitlampazkeh":'hagan sentido',
+# Subjuntivo Pasado -ra:
+	"niazitlampaz":'hiciera sentido',
+	"tiazitlampaz":'hicieras sentido',
+	"azitlampaz":'hiciera sentido',
+	"tiazitlampazkeh":'hiciéramos sentido',
+	"anazitlampazkeh":'hicieran sentido',
+# Subjuntivo Pasado -se:
+	"niazitlampaz":'hiciese sentido',
+	"tiazitlampaz":'hicieses sentido',
+	"azitlampaz":'hiciese sentido',
+	"tiazitlampazkeh":'hiciésemos sentido',
+	"anazitlampazkeh":'hiciesen sentido',
+	"azitlampazkeh":'hiciesen sentido',
+# Subjuntivo Futuro -re:
+	"niazitlampaz":'hiciere sentido',
+	"tiazitlampaz":'hicieres sentido',
+	"azitlampaz":'hiciere sentido',
+	"tiazitlampazkeh":'hiciéremos sentido',
+	"anazitlampazkeh":'hicieren sentido',
+	"azitlampazkeh":'hicieren sentido',
+# Copretérito / Pasado Imperfecto (panoyayotl):
+	"niazitlampaya":'hacía sentido',
+	"tiazitlampaya":'hacías sentido',
+	"azitlampaya":'hacía sentido',
+	"tiazitlampayakeh":'hacíamos sentido',
+	"anazitlampayakeh":'hacían sentido',
+	"azitlampayakeh":'hacían sentido',
+# Pospretérito / Pasado Hipotético (panozyayotl):
+	"niazitlampazya":'haría sentido',
+	"tiazitlampazya":'harías sentido',
+	"azitlampazya":'haría sentido',
+	"tiazitlampazyakeh":'haríamos sentido',
+	"anazitlampazyakeh":'harían sentido',
+	"azitlampazyakeh":'harían sentido',
+# Enfatizante (ontok):
+	"nionazitlampa":'rehago sentido',
+	"tionazitlampa":'rehaces sentido',
+	"nazitlampa":'rehace sentido',
+	"tionazitlampah":'rehacemos sentido',
+	"anonazitlampah":'rehacen sentido',
+	"nazitlampah":'rehacen sentido',
+
+# Infinitivo
+	"azitlampayaui":'tener sentido',
+# Gerundio:
+	"azitlampayauitika":'teniendo sentido',
+	"azitlampayauitok":'teniente sentido',
+# Participio:
+	"azitlampayauitik":'tenido sentido',
+# Indicativo Presente:
+	"niazitlampayaui":'tengo sentido',
+	"tiazitlampayaui":'tienes sentido',
+	"azitlampayaui":'tiene sentido',
+	"tiazitlampayauih":'tenemos sentido',
+	"anazitlampayauih":'tienen sentido',
+	"azitlampayauih":'tienen sentido',
+# Indicativo Pasado:
+	"oniazitlampayauik":'tuve sentido',
+	"otiazitlampayauik":'tuviste sentido',
+	"oazitlampayauik":'tuvo sentido',
+	"otiazitlampayauikeh":'tuvimos sentido',
+	"oanazitlampayauikeh":'tuvieron sentido',
+	"oazitlampayauikeh":'tuvieron sentido',
+# Indicativo Futuro:
+	"niazitlampayauiz":'tendré sentido',
+	"tiazitlampayauiz":'tendrás sentido',
+	"azitlampayauiz":'tendrá sentido',
+	"tiazitlampayauizkeh":'tendremos sentido',
+	"anazitlampayauizkeh":'tendrán sentido',
+	"azitlampayauizkeh":'tendrán sentido',
+# Indicativo Pretérito Imperfecto / Copretérito:
+	"niazitlampayauiya":'tenía sentido',
+	"tiazitlampayauiya":'tenías sentido',
+	"azitlampayauiya":'tenía sentido',
+	"tiazitlampayauiyakeh":'teníamos sentido',
+	"anazitlampayauiyakeh":'tenían sentido',
+	"azitlampayauiyakeh":'tenían sentido',
+# Indicativo Futuro Imperfecto / Potencial / Pospretérito:
+	"niazitlampayauizya":'tendría sentido',
+	"tiazitlampayauizya":'tendrías sentido',
+	"azitlampayauizya":'tendría sentido',
+	"tiazitlampayauizyakeh":'tendríamos sentido',
+	"anazitlampayauizyakeh":'tendrían sentido',
+	"azitlampayauizyakeh":'tendrían sentido',
+# Subjuntivo Presente:
+	"niazitlampayauiz":'tenga sentido',
+	"tiazitlampayauiz":'tengas sentido',
+	"azitlampayauiz":'tenga sentido',
+	"tiazitlampayauizkeh":'tengamos sentido',
+	"anazitlampayauizkeh":'tengan sentido',
+	"azitlampayauizkeh":'tengan sentido',
+# Subjuntivo Pasado -ra:
+	"niazitlampayauiz":'tuviera sentido',
+	"tiazitlampayauiz":'tuvieras sentido',
+	"azitlampayauiz":'tuviera sentido',
+	"tiazitlampayauizkeh":'tuviéramos sentido',
+	"anazitlampayauizkeh":'tuvieran sentido',
+	"azitlampayauizkeh":'tuvieran sentido',
+# Subjuntivo pasado -se:
+	"niazitlampayauiz":'tuviese sentido',
+	"tiazitlampayauiz":'tuvieses sentido',
+	"azitlampayauiz":'tuviese sentido',
+	"tiazitlampayauizkeh":'tuviésemos sentido',
+	"anazitlampayauizkeh":'tuviesen sentido',
+	"azitlampayauizkeh":'tuviesen sentido',
+# Subjuntivo Futuro -re:
+	"niazitlampayauiz":'tuviere sentido',
+	"tiazitlampayauiz":'tuvieres sentido',
+	"azitlampayauiz":'tuviere sentido',
+	"tiazitlampayauizkeh":'tuviéremos sentido',
+	"anazitlampayauizkeh":'tuvieren sentido',
+	"azitlampayauizkeh":'tuvieren sentido',
+
+
 # Presente (panoyotl)
 	"niipalixua":'oso',
 	"tiipalixua":'osas',
@@ -80594,7 +80763,7 @@ ntl_sp = {
 	"ipalixuazkeh":'osen',
 
 # Subjuntivo – pasado – ra
-"niipalixuaz":'osara',
+	"niipalixuaz":'osara',
 	"tiipalixuaz":'osaras',
 	"ipalixuaz":'osara',
 	"tiipalixuazkeh":'osáramos',
@@ -80602,7 +80771,7 @@ ntl_sp = {
 	"ipalixuazkeh":'osaran',
 
 # Subjuntivo – pasado – se
-"niipalixuaz":'osase',
+	"niipalixuaz":'osase',
 	"tiipalixuaz":'osases',
 	"ipalixuaz":'osase',
 	"tiipalixuazkeh":'osásemos',
@@ -80610,7 +80779,7 @@ ntl_sp = {
 	"ipalixuazkeh":'osasen',
 
 # Subjuntivo – futuro
-"niipalixuaz":'osare',
+	"niipalixuaz":'osare',
 	"tiipalixuaz":'osares',
 	"ipalixuaz":'osare',
 	"tiipalixuazkeh":'osáremos',
