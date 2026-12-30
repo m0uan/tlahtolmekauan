@@ -3338,10 +3338,11 @@ def detect_spanish_structure(text: str) -> dict:
 	nouns = detect_nouns_sp(tokens_with_articles, belonging=belonging, used_indexes=used_phrase_indexes, visible_pronoun=visible_pronoun)
 	nouns = [n for n in nouns if n != 'in']
 	nouns = belonging_noun_blocks + nouns + prepositional_noun_blocks
-	# En las relaciones nominales confirmadas, conserva ambos referentes
-	# y sitúa la fuente antes del núcleo. No generaliza el orden a todas
-	# las relaciones «A de B» ni reordena compuestos lexicalizados.
+	# Cada cadena de sustantivos enlazada por «de/del» forma una unidad
+	# nominal. La raíz de cada elemento a la derecha precede al núcleo de
+	# la izquierda; así se admiten pares y cadenas sin reglas por frase.
 	if not prepositional_noun_blocks and len(nouns) >= 2:
+		noun_relations = []
 		for rel_index, rel_token in enumerate(tokens_with_articles):
 			if rel_token not in {'de', 'del'}:
 				continue
@@ -3353,17 +3354,53 @@ def detect_spanish_structure(text: str) -> dict:
 				right_index += 1
 			if left_index < 0 or right_index >= len(tokens_with_articles):
 				continue
-			# Relaciones documentadas por el usuario: ampliar sólo tras validar.
-			validated_relations = {('lectura', 'palabra')}
-			if (tokens_with_articles[left_index], tokens_with_articles[right_index]) not in validated_relations:
-				continue
-			left_ntl = first_variant(NOUNS_SP_NTL.get(tokens_with_articles[left_index]))
-			right_ntl = first_variant(NOUNS_SP_NTL.get(tokens_with_articles[right_index]))
+			left_ntl = resolve_noun_chunk_ntl(tokens_with_articles[left_index])
+			right_ntl = resolve_noun_chunk_ntl(tokens_with_articles[right_index])
 			if left_ntl and right_ntl and left_ntl != right_ntl and left_ntl in nouns and right_ntl in nouns:
-				left_pos = nouns.index(left_ntl)
-				right_pos = nouns.index(right_ntl)
-				if left_pos < right_pos:
-					nouns.insert(left_pos, nouns.pop(right_pos))
+				noun_relations.append((left_index, right_index, left_ntl, right_ntl))
+
+		# Une relaciones consecutivas como «A de B de C» en una sola cadena.
+		unused_relations = set(range(len(noun_relations)))
+		chains = []
+		while unused_relations:
+			start = min(unused_relations, key=lambda idx: noun_relations[idx][0])
+			chain = [start]
+			unused_relations.remove(start)
+			while True:
+				last_right = noun_relations[chain[-1]][1]
+				next_relation = next(
+					(idx for idx in unused_relations if noun_relations[idx][0] == last_right),
+					None,
+				)
+				if next_relation is None:
+					break
+				chain.append(next_relation)
+				unused_relations.remove(next_relation)
+			chains.append(chain)
+
+		# Sustituye cada cadena por un compuesto y conserva los demás nombres.
+		for chain in reversed(chains):
+			chunks_ntl = [noun_relations[chain[0]][2]]
+			chunks_ntl.extend(noun_relations[idx][3] for idx in chain)
+			positions = []
+			search_from = 0
+			for chunk_ntl in chunks_ntl:
+				try:
+					position = nouns.index(chunk_ntl, search_from)
+				except ValueError:
+					positions = []
+					break
+				positions.append(position)
+				search_from = position + 1
+			if len(positions) != len(chunks_ntl):
+				continue
+			compound_ntl = build_multi_noun_compound_ntl(chunks_ntl)
+			if not compound_ntl:
+				continue
+			insert_at = positions[0]
+			for position in reversed(positions):
+				nouns.pop(position)
+			nouns.insert(insert_at, compound_ntl)
 	modifiers = inline_phrase_modifiers + detect_modifiers_sp(tokens_without_to_be, used_indexes=used_phrase_indexes)
 	adverbs = detect_adverbs_sp(tokens_without_to_be, used_indexes=used_phrase_indexes)
 	if como_comparativo and 'kenin' not in adverbs:
