@@ -3347,11 +3347,27 @@ def detect_spanish_structure(text: str) -> dict:
 			if rel_token not in {'de', 'del'}:
 				continue
 			left_index = rel_index - 1
-			while left_index >= 0 and tokens_with_articles[left_index] in ARTICLES_SP:
-				left_index -= 1
+			while left_index >= 0:
+				left_token = tokens_with_articles[left_index]
+				if (
+					left_token in ARTICLES_SP
+					or tolerant_lexical_lookup(left_token, MODIFIERS_SP_NTL)
+					or tolerant_lexical_lookup(left_token, ADVERBS_SP_NTL)
+				):
+					left_index -= 1
+					continue
+				break
 			right_index = rel_index + 1
-			while right_index < len(tokens_with_articles) and tokens_with_articles[right_index] in ARTICLES_SP:
-				right_index += 1
+			while right_index < len(tokens_with_articles):
+				right_token = tokens_with_articles[right_index]
+				if (
+					right_token in ARTICLES_SP
+					or tolerant_lexical_lookup(right_token, MODIFIERS_SP_NTL)
+					or tolerant_lexical_lookup(right_token, ADVERBS_SP_NTL)
+				):
+					right_index += 1
+					continue
+				break
 			if left_index < 0 or right_index >= len(tokens_with_articles):
 				continue
 			left_ntl = resolve_noun_chunk_ntl(tokens_with_articles[left_index])
