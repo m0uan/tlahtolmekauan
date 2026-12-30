@@ -8160,7 +8160,7 @@ MODIFIERS= {
 	"amokualuelik":['abominable', 'detestable',],
 	"amokualyok":'peor',
 	"amokueltikyotl":'debilidad',
-	"amomelauak":['impreciso', 'impreciso', 'imprecisos', 'incorrecto', 'incorrecta',],
+	"amomelauak":['falso', 'falsa', 'impreciso', 'imprecisa', 'imprecisos', 'imprecisas', 'incorrecto', 'incorrecta',],
 	"amomiak kualtik":['pésimo', 'pésima',],
 	"amonamiktiak":['diferido', 'diferida',],
 	"amonelihtoki":'mentiroso',

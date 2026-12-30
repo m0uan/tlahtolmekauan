@@ -9091,6 +9091,8 @@ MODIFIERS= {
 	"extraido":'kizanktli',
 	"extranjero":'amixmachtli',
 	"facilitación":'amoyouitiyotl',
+	"falsa":'amonelik',
+	"falso":'amonelik',
 	"faltante":'mayanak',
 	"fascinada":'mauizotik',
 	"fascinado":'mauizotik',
