@@ -541,6 +541,7 @@ NOUNS_NTL_SP = {
 	"amonelihtoktli": ['expresión falsa', 'negación',],
 	"amonelihtokyotl":'negación',
 	"amonelihyotl":'falsedad',
+	"amoneliktli":'desacierto',
 	"amonelizyotl amomaniz":'falsedad no durará',
 	"amonelizyotl amonemiz": ['falsedad no perdurara', 'falsedad no perdurará', 'falsedad no permanecerá', 'falsedad no permaneciera',],
 	"amonelyotl": ['falsedad', 'mentira',],
