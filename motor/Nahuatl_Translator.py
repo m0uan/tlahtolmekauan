@@ -2388,12 +2388,9 @@ def normalize_compound_key_sp(text: str) -> str:
 
 def strip_nominal_suffix_ntl(noun: str) -> str:
 	noun = (noun or '').strip()
-	if noun.endswith('tli'):
-		return noun[:-3]
-	if noun.endswith('li'):
-		return noun[:-2]
-	if noun.endswith('itl'):
-		return noun[:-3]
+	for ending in ('tli', 'itl', 'li', 'tl'):
+		if noun.endswith(ending) and len(noun) > len(ending):
+			return noun[:-len(ending)]
 	return noun
 
 def split_relation_chunks_sp(tokens: list[str]) -> list[str]:
@@ -2437,7 +2434,7 @@ def resolve_noun_chunk_ntl(chunk_sp: str) -> str | None:
 		return 'tzoka'
 	if key in LEXICALIZED_NOUN_COMPOUNDS_SP_TO_NTL:
 		return LEXICALIZED_NOUN_COMPOUNDS_SP_TO_NTL[key]
-	val = first_variant(NOUNS_SP_NTL.get(key))
+	val = first_variant(tolerant_lexical_lookup(key, NOUNS_SP_NTL))
 	if val:
 		return val
 	val = first_variant(sp_ntl.get(key))
