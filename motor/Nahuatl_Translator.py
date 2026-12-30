@@ -3338,12 +3338,10 @@ def detect_spanish_structure(text: str) -> dict:
 	nouns = detect_nouns_sp(tokens_with_articles, belonging=belonging, used_indexes=used_phrase_indexes, visible_pronoun=visible_pronoun)
 	nouns = [n for n in nouns if n != 'in']
 	nouns = belonging_noun_blocks + nouns + prepositional_noun_blocks
-	# Una relación explícita «A de B» entre dos sustantivos conocidos forma
-	# una unidad nominal: la raíz de B precede al sustantivo A. Se limita a
-	# pares nominales adyacentes, sin absorber nombres propios ni otros
-	# complementos que no estén registrados como sustantivos.
+	# En las relaciones nominales confirmadas, conserva ambos referentes
+	# y sitúa la fuente antes del núcleo. No generaliza el orden a todas
+	# las relaciones «A de B» ni reordena compuestos lexicalizados.
 	if not prepositional_noun_blocks and len(nouns) >= 2:
-		used_relation_indexes = set()
 		for rel_index, rel_token in enumerate(tokens_with_articles):
 			if rel_token not in {'de', 'del'}:
 				continue
@@ -3355,17 +3353,17 @@ def detect_spanish_structure(text: str) -> dict:
 				right_index += 1
 			if left_index < 0 or right_index >= len(tokens_with_articles):
 				continue
-			if left_index in used_relation_indexes or right_index in used_relation_indexes:
+			# Relaciones documentadas por el usuario: ampliar sólo tras validar.
+			validated_relations = {('lectura', 'palabra')}
+			if (tokens_with_articles[left_index], tokens_with_articles[right_index]) not in validated_relations:
 				continue
-			left_ntl = resolve_noun_chunk_ntl(tokens_with_articles[left_index])
-			right_ntl = resolve_noun_chunk_ntl(tokens_with_articles[right_index])
+			left_ntl = first_variant(NOUNS_SP_NTL.get(tokens_with_articles[left_index]))
+			right_ntl = first_variant(NOUNS_SP_NTL.get(tokens_with_articles[right_index]))
 			if left_ntl and right_ntl and left_ntl != right_ntl and left_ntl in nouns and right_ntl in nouns:
 				left_pos = nouns.index(left_ntl)
 				right_pos = nouns.index(right_ntl)
-				compound_ntl = compose_noun_pair_ntl(left_ntl, right_ntl)
-				nouns[left_pos] = compound_ntl
-				nouns.pop(right_pos)
-				used_relation_indexes.update((left_index, right_index))
+				if left_pos < right_pos:
+					nouns.insert(left_pos, nouns.pop(right_pos))
 	modifiers = inline_phrase_modifiers + detect_modifiers_sp(tokens_without_to_be, used_indexes=used_phrase_indexes)
 	adverbs = detect_adverbs_sp(tokens_without_to_be, used_indexes=used_phrase_indexes)
 	if como_comparativo and 'kenin' not in adverbs:
