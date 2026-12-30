@@ -5792,7 +5792,7 @@ NOUNS_NTL_SP = {
 	"xoxouatekatl":'conservacionista',
 	"xoxouatekauan":'conservacionistas',
 	"xipetotek":'xipetótec (desgajamiento de la persona, cambio de piel)',
-	"yakatl":'naríz',
+	"yakatl":'nariz',
 	"yakakoyoyan":'fosa nasal',
 	"yakakoyoyan":'fosas nasales',
 	"yakaomitl":'tabique nasal',

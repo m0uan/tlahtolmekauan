@@ -6053,7 +6053,7 @@ NOUNS_SP_NTL = {
 	"naranjo": ['alaxkuau','alaxkuauitl',],
 	"naranjos":'alaxkuau',
 	"narices":'yakatl',
-	"naríz":'yakatl',
+	"nariz":'yakatl',
 	"naturaleza": ['iuhkizaliz','iuhkizaliztli',],
 	"naturaleza":'tlaltikpakayotl',
 	"naturalezas": ['iuhkizaliz','iuhkizaliztli',],
