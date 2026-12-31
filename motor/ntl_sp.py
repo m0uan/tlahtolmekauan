@@ -80659,6 +80659,78 @@ ntl_sp = {
 	"nazitlampah":'rehacen sentido',
 
 # Infinitivo
+	"mekatl ka":'estar en contacto',
+# Gerundio:
+	"mekatl katika":'estando en contacto',
+	"mekatl katok":'estando en contacto',
+	"mekatl katok":'estante en contacto',
+# Participio:
+	"mekatl katok":'estado en contacto',
+# Indicativo Presente:
+	"mekatl nika":'estoy en contacto',
+	"mekatl tika":'estás en contacto',
+	"mekatl ka":'está en contacto',
+	"mekatl tikah":'estamos en contacto',
+	"mekatl ankah":'están en contacto',
+	"mekatl kah":'están en contacto',
+# Pasado Indicativo:
+	"mekatl onikak":'estuve en contacto',
+	"mekatl otikak":'estuviste en contacto',
+	"mekatl okak":'estuvo en contacto',
+	"mekatl otikakeh":'estuvimos en contacto',
+	"mekatl oankakeh":'estuvieron en contacto',
+	"mekatl okakeh":'estuvieron en contacto',
+# Indicativo Futuro:
+	"mekatl nikaz":'estaré en contacto',
+	"mekatl tikaz":'estarás en contacto',
+	"mekatl kaz":'estará en contacto',
+	"mekatl tikazkeh":'estaremos en contacto',
+	"mekatl ankazkeh":'estarán en contacto',
+	"mekatl kazkeh":'estarán en contacto',
+# Indicativo Pretérito Imperfecto / Copretérito:
+	"mekatl nikaya":'estaba en contacto',
+	"mekatl tikaya":'estabas en contacto',
+	"mekatl kaya":'estaba en contacto',
+	"mekatl tikayakeh":'estábamos en contacto',
+	"mekatl ankayakeh":'estaban en contacto',
+	"mekatl kayakeh":'estaban en contacto',
+# Indicativo Futuro Imperfecto / Potencial / Pospretérito:
+	"mekatl nikazya":'estaría en contacto',
+	"mekatl tikazya":'estarías en contacto',
+	"mekatl kazya":'estaría en contacto',
+	"mekatl tikazyakeh":'estaríamos en contacto',
+	"mekatl ankazyakeh":'estarían en contacto',
+	"mekatl kazyakeh":'estarían en contacto',
+# Subjuntivo Presente:
+	"mekatl nikaz":'esté en contacto',
+	"mekatl tikaz":'estés en contacto',
+	"mekatl kaz":'esté en contacto',
+	"mekatl tikazkeh":'estemos en contacto',
+	"mekatl ankazkeh":'estén en contacto',
+	"mekatl kazkeh":'estén en contacto',
+# Subjuntivo -ra:
+	"mekatl nikaz":'estara en contacto',
+	"mekatl tikaz":'estaras en contacto',
+	"mekatl kaz":'estara en contacto',
+	"mekatl tikazkeh":'estáramos en contacto',
+	"mekatl ankazkeh":'estaran en contacto',
+	"mekatl kazkeh":'estaran en contacto',
+#Subjuntivo -se:
+	"mekatl nikaz":'estase en contacto',
+	"mekatl tikaz":'estases en contacto',
+	"mekatl kaz":'estase en contacto',
+	"mekatl tikazkeh":'estásemos en contacto',
+	"mekatl ankazkeh":'estasen en contacto',
+	"mekatl kazkeh":'estasen en contacto',
+# Subjuntivo Futuro:
+	"mekatl nikaz":'estare en contacto',
+	"mekatl tikaz":'estares en contacto',
+	"mekatl kaz":'estare en contacto',
+	"mekatl tikazkeh":'estáremos en contacto',
+	"mekatl ankazkeh":'estaren en contacto',
+	"mekatl kazkeh":'estaren en contacto',
+
+# Infinitivo
 	"azitlampayaui":'tener sentido',
 # Gerundio:
 	"azitlampayauitika":'teniendo sentido',
