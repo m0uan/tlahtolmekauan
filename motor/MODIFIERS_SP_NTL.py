@@ -10122,7 +10122,6 @@ MODIFIERS= {
 	"serena":'mantik',
 	"sereno":'mantik',
 	"serible":'eyoz-uelik',
-	"serpiente":'koatl',
 	"servida":'tekitiyok',
 	"servido":'tekitiyok',
 	"sexto":'chikoazentetl',
