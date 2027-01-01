@@ -3363,6 +3363,7 @@ def detect_spanish_structure(text: str) -> dict:
 	nouns = detect_nouns_sp(tokens_with_articles, belonging=belonging, used_indexes=used_phrase_indexes, visible_pronoun=visible_pronoun)
 	nouns = [n for n in nouns if n != 'in']
 	nouns = belonging_noun_blocks + nouns + prepositional_noun_blocks
+	noun_relation_indexes = set()
 	# Cada cadena de sustantivos enlazada por «de/del» forma una unidad
 	# nominal. La raíz de cada elemento a la derecha precede al núcleo de
 	# la izquierda; así se admiten pares y cadenas sin reglas por frase.
@@ -3407,6 +3408,7 @@ def detect_spanish_structure(text: str) -> dict:
 			right_ntl = resolve_noun_chunk_ntl(tokens_with_articles[right_index])
 			if left_ntl and right_ntl and left_ntl != right_ntl and left_ntl in nouns and right_ntl in nouns:
 				noun_relations.append((left_index, right_index, left_ntl, right_ntl))
+				noun_relation_indexes.update((left_index, right_index))
 
 		# Une relaciones consecutivas como «A de B de C» en una sola cadena.
 		unused_relations = set(range(len(noun_relations)))
@@ -3450,6 +3452,17 @@ def detect_spanish_structure(text: str) -> dict:
 			for position in reversed(positions):
 				nouns.pop(position)
 			nouns.insert(insert_at, compound_ntl)
+
+	# Los sustantivos ya consumidos por «de/del» no vuelven a analizarse
+	# como posibles verbos homónimos (por ejemplo, «cobra»).
+	verb_analysis_tokens = [
+		tk
+		for index, tk in enumerate(tokens_with_articles)
+		if index not in used_phrase_indexes
+		and index not in noun_relation_indexes
+		and tk not in ARTICLES_SP
+		and tk not in {'lo', 'la', 'los', 'las'}
+	]
 	modifiers = inline_phrase_modifiers + detect_modifiers_sp(tokens_without_to_be, used_indexes=used_phrase_indexes)
 	adverbs = detect_adverbs_sp(tokens_without_to_be, used_indexes=used_phrase_indexes)
 	if como_comparativo and 'kenin' not in adverbs:
