@@ -28964,7 +28964,6 @@ sp_ntl={
 # Desiderativo:
 	"toma":'makui',
 	"toman":'makuih',
-
 # Participio:
 	"tomada":'kuik',
 	"tomado":'kuik',
@@ -29130,7 +29129,6 @@ sp_ntl={
 # Desiderativo:
 	"agarra":'makui',
 	"agarran":'makuih',
-
 # Participio:
 	"agarrada":'kuik',
 	"agarrado":'kuik',
@@ -29204,6 +29202,88 @@ sp_ntl={
 	"reagarramos":'tionkuih',
 	"reagarran":'anonkuih',
 	"reagarran":'onkuih',
+
+# Infinitivo:
+	"aferrar":'kui',
+# Imperativo:
+	"aferra":'xikui',
+	"aferran":'xikuih',
+# Desiderativo:
+	"aferra":'makui',
+	"aferran":'makuih',
+# Participio:
+	"aferrada":'kuik',
+	"aferrado":'kuik',
+# Presente - Sucede al momento - (panoyotl):
+	"aferro":'nikui',
+	"aferras":'tikui',
+	"aferra":'kui',
+	"aferramos":'tikuih',
+	"aferran":'ankuih',
+	"aferran":'kuih',
+# Pasado - Ya pasó - (opanokyotl):
+	"aferré":'onikuik',
+	"aferraste":'otikuik',
+	"aferró":'okuik',
+	"aferramos":'otikuikeh',
+	"aferraron":'oankuih',
+	"aferraron":'okuikeh',
+# Futuro - Aún no ha pasado - (panozyotl):
+	"aferraré":'nikuiz',
+	"aferrarás":'tikuiz',
+	"aferrará":'kuiz',
+	"aferraremos":'tikuizkeh',
+	"aferrarán":'ankuizkeh',
+	"aferrarán":'kuizkeh',
+# Subjuntivo - Aún no ha pasado - Presente (panozyotl):
+	"aferrue":'nikuiz',
+	"aferrues":'tikuiz',
+	"aferrue":'kuiz',
+	"aferrue":'tikuizkeh',
+	"aferruen":'ankuizkeh',
+	"aferruen":'kuizkeh',
+# Subjuntivo - Aún no ha pasado (panozyotl) - ra:
+	"aferrara":'nikuiz',
+	"aferraras":'tikuiz',
+	"aferrara":'kuiz',
+	"aferráramos":'tikuizkeh',
+	"aferraran":'ankuizkeh',
+	"aferraran":'kuizkeh',
+# Subjuntivo - Aún no ha pasado (panozyotl) - se:
+	"aferrase":'nikuiz',
+	"aferrases":'tikuiz',
+	"aferrase":'kuiz',
+	"aferrásemos":'tikuizkeh',
+	"aferrasen":'ankuizkeh',
+	"aferrasen":'kuizkeh',
+# Subjuntivo - Futuro (panozyotl) - re:
+	"aferrare":'nikuiz',
+	"aferrares":'tikuiz',
+	"aferrare":'kuiz',
+	"aferráremos":'tikuizkeh',
+	"aferraren":'ankuizkeh',
+	"aferraren":'kuizkeh',
+# Copretérito / Paso imperfecto (panoyayotl):
+	"aferraba":'nikuiya',
+	"aferrabas":'tikuiya',
+	"aferraba":'kuiya',
+	"aferrábamos":'tikuiyakeh',
+	"aferraban":'ankuikeh',
+	"aferraban":'kuiyakeh',
+# Pospretérito / Paso hipotético (panozyayotl):
+	"aferraría":'nikuizya',
+	"aferrarías":'tikuizya',
+	"aferraría":'kuizya',
+	"aferraríamos":'tikuizyakeh',
+	"aferrarían":'ankuizyakeh',
+	"aferrarían":'kuizyakeh',
+# Enfatkuinte (ontok):
+	"reaferro":'nionkui',
+	"reaferras":'tionkui',
+	"reaferra":'onkui',
+	"reaferramos":'tionkuih',
+	"reaferran":'anonkuih',
+	"reaferran":'onkuih',
 
 # Infinitivo:
 	"sufragar":'kui',
