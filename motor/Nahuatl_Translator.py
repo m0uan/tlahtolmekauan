@@ -1701,6 +1701,25 @@ def detect_nouns_sp(tokens: list[str], belonging: str | None=None, used_indexes:
 			if tk in {'mismo', 'misma', 'mismos', 'mismas'}:
 				continue
 		return candidates
+
+	def _is_noun_relation_endpoint(index: int) -> bool:
+		"""Reconoce sustantivos a ambos lados de «de/del», aun con modificadores."""
+		for step in (-1, 1):
+			probe = index + step
+			while 0 <= probe < len(tokens):
+				candidate = tokens[probe]
+				if candidate in {'de', 'del'}:
+					return True
+				if (
+					candidate in ARTICLES_SP
+					or tolerant_lexical_lookup(candidate, MODIFIERS_SP_NTL)
+					or tolerant_lexical_lookup(candidate, ADVERBS_SP_NTL)
+				):
+					probe += step
+					continue
+				break
+		return False
+
 	for i, tk in enumerate(tokens):
 		if i in used_indexes:
 			continue
@@ -1740,6 +1759,12 @@ def detect_nouns_sp(tokens: list[str], belonging: str | None=None, used_indexes:
 			continue
 		prev_tk = tokens[i - 1] if i > 0 else ''
 		next_tk = tokens[i + 1] if i + 1 < len(tokens) else ''
+		# En una relación nominal explícita, la base de sustantivos prevalece
+		# sobre una posible coincidencia verbal de la misma forma española.
+		if noun_candidates and _is_noun_relation_endpoint(i):
+			for val in noun_candidates:
+				_add(val)
+			continue
 		if prev_tk == 'más' and next_tk == 'que':
 			noun_candidates = _get_noun_candidates(tk, belonging)
 			if noun_candidates:
