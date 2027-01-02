@@ -247,7 +247,6 @@ NOUNS_NTL_SP = {
 	"akayotl":'sistema',
 	"akazakaualli":'grama',
 	"akinteuakinaztin":'azteca',
-	"ako":'culebra acuática',
 	"akoa":'culebra acuática',
 	"akochichikpozolli":'burbuja',
 	"akochichipozolli":'burbuja',

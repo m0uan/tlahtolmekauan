@@ -2478,7 +2478,7 @@ NOUNS_SP_NTL = {
 	"cuidadores":'kuitlauitekauan',
 	"cuidados del medio ambiente":'iuhkizayotl kuitlauaktli',
 	"cobra":'koatl',
-	"culebra": ['koa','koatl',],
+	"culebra":'koatl',
 	"culebras":'koauan',
 	"culo":'tzinko',
 	"culpa":'tetlakolchiualiztli',
