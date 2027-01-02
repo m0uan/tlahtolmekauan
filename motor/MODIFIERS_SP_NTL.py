@@ -8107,6 +8107,8 @@ MODIFIERS= {
 	"acongojado":'achikopalatik',
 	"acontecida":'panoyok',
 	"acontecido":'panoyok',
+	"acorde":'katl',
+	"acordes":'katl',
 	"acostumbrada":'matichiuatik',
 	"acostumbrado":'matichiuatik',
 	"activa":'chiuak',
