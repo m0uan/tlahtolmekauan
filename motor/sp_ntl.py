@@ -25075,7 +25075,6 @@ sp_ntl={
 # Desiderativo:
 	"coloca":'makania',
 	"coloquen":'makaniah',
-
 # Participio:
 	"colocada":'kaniak',
 	"colocado":'kaniak',
@@ -25158,7 +25157,6 @@ sp_ntl={
 # Desiderativo:
 	"ubica":'makania',
 	"ubiquen":'makaniah',
-
 # Participio:
 	"ubicada":'kaniak',
 	"ubicado":'kaniak',
@@ -33932,7 +33930,6 @@ sp_ntl={
 # Participio:
 	"apoyada":'mamauak',
 	"apoyado":'mamauak',
-
 # Presente (panoyotl):
 	"apoyo":'nimamaua',
 	"apoyas":'timamaua',
@@ -77735,6 +77732,88 @@ sp_ntl={
 	"rejorobamos":'koltik tinehnemih',
 	"rejoroban":'koltik annehnemih',
 	"rejoroban":'koltik nehnemih',
+
+# Infinitivo:
+	"apostar":'tlalia',
+# Imperativo:
+	"aposta":'xitlalia',
+	"coloquen":'xitlaliah',
+# Desiderativo:
+	"aposta":'matlalia',
+	"coloquen":'matlaliah',
+# Participio:
+	"apostada":'tlaliak',
+	"apostado":'tlaliak',
+# Presente - Sucede al momento - (panoyotl):
+	"aposto":'nitlalia',
+	"apostas":'titlalia',
+	"aposta":'tlalia',
+	"apostamos":'titlaliah',
+	"apostan":'antlaliah',
+	"apostan":'tlaliah',
+# Pasado - Ya pasó - (opanokyotl):
+	"coloqué":'onitlaliak',
+	"apostaste":'otitlaliak',
+	"apostó":'otlaliak',
+	"apostamos":'otitlaliakeh',
+	"apostaron":'oantlaliah',
+	"apostaron":'otlaliakeh',
+# Futuro - Aún no ha pasado - (panozyotl):
+	"apostaré":'nitlaliaz',
+	"apostarás":'titlaliaz',
+	"apostará":'tlaliaz',
+	"apostaremos":'titlaliazkeh',
+	"apostarán":'antlaliazkeh',
+	"apostarán":'tlaliazkeh',
+# Subjapostivo - Presente (panozyotl):
+	"apostare":'nitlaliaz',
+	"apostares":'titlaliaz',
+	"apostare":'tlaliaz',
+	"apostare":'titlaliazkeh',
+	"apostaren":'antlaliazkeh',
+	"apostaren":'tlaliazkeh',
+# Subjapostivo - Pasado (panozyotl) - ra:
+	"apostara":'nitlaliaz',
+	"apostaras":'titlaliaz',
+	"apostara":'tlaliaz',
+	"apostáramos":'titlaliazkeh',
+	"apostaran":'antlaliazkeh',
+	"apostaran":'tlaliazkeh',
+# Subjapostivo - Pasado (panozyotl) - se:
+	"apostase":'nitlaliaz',
+	"apostases":'titlaliaz',
+	"apostase":'tlaliaz',
+	"apostásemos":'titlaliazkeh',
+	"apostasen":'antlaliazkeh',
+	"apostasen":'tlaliazkeh',
+# Subjapostivo - Futuro (panozyotl) - re:
+	"apostare":'nitlaliaz',
+	"apostares":'titlaliaz',
+	"apostare":'tlaliaz',
+	"apostáremos":'titlaliazkeh',
+	"apostaren":'antlaliazkeh',
+	"apostaren":'tlaliazkeh',
+# Copretérito / Pasado Imperfecto (panoyayotl):
+	"apostaba":'nitlaliaya',
+	"apostabas":'titlaliaya',
+	"apostaba":'tlaliaya',
+	"apostábamos":'titlaliayakeh',
+	"apostaban":'antlaliakeh',
+	"apostaban":'tlaliayakeh',
+# Pospretérito /Pasado Hipotético (panozyayotl):
+	"apostaría":'nitlaliazya',
+	"apostarías":'titlaliazya',
+	"apostaría":'tlaliazya',
+	"apostaríamos":'titlaliazyakeh',
+	"apostarían":'antlaliazyakeh',
+	"apostarían":'tlaliazyakeh',
+# Enfatizante (ontok):
+	"reaposto":'niontlalia',
+	"reapostas":'tiontlalia',
+	"reaposta":'ontlalia',
+	"reapostamos":'tiontlaliah',
+	"reapostan":'anontlaliah',
+	"reapostan":'ontlaliah',
 
 # Infinitivo:
 #	"hacer sentido":'azitlampa',
