@@ -2981,6 +2981,7 @@ NOUNS_SP_NTL = {
 	"dificultadores":'youiakauan',
 	"dificultamiento":'youializtli',
 	"dificultamientos":'youializtli',
+	"dignidad":'axkatlazohtlayotl',
 	"dilema": ['moh','mohtli',],
 	"dilemas": ['moh','mohtli',],
 	"diluciones":'auaxpeuiyotl',

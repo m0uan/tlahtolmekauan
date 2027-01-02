@@ -8230,7 +8230,7 @@ MODIFIERS= {
 	"axka":['propio', 'propia',],
 	"axkan":'hoy',
 	"axkantik":['moderno', 'moderna',],
-	"axkauh":['propio', 'propia',],
+	"axkauhyok":['propio', 'propia', 'solemne',],
 	"axkauhtik":['humano', 'humana',],
 	"axolohtiak":['derretido', 'derretida',],
 	"ayak":'nadie',

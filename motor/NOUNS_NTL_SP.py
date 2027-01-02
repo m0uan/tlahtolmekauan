@@ -935,6 +935,7 @@ NOUNS_NTL_SP = {
 	"axkatiki": ['propietario', 'propietarios',],
 	"axkatlaiuakayo":'herencia de cosas',
 	"axkatlaiuakayotl":'herencia de cosas',
+	"axkatlazohtlayotl":'dignidad',
 	"axkauan":'personas',
 	"axkauayotl":'herencia',
 	"axkauh chiualiztli":'actividad humana',
