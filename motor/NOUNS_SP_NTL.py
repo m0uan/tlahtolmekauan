@@ -6986,6 +6986,8 @@ NOUNS_SP_NTL = {
 	"productora":'chiuatekatl',
 	"productoras":'chiuatekauan',
 	"productores":'chiuatekauan',
+	"profana":'amotzinyotl',
+	"profano":'amotzinyotl',
 	"profesor":'temachtiki',
 	"profesora":'temachtiki',
 	"profesoras":'temachtikiuan',

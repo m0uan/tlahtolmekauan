@@ -6024,6 +6024,7 @@ _NOUN_PHRASES_NTL_SP = {
 	"amotlakokokatl":'fumigadora',
 	"amotlakokokauan":'fumigadoras',
 	"amotlakokokauan":'fumigadores',
+	"amotzinyotl":'profano',
 	"amoxtekitiki":'bibliotecaria',
 	"amoxtekitiki":'bibliotecario',
 	"amoxtekitikiuan":'bibliotecarias',
